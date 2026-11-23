@@ -5,211 +5,374 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Israel Home For You | כמה תוכלו לקנות בישראל?</title>
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B1F3A">
 <link rel="icon" href="images/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="images/favicon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#0B1F3A;--ink:#1B5F9E;--blue:#124C7E;--sky:#4097DB;--paper:#F5FAFF;--line:#D5E3F0;--text:#3C4A63;--sun:#F6CF49;--sun-hover:#EFC02C;--teal:#42C4C3;
-  --gold:linear-gradient(135deg,#B8892B 0%,#F1D27A 45%,#D4AF37 70%,#A9781F 100%)}
+:root{
+  --navy:#0B1F3A;--navy-2:#124C7E;--sky:#4097DB;--sky-soft:#E9F3FC;--gold:#F6CF49;--gold-deep:#D9A21B;--teal:#42C4C3;
+  --ink:#0B1F3A;--ink-70:rgba(11,31,58,.72);--line:#E3ECF5;--bg:#F6F9FC;--card:#fff;
+  --r-lg:22px;--r-md:14px;--r-sm:10px;
+  --shadow:0 1px 2px rgba(11,31,58,.04),0 12px 32px -12px rgba(11,31,58,.18);
+  --shadow-lift:0 2px 4px rgba(11,31,58,.05),0 18px 40px -14px rgba(18,76,126,.32);
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;
+  --t1:clamp(36px,4.4vw,56px);--t2:21px;--t3:17px;--t4:15px;--t5:14px;
+  accent-color:var(--navy-2);caret-color:var(--navy-2);
+}
 *{box-sizing:border-box;margin:0}
-body{font-family:"Assistant","Heebo",system-ui,sans-serif;background:#fff;color:var(--navy);line-height:1.55}
-a{color:var(--ink)}
-.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px clamp(16px,4vw,48px);background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.top .brand img{display:block;height:44px;width:auto}
-.top .end{display:flex;align-items:center;gap:18px}
-.back{font-weight:700;text-decoration:none;color:var(--ink)}
-.lang-sw{display:flex;gap:6px;align-items:center;font-weight:700;font-size:14px;color:#6b7f96}
-.lang-sw button{border:0;background:none;font:inherit;color:var(--navy);cursor:pointer;padding:4px 2px;opacity:.6}
-.lang-sw button[aria-current="true"]{opacity:1;text-decoration:underline;text-underline-offset:5px;text-decoration-color:#D4AF37;text-decoration-thickness:2px}
-.draft{background:#FFF4CC;border-bottom:1px solid #EAD48A;color:var(--navy);font-size:15px;font-weight:600;padding:10px clamp(16px,4vw,48px);text-align:center}
-.hero{padding:clamp(32px,5vw,64px) clamp(16px,5vw,80px) clamp(20px,3vw,32px);background:var(--paper);border-bottom:1px solid var(--line)}
-.wrap{max-width:1140px;margin:0 auto}
-h1{font-size:clamp(30px,4vw,50px);font-weight:800;line-height:1.1;letter-spacing:-.02em}
-.rule{display:block;width:76px;height:4px;margin:16px 0;border-radius:2px;background:var(--gold)}
-.lead{max-width:62ch;font-size:clamp(17px,1.4vw,20px);color:var(--navy)}
-main{padding:clamp(20px,3vw,40px) clamp(16px,5vw,80px) clamp(48px,6vw,80px)}
-.grid{max-width:1140px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
-form{display:flex;flex-direction:column;gap:28px;min-width:0}
-fieldset{border:0;padding:0;min-width:0}
-.step{font-size:13px;font-weight:800;letter-spacing:.06em;color:var(--ink);margin-bottom:4px}
-h2{font-size:clamp(21px,2vw,26px);font-weight:800;line-height:1.2;margin-bottom:14px}
-.q{margin-bottom:18px}
+::selection{background:rgba(246,207,73,.55);color:var(--navy)}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:"Assistant",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:var(--t3);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--navy-2)}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radius:6px}
+.num-tab{font-variant-numeric:tabular-nums}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:var(--s4);padding:var(--s3) clamp(16px,4vw,48px);background:rgba(255,255,255,.86);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid rgba(227,236,245,.9)}
+.nav .brand img{display:block;height:40px;width:auto}
+.nav .end{display:flex;align-items:center;gap:var(--s5)}
+.back{font-weight:700;font-size:var(--t4);text-decoration:none;color:var(--navy-2)}
+.lang{display:flex;padding:3px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.lang button{border:0;background:none;cursor:pointer;font-weight:800;font-size:var(--t5);padding:6px 12px;min-height:34px;border-radius:9px;color:var(--ink-70)}
+.lang button[aria-current="true"]{background:#fff;color:var(--navy);box-shadow:0 1px 3px rgba(11,31,58,.14)}
+
+/* hero */
+.hero{position:relative;isolation:isolate;overflow:hidden;color:#fff;padding:clamp(48px,7vw,96px) clamp(16px,5vw,80px) clamp(120px,13vw,168px)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:url("images/hero-ih4u-seaview-terrace.webp") center 60%/cover no-repeat;transform:scale(1.04)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgba(11,31,58,.94) 0%,rgba(11,31,58,.82) 45%,rgba(18,76,126,.55) 100%)}
+[dir=rtl] .hero::after{background:linear-gradient(-100deg,rgba(11,31,58,.94) 0%,rgba(11,31,58,.82) 45%,rgba(18,76,126,.55) 100%)}
+.hero .in{max-width:1180px;margin:0 auto}
+.badge{display:inline-flex;align-items:center;gap:var(--s2);padding:6px 12px;border-radius:10px;background:rgba(246,207,73,.16);border:1px solid rgba(246,207,73,.45);color:#FFE79A;font-weight:700;font-size:var(--t5);margin-bottom:var(--s5)}
+.badge i{width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.hero h1{font-size:var(--t1);font-weight:800;line-height:1.06;letter-spacing:-.025em;max-width:21ch}
+.hero h1 b{color:var(--gold);font-weight:800}
+.hero p{margin-top:var(--s4);max-width:52ch;font-size:clamp(17px,1.5vw,20px);color:rgba(255,255,255,.88);line-height:1.6}
+.trust{display:flex;flex-wrap:wrap;gap:var(--s3) var(--s5);margin-top:var(--s5);font-size:var(--t4);color:rgba(255,255,255,.86);font-weight:600}
+.trust span{display:inline-flex;align-items:center;gap:var(--s2)}
+.trust svg{width:18px;height:18px;color:var(--teal)}
+
+/* layout */
+.shell{position:relative;z-index:2;margin-top:calc(-1 * clamp(88px,10vw,128px));padding:0 clamp(16px,5vw,80px) var(--s8)}
+.layout{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:var(--s5);align-items:start}
+.card{background:var(--card);border-radius:var(--r-lg);box-shadow:var(--shadow);border:1px solid rgba(227,236,245,.8)}
+.inputs{padding:clamp(20px,3vw,36px);display:flex;flex-direction:column;gap:var(--s7)}
+.group-h{display:flex;align-items:center;gap:var(--s3);margin-bottom:var(--s5)}
+.group-h .n{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--sky-soft);color:var(--navy-2);font-weight:800;font-size:var(--t4)}
+.group-h h2{font-size:var(--t2);font-weight:800;letter-spacing:-.01em;line-height:1.2}
+.group-h .opt{font-size:var(--t5);font-weight:600;color:var(--ink-70);margin-inline-start:auto}
+.q{margin-bottom:var(--s5)}
 .q:last-child{margin-bottom:0}
-.lbl{display:block;font-size:17px;font-weight:700;color:var(--navy);margin-bottom:8px}
-.help{display:block;font-size:14px;color:rgba(11,31,58,.72);margin-top:6px}
-.seg{display:flex;flex-wrap:wrap;gap:8px}
-.seg label{position:relative;display:flex}
-.seg input{position:absolute;opacity:0;width:1px;height:1px}
-.seg span{display:inline-flex;align-items:center;min-height:46px;padding:8px 16px;border:1.5px solid var(--line);border-radius:6px;background:#fff;color:var(--navy);font-size:16px;font-weight:600;cursor:pointer;transition:border-color .2s,background .2s}
-.seg span:hover{border-color:var(--sky)}
-.seg input:checked+span{border-color:var(--blue);background:#E8F2FC;color:var(--navy);box-shadow:inset 0 0 0 1px var(--blue)}
-.seg input:focus-visible+span{outline:3px solid var(--sky);outline-offset:2px}
-.seg.col{flex-direction:column}
-.seg.col span{width:100%}
-.num{display:flex;align-items:stretch;max-width:340px;border:1.5px solid var(--line);border-radius:6px;background:#fff;overflow:hidden}
-.num:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px rgba(64,151,219,.25)}
-.num input{flex:1;min-width:0;border:0;padding:11px 14px;font:inherit;font-size:18px;font-weight:600;color:var(--navy);background:#fff;outline:0}
-.num input::placeholder{color:rgba(11,31,58,.38);font-weight:400}
-.num .cur{display:flex;align-items:center;padding:0 14px;background:var(--paper);color:var(--navy);font-weight:700;border-inline-start:1.5px solid var(--line)}
-.txt{width:100%;max-width:340px;border:1.5px solid var(--line);border-radius:6px;padding:11px 14px;font:inherit;font-size:17px;color:var(--navy);background:#fff}
-.txt:focus{border-color:var(--blue);outline:0;box-shadow:0 0 0 3px rgba(64,151,219,.25)}
-select.txt{appearance:auto}
-.err{display:block;color:#B42318;font-size:14px;font-weight:600;margin-top:6px}
+.lbl{display:block;font-weight:700;font-size:var(--t3);margin-bottom:var(--s3);color:var(--ink)}
+
+/* option cards */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3)}
+.cards.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opt-card{position:relative;display:block;cursor:pointer}
+.opt-card input{position:absolute;opacity:0;pointer-events:none}
+.opt-card .face{display:flex;flex-direction:column;gap:var(--s3);height:100%;min-height:112px;padding:var(--s4);border-radius:var(--r-md);border:1.5px solid var(--line);background:#fff;transition:border-color .2s,box-shadow .2s,transform .2s}
+.opt-card .ico{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--bg);color:var(--navy-2);transition:background .2s,color .2s}
+.opt-card .ico svg{width:22px;height:22px}
+.opt-card .t{font-weight:700;font-size:var(--t4);line-height:1.35;color:var(--ink)}
+.opt-card:hover .face{border-color:#B9D5F0;transform:translateY(-1px)}
+.opt-card input:checked+.face{border-color:var(--navy-2);box-shadow:0 0 0 1px var(--navy-2),0 10px 24px -14px rgba(18,76,126,.55);background:linear-gradient(180deg,#fff, #F4F9FE)}
+.opt-card input:checked+.face .ico{background:var(--navy-2);color:#fff}
+.opt-card .tick{position:absolute;top:12px;inset-inline-end:12px;width:22px;height:22px;border-radius:50%;background:var(--navy-2);color:#fff;display:grid;place-items:center;opacity:0;transform:scale(.6);transition:opacity .2s,transform .2s}
+.opt-card .tick svg{width:13px;height:13px}
+.opt-card input:checked~.tick{opacity:1;transform:none}
+.opt-card input:focus-visible+.face{outline:3px solid var(--sky);outline-offset:2px}
+
+/* segmented */
+.seg{display:flex;padding:4px;gap:4px;border-radius:var(--r-md);background:var(--bg);border:1px solid var(--line)}
+.seg label{flex:1;position:relative;display:flex}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg span{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:6px 10px;border-radius:10px;font-weight:700;font-size:var(--t4);color:var(--ink-70);cursor:pointer;transition:background .2s,color .2s,box-shadow .2s}
+.seg span:hover{color:var(--ink)}
+.seg input:checked+span{background:#fff;color:var(--navy);box-shadow:0 1px 3px rgba(11,31,58,.14),0 0 0 1px rgba(18,76,126,.12)}
+.seg input:focus-visible+span{outline:3px solid var(--sky);outline-offset:1px}
+.seg.small{display:inline-flex}
+.seg.small span{min-width:52px}
+
+/* sliders */
+.slider-head{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);margin-bottom:var(--s3)}
+.slider-head .lbl{margin:0}
+.val{display:flex;align-items:center;gap:2px;height:44px;padding:0 var(--s3);border-radius:var(--r-sm);background:var(--bg);border:1.5px solid var(--line);transition:border-color .2s,box-shadow .2s}
+.val:focus-within{border-color:var(--navy-2);box-shadow:0 0 0 3px rgba(64,151,219,.22);background:#fff}
+.val input{width:9ch;border:0;background:transparent;outline:0;text-align:end;font-weight:800;font-size:var(--t3);color:var(--ink);font-variant-numeric:tabular-nums}
+.val.age input{width:3.2ch}
+.val .u{font-weight:700;color:var(--ink-70);font-size:var(--t4)}
+.range{--p:0%;-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;cursor:pointer;margin:0}
+.range::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(to right,var(--navy-2) 0,var(--sky) var(--p),#DCE7F2 var(--p))}
+[dir=rtl] .range::-webkit-slider-runnable-track{background:linear-gradient(to left,var(--navy-2) 0,var(--sky) var(--p),#DCE7F2 var(--p))}
+.range::-moz-range-track{height:6px;border-radius:6px;background:#DCE7F2}
+.range::-moz-range-progress{height:6px;border-radius:6px;background:linear-gradient(to right,var(--navy-2),var(--sky))}
+.range::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-9px;border-radius:50%;background:#fff;border:2px solid var(--navy-2);box-shadow:0 2px 8px rgba(11,31,58,.25);transition:transform .15s}
+.range::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid var(--navy-2);box-shadow:0 2px 8px rgba(11,31,58,.25)}
+.range:active::-webkit-slider-thumb{transform:scale(1.12)}
+.range:focus-visible{outline:none}
+.range:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 5px rgba(64,151,219,.3)}
+.range-ends{display:flex;justify-content:space-between;font-size:var(--t5);color:var(--ink-70);margin-top:2px}
+.err{display:block;color:#B42318;font-size:var(--t5);font-weight:700;margin-top:var(--s2)}
 .err:empty{display:none}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.chip{position:relative;display:flex}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip span{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-weight:700;font-size:var(--t4);cursor:pointer;transition:border-color .2s,background .2s,color .2s}
+.chip span:hover{border-color:#B9D5F0}
+.chip input:checked+span{background:var(--navy-2);border-color:var(--navy-2);color:#fff}
+.chip input:focus-visible+span{outline:3px solid var(--sky);outline-offset:2px}
+.field{width:100%;height:48px;padding:0 var(--s4);border-radius:var(--r-sm);border:1.5px solid var(--line);background:#fff;font-size:var(--t3);color:var(--ink);transition:border-color .2s,box-shadow .2s}
+.field::placeholder{color:rgba(11,31,58,.42)}
+.field:focus{outline:0;border-color:var(--navy-2);box-shadow:0 0 0 3px rgba(64,151,219,.22)}
+.row2{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--s5);align-items:end}
+
 /* result */
-.res{position:sticky;top:88px;border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:0 10px 30px rgba(11,31,58,.08);overflow:hidden;min-width:0}
-.res-head{padding:20px 22px;background:var(--navy);color:#fff}
-.res-head .k{font-size:15px;font-weight:600;color:rgba(255,255,255,.85)}
-.res-head .big{font-size:clamp(34px,4vw,46px);font-weight:800;line-height:1.1;margin-top:4px;color:#fff}
-.res-head .alt{font-size:17px;color:rgba(255,255,255,.85);margin-top:2px}
-.res-body{padding:18px 22px 22px}
-.empty{padding:26px 22px;font-size:17px;color:var(--text)}
-.rows{list-style:none;padding:0;margin:0 0 14px}
-.rows li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:16px}
-.rows li:last-child{border-bottom:0}
-.rows .v{font-weight:800;white-space:nowrap;text-align:end}
-.rows .v small{display:block;font-weight:500;font-size:13px;color:rgba(11,31,58,.72)}
-.limit{background:var(--paper);border-inline-start:4px solid var(--teal);padding:10px 14px;border-radius:4px;font-size:15.5px;margin-bottom:16px}
-.cta{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:10px 20px;border-radius:2px;background:var(--sun);color:var(--navy);font-weight:800;font-size:17px;text-decoration:none;text-align:center}
-.cta:hover{background:var(--sun-hover)}
-.cta[aria-disabled="true"]{opacity:.55;pointer-events:none}
-.fine{font-size:13.5px;color:rgba(11,31,58,.72);margin-top:14px}
-.assume{margin-top:16px;border-top:1px dashed #EAD48A;padding-top:12px}
-.assume h3{font-size:15px;font-weight:800;margin-bottom:6px}
-.assume ul{margin:0;padding-inline-start:18px;font-size:14px;color:var(--navy)}
+.result{position:sticky;top:84px;overflow:hidden}
+.r-top{position:relative;padding:var(--s6) var(--s6) var(--s5);color:#fff;background:radial-gradient(120% 140% at 0% 0%,#1A5C96 0%,#0F3560 42%,var(--navy) 100%)}
+[dir=rtl] .r-top{background:radial-gradient(120% 140% at 100% 0%,#1A5C96 0%,#0F3560 42%,var(--navy) 100%)}
+.r-k{font-size:var(--t4);font-weight:600;color:rgba(255,255,255,.82);letter-spacing:.01em}
+.r-big{font-size:var(--t1);font-weight:800;line-height:1.05;letter-spacing:-.03em;margin-top:var(--s2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.r-alt{margin-top:var(--s2);font-size:var(--t3);color:rgba(255,255,255,.8);font-weight:600;font-variant-numeric:tabular-nums}
+.r-body{padding:var(--s5) var(--s6) var(--s6)}
+.mix-h{display:flex;justify-content:space-between;font-size:var(--t5);font-weight:700;color:var(--ink-70);margin-bottom:var(--s2)}
+.bar{position:relative;height:14px;border-radius:8px;background:var(--gold);overflow:hidden}
+.bar .loan{position:absolute;inset:0;background:linear-gradient(90deg,var(--navy-2),var(--sky));clip-path:inset(0 0 0 var(--cut,50%));transition:clip-path .55s cubic-bezier(.2,.8,.2,1)}
+[dir=rtl] .bar .loan{clip-path:inset(0 var(--cut,50%) 0 0);background:linear-gradient(-90deg,var(--navy-2),var(--sky))}
+.legend{display:flex;justify-content:space-between;gap:var(--s4);margin-top:var(--s3);font-size:var(--t4)}
+.legend div{display:flex;flex-direction:column;gap:2px}
+.legend .k{display:inline-flex;align-items:center;gap:6px;color:var(--ink-70);font-weight:600;font-size:var(--t5);white-space:nowrap}
+.legend .k i{width:10px;height:10px;border-radius:3px}
+.legend .k b{color:var(--ink);font-weight:800}
+.legend .v{font-weight:800;font-variant-numeric:tabular-nums}
+.legend div:last-child{text-align:end;align-items:flex-end}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3);margin-top:var(--s5)}
+.kpi{padding:var(--s4);border-radius:var(--r-md);background:var(--bg);border:1px solid var(--line)}
+.kpi .k{font-size:var(--t5);font-weight:600;color:var(--ink-70)}
+.kpi .v{font-size:var(--t2);font-weight:800;margin-top:2px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.kpi .s{font-size:var(--t5);color:var(--ink-70);margin-top:2px}
+.insight{display:flex;gap:var(--s3);align-items:flex-start;margin-top:var(--s5);padding:var(--s4);border-radius:var(--r-md);background:linear-gradient(135deg,rgba(66,196,195,.12),rgba(64,151,219,.08));border:1px solid rgba(66,196,195,.35);font-size:var(--t4);line-height:1.5}
+.insight svg{flex:none;width:20px;height:20px;color:#1E8F8E;margin-top:2px}
+.cta{display:flex;align-items:center;justify-content:center;gap:var(--s3);width:100%;min-height:56px;margin-top:var(--s5);padding:10px 20px;border-radius:var(--r-md);background:var(--gold);color:var(--navy);font-weight:800;font-size:var(--t3);text-decoration:none;box-shadow:0 10px 24px -12px rgba(217,162,27,.9);transition:transform .2s,box-shadow .2s,background .2s}
+.cta svg{width:22px;height:22px}
+.cta:hover{background:#F9D964;transform:translateY(-1px);box-shadow:0 14px 28px -12px rgba(217,162,27,.95)}
+.fine{margin-top:var(--s4);font-size:var(--t5);color:var(--ink-70);line-height:1.5}
+.assume{margin-top:var(--s4);border-top:1px solid var(--line);padding-top:var(--s3)}
+.assume summary{cursor:pointer;font-weight:700;font-size:var(--t5);color:var(--navy-2);list-style:none;display:flex;align-items:center;gap:6px;min-height:32px}
+.assume summary::-webkit-details-marker{display:none}
+.assume summary svg{width:16px;height:16px;transition:transform .2s}
+.assume[open] summary svg{transform:rotate(180deg)}
+.assume ul{margin:var(--s2) 0 0;padding-inline-start:18px;font-size:var(--t5);color:var(--ink);line-height:1.55}
 .assume li{margin-bottom:4px}
-footer{padding:28px clamp(16px,5vw,80px);background:var(--navy);color:#fff;text-align:center;font-size:14px}
+/* empty state */
+.empty{padding:var(--s6);text-align:center}
+.empty .ghost{font-size:var(--t1);font-weight:800;letter-spacing:-.03em;color:#fff;opacity:.35;margin-top:var(--s2)}
+.empty-b{padding:var(--s6);text-align:center}
+.empty-b p{color:var(--ink-70);font-size:var(--t3);max-width:34ch;margin:0 auto}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:var(--s4)}
+.dots i{width:28px;height:6px;border-radius:4px;background:var(--line)}
+.dots i.on{background:var(--navy-2)}
+
+/* mobile bar */
+.mbar{position:fixed;inset-inline:12px;bottom:12px;z-index:40;display:none;align-items:center;justify-content:space-between;gap:var(--s3);padding:10px 10px 10px 18px;border-radius:16px;background:rgba(11,31,58,.96);color:#fff;box-shadow:0 18px 40px -12px rgba(11,31,58,.6);transform:translateY(140%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+[dir=rtl] .mbar{padding:10px 18px 10px 10px}
+.mbar.show{transform:none}
+.mbar .k{font-size:var(--t5);color:rgba(255,255,255,.78);font-weight:600}
+.mbar .v{font-size:var(--t2);font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
+.mbar a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;background:var(--gold);color:var(--navy);font-weight:800;font-size:var(--t4);text-decoration:none}
+
+footer{padding:var(--s6) clamp(16px,5vw,80px);background:var(--navy);color:rgba(255,255,255,.85);text-align:center;font-size:var(--t5)}
 footer a{color:#F1D27A}
-@media (max-width:900px){.grid{grid-template-columns:1fr}.res{position:static}}
-@media (max-width:560px){.back{display:none}.top .brand img{height:36px}.num,.txt{max-width:none}}
+
+@media (max-width:980px){
+  .layout{grid-template-columns:1fr}
+  .result{position:static}
+  .mbar{display:flex}
+  body.has-mbar{padding-bottom:84px}
+}
+@media (max-width:560px){
+  .back{display:none}
+  .nav .brand img{height:34px}
+  .cards{grid-template-columns:1fr}
+  .opt-card .face{flex-direction:row;align-items:center;min-height:64px}
+  .cards.two{grid-template-columns:1fr}
+  .r-top,.r-body{padding-inline:var(--s5)}
+  .row2{grid-template-columns:1fr}
+  .kpi .v{font-size:19px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+  .hero::before{transform:none}
+}
 </style>
 </head>
 <body>
-<header class="top">
+<header class="nav">
   <a class="brand" id="homeLink" href="index.html"><img src="images/logo-ih4u-on-light.png" alt="IH4U Israel Home For You" width="528" height="173"></a>
   <div class="end">
     <a class="back" id="backLink" href="index.html#calc"></a>
-    <div class="lang-sw" role="group" aria-label="Language"><button type="button" data-lang="he">HE</button><span aria-hidden="true">·</span><button type="button" data-lang="en">EN</button><span aria-hidden="true">·</span><button type="button" data-lang="fr">FR</button></div>
+    <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="he">HE</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="fr">FR</button></div>
   </div>
 </header>
-<div class="draft" id="draftBar" hidden></div>
-<section class="hero"><div class="wrap">
-  <h1 data-t="title"></h1>
-  <i class="rule" aria-hidden="true"></i>
-  <p class="lead" data-t="lead"></p>
-</div></section>
-<main>
-  <div class="grid">
-    <form id="calc" novalidate>
-      <fieldset>
-        <p class="step" data-t="s1k"></p>
-        <h2 data-t="s1"></h2>
+
+<section class="hero">
+  <div class="in">
+    <span class="badge" id="draftBadge" hidden><i></i><span data-t="draft"></span></span>
+    <h1 id="h1"></h1>
+    <p data-t="lead"></p>
+    <div class="trust">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-t="trust1"></span></span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-t="trust2"></span></span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-t="trust3"></span></span>
+    </div>
+  </div>
+</section>
+
+<main class="shell">
+  <div class="layout">
+    <form class="card inputs" id="calc" novalidate>
+      <section>
+        <div class="group-h"><span class="n">1</span><h2 data-t="s1"></h2></div>
         <div class="q"><span class="lbl" id="l-status" data-t="status"></span>
-          <div class="seg col" role="radiogroup" aria-labelledby="l-status" data-name="status" data-opts="il,oleh,abroad"></div></div>
+          <div class="cards" role="radiogroup" aria-labelledby="l-status">
+            <label class="opt-card"><input type="radio" name="status" value="il"><span class="face"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span><span class="t" data-t="il"></span></span><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></label>
+            <label class="opt-card"><input type="radio" name="status" value="oleh"><span class="face"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></span><span class="t" data-t="oleh"></span></span><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></label>
+            <label class="opt-card"><input type="radio" name="status" value="abroad"><span class="face"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span><span class="t" data-t="abroad"></span></span><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></label>
+          </div></div>
         <div class="q"><span class="lbl" id="l-own" data-t="own"></span>
-          <div class="seg" role="radiogroup" aria-labelledby="l-own" data-name="own" data-opts="none,sell,keep"></div></div>
-        <div class="q"><label class="lbl" for="age" data-t="age"></label>
-          <div class="num" style="max-width:160px"><input id="age" name="age" inputmode="numeric" autocomplete="off" maxlength="3"></div>
-          <span class="err" id="e-age"></span></div>
-      </fieldset>
-      <fieldset>
-        <p class="step" data-t="s2k"></p>
-        <h2 data-t="s2"></h2>
-        <div class="q"><span class="lbl" id="l-cur" data-t="cur"></span>
-          <div class="seg" role="radiogroup" aria-labelledby="l-cur" data-name="cur" data-opts="EUR,ILS"></div></div>
-        <div class="q"><label class="lbl" for="income" data-t="income"></label>
-          <div class="num"><input id="income" name="income" inputmode="numeric" autocomplete="off"><span class="cur" data-cur></span></div></div>
-        <div class="q"><label class="lbl" for="other" data-t="other"></label>
-          <div class="num"><input id="other" name="other" inputmode="numeric" autocomplete="off" placeholder="0"><span class="cur" data-cur></span></div>
-          <span class="help" data-t="otherHelp"></span></div>
-        <div class="q"><label class="lbl" for="equity" data-t="equity"></label>
-          <div class="num"><input id="equity" name="equity" inputmode="numeric" autocomplete="off"><span class="cur" data-cur></span></div>
-          <span class="help" data-t="equityHelp"></span></div>
-      </fieldset>
-      <fieldset>
-        <p class="step" data-t="s3k"></p>
-        <h2 data-t="s3"></h2>
+          <div class="seg" role="radiogroup" aria-labelledby="l-own">
+            <label><input type="radio" name="own" value="none"><span data-t="none"></span></label>
+            <label><input type="radio" name="own" value="sell"><span data-t="sell"></span></label>
+            <label><input type="radio" name="own" value="keep"><span data-t="keep"></span></label>
+          </div></div>
+        <div class="q">
+          <div class="slider-head"><label class="lbl" for="age" data-t="age"></label><div class="val age"><input id="age" inputmode="numeric" autocomplete="off" maxlength="3"></div></div>
+          <input class="range" type="range" id="r-age" min="18" max="85" step="1" aria-labelledby="l-age-sr"><span id="l-age-sr" hidden data-t="age"></span>
+          <span class="err" id="e-age"></span>
+        </div>
+      </section>
+
+      <section>
+        <div class="group-h"><span class="n">2</span><h2 data-t="s2"></h2>
+          <div class="seg small" role="radiogroup" aria-label="Currency" style="margin-inline-start:auto">
+            <label><input type="radio" name="cur" value="EUR"><span>€</span></label>
+            <label><input type="radio" name="cur" value="ILS"><span>₪</span></label>
+          </div></div>
+        <div class="q" data-money="income">
+          <div class="slider-head"><label class="lbl" for="income" data-t="income"></label><div class="val"><input id="income" inputmode="numeric" autocomplete="off"><span class="u" data-cur></span></div></div>
+          <input class="range" type="range" id="r-income" aria-label="income">
+        </div>
+        <div class="q" data-money="equity">
+          <div class="slider-head"><label class="lbl" for="equity" data-t="equity"></label><div class="val"><input id="equity" inputmode="numeric" autocomplete="off"><span class="u" data-cur></span></div></div>
+          <input class="range" type="range" id="r-equity" aria-label="equity">
+        </div>
+        <div class="q" data-money="other">
+          <div class="slider-head"><label class="lbl" for="other" data-t="other"></label><div class="val"><input id="other" inputmode="numeric" autocomplete="off"><span class="u" data-cur></span></div></div>
+          <input class="range" type="range" id="r-other" aria-label="other loans">
+        </div>
+      </section>
+
+      <section>
+        <div class="group-h"><span class="n">3</span><h2 data-t="s3"></h2><span class="opt" data-t="optional"></span></div>
         <div class="q"><span class="lbl" id="l-type" data-t="type"></span>
-          <div class="seg col" role="radiogroup" aria-labelledby="l-type" data-name="type" data-opts="new,existing"></div></div>
+          <div class="cards two" role="radiogroup" aria-labelledby="l-type">
+            <label class="opt-card"><input type="radio" name="type" value="new" checked><span class="face"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg></span><span class="t" data-t="new"></span></span><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></label>
+            <label class="opt-card"><input type="radio" name="type" value="existing"><span class="face"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg></span><span class="t" data-t="existing"></span></span><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></label>
+          </div></div>
         <div class="q"><span class="lbl" id="l-cities" data-t="cities"></span>
-          <div class="seg" role="group" aria-labelledby="l-cities" data-name="cities" data-multi="1" data-opts="jlm,tlv,netanya,hadera,raanana,batyam,netivot"></div>
-          <input class="txt" id="cityOther" style="margin-top:10px" autocomplete="off"></div>
-        <div class="q"><label class="lbl" for="rooms" data-t="rooms"></label>
-          <select class="txt" id="rooms" style="max-width:160px"><option value="">-</option><option>2</option><option>3</option><option>4</option><option>5</option><option value="6+">6+</option></select></div>
-        <div class="q"><label class="lbl" for="trip" data-t="trip"></label>
-          <input class="txt" id="trip" autocomplete="off"></div>
-      </fieldset>
+          <div class="chips" role="group" aria-labelledby="l-cities" id="cityChips"></div>
+          <input class="field" id="cityOther" style="margin-top:12px" autocomplete="off"></div>
+        <div class="row2">
+          <div><span class="lbl" id="l-rooms" data-t="rooms"></span>
+            <div class="seg small" role="radiogroup" aria-labelledby="l-rooms" id="roomSeg"></div></div>
+          <div><label class="lbl" for="trip" data-t="trip"></label><input class="field" id="trip" autocomplete="off"></div>
+        </div>
+      </section>
     </form>
-    <aside class="res" id="result" aria-live="polite"></aside>
+
+    <aside class="card result" id="result" aria-live="polite"></aside>
   </div>
 </main>
+
+<div class="mbar" id="mbar" aria-hidden="true"><div><div class="k" data-t="budgetShort"></div><div class="v" id="mbarV"></div></div><a href="#result" tabindex="-1" data-t="details"></a></div>
+
 <footer><span>© Israel Home For You</span> · <a id="footHome" href="index.html">israelhome4u.co.il</a> · <a id="footPriv" href="privacy.html"></a></footer>
+
 <script src="calculator-core.js"></script>
 <script>
 (function(){
   var K = window.IH4UCalc, CFG = K.CONFIG, LANGS = ['he','en','fr'];
   var WA = { he: '972544991022', en: '972544991022', fr: '33611748064' };
   var LOC = { he: 'he-IL', en: 'en-US', fr: 'fr-FR' };
+  var CITIES = ['jlm','tlv','netanya','hadera','raanana','batyam','netivot'];
+  var ROOMS = ['2','3','4','5','6+'];
+  var RANGES = { EUR: { income: [0, 30000, 100], equity: [0, 2000000, 5000], other: [0, 6000, 50] },
+                 ILS: { income: [0, 110000, 500], equity: [0, 7500000, 10000], other: [0, 22000, 100] } };
   var rate = { v: CFG.eurIls, date: CFG.eurIlsDate, live: false };
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var T = {
     he: {
       doc: 'Israel Home For You | כמה תוכלו לקנות בישראל?', back: '→ חזרה לאתר', priv: 'מדיניות פרטיות',
-      draft: 'טיוטה לבדיקה של מלכי וג׳ואן: המספרים מבוססים על הנחות שעדיין צריך לאשר.',
-      title: 'כמה תוכלו לקנות בישראל?', lead: 'ענו על כמה שאלות וקבלו הערכה של תקציב הרכישה שלכם: כמה משכנתא, כמה הון עצמי ומה ההחזר החודשי.',
-      s1k: 'שלב 1', s1: 'המצב שלכם', s2k: 'שלב 2', s2: 'הכסף שלכם', s3k: 'שלב 3', s3: 'הפרויקט שלכם (לא חובה)',
-      status: 'איפה אתם גרים היום?', il: 'בישראל (אזרחים או תושבים)', oleh: 'עולים לישראל או עולים חדשים', abroad: 'בחו״ל',
-      own: 'יש לכם כבר דירה בישראל?', none: 'לא', sell: 'כן, נמכור אותה', keep: 'כן, נשאיר אותה',
-      age: 'גיל הלווה המבוגר מביניכם', ageErr: 'נא להזין גיל בין 18 ל-90.',
-      cur: 'באיזה מטבע נוח לכם?', EUR: 'יורו €', ILS: 'שקל ₪',
-      income: 'הכנסה נטו של משק הבית, בחודש', other: 'החזרי הלוואות קיימות, בחודש', otherHelp: 'אם אין, השאירו ריק.',
-      equity: 'הון עצמי זמין לרכישה', equityHelp: 'הכסף שלכם לרכישה, כולל מיסים ועלויות.',
-      type: 'איזה נכס אתם מחפשים?', 'new': 'דירה חדשה מקבלן (בבנייה)', existing: 'דירה קיימת (מוכנה, דרך מתווך)',
+      draft: 'טיוטה לבדיקה של מלכי וג׳ואן', h1: 'כמה תוכלו <b>לקנות בישראל?</b>',
+      lead: 'כמה שאלות, ותראו מיד את תקציב הרכישה שלכם: כמה משכנתא, כמה הון עצמי ומה ההחזר החודשי.',
+      trust1: 'בלי הרשמה', trust2: 'התוצאה מתעדכנת בזמן אמת', trust3: 'בדיקה אישית עם מלכי בוואטסאפ',
+      s1: 'המצב שלכם', s2: 'הכסף שלכם', s3: 'הפרויקט שלכם', optional: 'לא חובה',
+      status: 'איפה אתם גרים היום?', il: 'בישראל, אזרחים או תושבים', oleh: 'עולים לישראל או עולים חדשים', abroad: 'בחו״ל',
+      own: 'יש לכם כבר דירה בישראל?', none: 'לא', sell: 'כן, נמכור', keep: 'כן, נשאיר',
+      age: 'גיל הלווה המבוגר מביניכם', ageErr: 'גיל בין 18 ל-90, בבקשה.',
+      income: 'הכנסה נטו של משק הבית, בחודש', equity: 'הון עצמי לרכישה', other: 'החזרי הלוואות קיימות, בחודש',
+      type: 'איזה נכס אתם מחפשים?', 'new': 'דירה חדשה מקבלן', existing: 'דירה קיימת, דרך מתווך',
       cities: 'ערים שמעניינות אתכם', jlm: 'ירושלים', tlv: 'תל אביב', netanya: 'נתניה', hadera: 'חדרה', raanana: 'רעננה', batyam: 'בת ים', netivot: 'נתיבות', cityOther: 'עיר אחרת',
-      rooms: 'מספר חדרים', trip: 'מתי הנסיעה הבאה שלכם לישראל?', tripPh: 'למשל: מרץ 2027',
-      res: 'ההערכה שלכם', empty: 'בחרו איפה אתם גרים ואם יש לכם דירה, ומלאו את הגיל, ההכנסה וההון העצמי כדי לראות הערכה.',
-      budget: 'תקציב רכישה משוער עד', loan: 'משכנתא', ofPrice: '{p} ממחיר הדירה', monthly: 'החזר חודשי משוער', years: 'ל-{n} שנים',
-      equityUsed: 'ההון העצמי שלכם', tax: 'מס רכישה משוער', fees: 'עורך דין ותיווך (כולל מע״מ)',
-      limSavings: 'מה שמגביל אתכם: ההון העצמי. הבנק מממן עד {ltv} מהמחיר, כך שעם יותר הון עצמי תוכלו לכוון גבוה יותר.',
-      limIncome: 'מה שמגביל אתכם: ההכנסה. ההחזר החודשי בהערכה הזו הוא עד {pti} מההכנסה נטו.',
-      limAge: 'אחרי גיל {age} בנקים כמעט לא נותנים משכנתא, ולכן ההערכה הזו מבוססת על ההון העצמי בלבד.',
-      cta: 'לבדיקה אישית עם מלכי בוואטסאפ',
+      rooms: 'חדרים', trip: 'הנסיעה הבאה לישראל', tripPh: 'למשל: מרץ 2027',
+      budget: 'תקציב רכישה משוער עד', budgetShort: 'התקציב שלכם', details: 'לפרטים',
+      mixH: 'איך זה ממומן', mixEq: 'הון עצמי', mixLoan: 'משכנתא',
+      kLoan: 'משכנתא', kMonthly: 'החזר חודשי', kTax: 'מס רכישה', kFees: 'עו״ד ותיווך',
+      ofPrice: '{p} ממחיר הדירה', years: 'ל-{n} שנים', vat: 'כולל מע״מ', taxNote: 'לפי מדרגות 2026',
+      limSavings: 'מה שמגביל אתכם הוא ההון העצמי: הבנק מממן עד {ltv} מהמחיר. עם יותר הון עצמי תוכלו לכוון גבוה יותר.',
+      limIncome: 'מה שמגביל אתכם הוא ההכנסה: ההחזר החודשי בהערכה הזו הוא עד {pti} מההכנסה נטו.',
+      limAge: 'אחרי גיל {age} בנקים כמעט לא נותנים משכנתא, ולכן ההערכה מבוססת על ההון העצמי בלבד.',
+      cta: 'לבדיקה אישית עם מלכי',
       fine: 'הערכה בלבד, בהתאם לתיק שלכם ובכפוף לאישור הבנק. אי עמידה בפירעון ההלוואה עלולה לגרור חיוב בריבית פיגורים והליכי גבייה.',
       rateLive: 'שער: 1 € = {r} ₪ (הבנק המרכזי האירופי, {d})', rateFb: 'שער משוער: 1 € = {r} ₪',
+      emptyT: 'התקציב שלכם יופיע כאן', emptyP: 'בחרו איפה אתם גרים ואם יש לכם כבר דירה, והתקציב יחושב מיד.',
       aT: 'ההנחות של הטיוטה (לאישור מלכי)',
-      a: ['מימון: עד 75% (דירה יחידה), 70% (אם תמכרו את הדירה הקיימת), 50% (השקעה או תושבי חוץ).',
+      a: ['מימון: עד 75% (דירה יחידה), 70% (אם תמכרו את הקיימת), 50% (השקעה או תושבי חוץ).',
           'החזר חודשי: עד {pti} מההכנסה נטו (בנק ישראל מתיר עד 50%).',
           'ריבית ממוצעת {rate} בשנה, עד 30 שנה, ופירעון עד גיל {age}.',
           'מס רכישה: מדרגות 2026 של רשות המסים (תושבי חוץ ודירה נוספת: 8%, עולים חדשים: הקלה).',
           'עורך דין 1% + מע״מ. מתווך 2% + מע״מ רק בדירה קיימת. בלי שכר הטרחה שלנו.'],
       wa: { hi: 'שלום מלכי, מילאתי את המחשבון באתר.', status: 'איפה אנחנו גרים', own: 'דירה בישראל', age: 'גיל', income: 'הכנסה נטו', other: 'הלוואות קיימות', equity: 'הון עצמי',
-            type: 'סוג נכס', cities: 'ערים', rooms: 'חדרים', trip: 'נסיעה הבאה', est: 'ההערכה', perMonth: 'לחודש', end: 'אשמח לבדיקה אישית.' }
+            type: 'סוג נכס', cities: 'ערים', rooms: 'חדרים', trip: 'נסיעה הבאה', est: 'ההערכה', perMonth: 'לחודש', loan: 'משכנתא', monthly: 'החזר חודשי', end: 'אשמח לבדיקה אישית.' }
     },
     en: {
       doc: 'Israel Home For You | How much can you buy in Israel?', back: '← Back to the site', priv: 'Privacy policy',
-      draft: 'Draft for Malki and Joanne to check: the numbers rest on assumptions they still need to confirm.',
-      title: 'How much can you buy in Israel?', lead: 'Answer a few questions and get an estimate of your buying budget: the mortgage, your own funds and the monthly repayment.',
-      s1k: 'STEP 1', s1: 'Your situation', s2k: 'STEP 2', s2: 'Your money', s3k: 'STEP 3', s3: 'Your project (optional)',
-      status: 'Where do you live today?', il: 'In Israel (citizens or residents)', oleh: 'Making aliyah, or new immigrants', abroad: 'Abroad',
-      own: 'Do you already own a home in Israel?', none: 'No', sell: 'Yes, we will sell it', keep: 'Yes, we are keeping it',
+      draft: 'Draft for Malki and Joanne to check', h1: 'How much can you <b>buy in Israel?</b>',
+      lead: 'A few questions, and you see your buying budget straight away: the mortgage, your own funds and the monthly repayment.',
+      trust1: 'No sign-up', trust2: 'Updates as you type', trust3: 'Personal check with Malki on WhatsApp',
+      s1: 'Your situation', s2: 'Your money', s3: 'Your project', optional: 'Optional',
+      status: 'Where do you live today?', il: 'In Israel, citizens or residents', oleh: 'Making aliyah, or new immigrants', abroad: 'Abroad',
+      own: 'Do you already own a home in Israel?', none: 'No', sell: 'Yes, selling it', keep: 'Yes, keeping it',
       age: 'Age of the older borrower', ageErr: 'Please enter an age between 18 and 90.',
-      cur: 'Which currency suits you?', EUR: 'Euro €', ILS: 'Shekel ₪',
-      income: 'Household net income, per month', other: 'Current loan repayments, per month', otherHelp: 'Leave it empty if there are none.',
-      equity: 'Savings available for the purchase', equityHelp: 'Your own money for the purchase, including taxes and costs.',
-      type: 'What are you looking for?', 'new': 'A new-build apartment (under construction)', existing: 'An existing home (ready now, through an agent)',
+      income: 'Household net income, per month', equity: 'Savings for the purchase', other: 'Current loan repayments, per month',
+      type: 'What are you looking for?', 'new': 'A new-build apartment', existing: 'An existing home, through an agent',
       cities: 'Cities you are interested in', jlm: 'Jerusalem', tlv: 'Tel Aviv', netanya: 'Netanya', hadera: 'Hadera', raanana: 'Raanana', batyam: 'Bat Yam', netivot: 'Netivot', cityOther: 'Another city',
-      rooms: 'Number of rooms', trip: 'When is your next trip to Israel?', tripPh: 'For example: March 2027',
-      res: 'Your estimate', empty: 'Choose where you live and whether you own a home, then fill in your age, income and savings to see an estimate.',
-      budget: 'Estimated buying budget up to', loan: 'Mortgage', ofPrice: '{p} of the price', monthly: 'Estimated monthly repayment', years: 'over {n} years',
-      equityUsed: 'Your own funds', tax: 'Estimated purchase tax', fees: 'Lawyer and agent (incl. VAT)',
-      limSavings: 'What limits you: your savings. The bank finances up to {ltv} of the price, so more savings would raise your budget.',
-      limIncome: 'What limits you: your income. This estimate keeps the monthly repayment within {pti} of your net income.',
+      rooms: 'Rooms', trip: 'Next trip to Israel', tripPh: 'For example: March 2027',
+      budget: 'Estimated buying budget up to', budgetShort: 'Your budget', details: 'Details',
+      mixH: 'How it is financed', mixEq: 'Savings', mixLoan: 'Mortgage',
+      kLoan: 'Mortgage', kMonthly: 'Monthly repayment', kTax: 'Purchase tax', kFees: 'Lawyer and agent',
+      ofPrice: '{p} of the price', years: 'over {n} years', vat: 'incl. VAT', taxNote: '2026 brackets',
+      limSavings: 'Your savings set the limit: the bank finances up to {ltv} of the price, so more savings would raise your budget.',
+      limIncome: 'Your income sets the limit: this estimate keeps the monthly repayment within {pti} of your net income.',
       limAge: 'Banks rarely lend past age {age}, so this estimate uses your savings only.',
-      cta: 'Get a personal check from Malki on WhatsApp',
+      cta: 'Get a personal check with Malki',
       fine: 'An estimate only, depending on your file and subject to bank approval. Failure to repay a loan may result in late-payment interest charges and debt collection proceedings.',
       rateLive: 'Rate: €1 = ₪{r} (European Central Bank, {d})', rateFb: 'Approximate rate: €1 = ₪{r}',
+      emptyT: 'Your budget will appear here', emptyP: 'Choose where you live and whether you already own a home, and your budget is calculated at once.',
       aT: 'Draft assumptions (for Malki to confirm)',
       a: ['Financing: up to 75% (only home), 70% (if you sell your current home), 50% (investment or living abroad).',
           'Monthly repayment: up to {pti} of net income (the Bank of Israel allows up to 50%).',
@@ -217,31 +380,32 @@ footer a{color:#F1D27A}
           'Purchase tax: Israel Tax Authority 2026 brackets (living abroad or an additional home: 8%; new immigrants: relief).',
           'Lawyer 1% + VAT. Agent 2% + VAT for an existing home only. Our own fee is not included.'],
       wa: { hi: 'Hello Malki, I used the calculator on your website.', status: 'Where we live', own: 'Home in Israel', age: 'Age', income: 'Net income', other: 'Current loans', equity: 'Savings',
-            type: 'Property', cities: 'Cities', rooms: 'Rooms', trip: 'Next trip', est: 'Estimate', perMonth: 'a month', end: 'I would like a personal check.' }
+            type: 'Property', cities: 'Cities', rooms: 'Rooms', trip: 'Next trip', est: 'Estimate', perMonth: 'a month', loan: 'mortgage', monthly: 'monthly repayment', end: 'I would like a personal check.' }
     },
     fr: {
       doc: 'Israel Home For You | Combien pouvez-vous acheter en Israël ?', back: '← Retour au site', priv: 'Politique de confidentialité',
-      draft: 'Brouillon à valider par Malki et Joanne : les chiffres reposent sur des hypothèses à confirmer.',
-      title: 'Combien pouvez-vous acheter en Israël ?', lead: 'Répondez à quelques questions et obtenez une estimation de votre budget : le prêt, votre apport et la mensualité.',
-      s1k: 'ÉTAPE 1', s1: 'Votre situation', s2k: 'ÉTAPE 2', s2: 'Vos finances', s3k: 'ÉTAPE 3', s3: 'Votre projet (facultatif)',
-      status: 'Où vivez-vous aujourd’hui ?', il: 'En Israël (citoyens ou résidents)', oleh: 'Nous préparons notre alyah, ou sommes nouveaux immigrants', abroad: 'À l’étranger',
-      own: 'Avez-vous déjà un logement en Israël ?', none: 'Non', sell: 'Oui, nous allons le vendre', keep: 'Oui, nous le gardons',
-      age: 'Âge de l’emprunteur le plus âgé', ageErr: 'Merci d’indiquer un âge entre 18 et 90 ans.',
-      cur: 'Dans quelle devise ?', EUR: 'Euro €', ILS: 'Shekel ₪',
-      income: 'Revenus nets du foyer, par mois', other: 'Crédits en cours, par mois', otherHelp: 'Laissez vide si vous n’en avez pas.',
-      equity: 'Apport personnel disponible', equityHelp: 'Votre argent pour l’achat, taxes et frais compris.',
-      type: 'Que recherchez-vous ?', 'new': 'Un projet en construction (neuf)', existing: 'Un bien déjà disponible (via une agence)',
+      draft: 'Brouillon à valider par Malki et Joanne', h1: 'Combien pouvez-vous <b>acheter en Israël ?</b>',
+      lead: 'Quelques questions, et vous voyez tout de suite votre budget d’achat : le prêt, votre apport et la mensualité.',
+      trust1: 'Sans inscription', trust2: 'Résultat mis à jour en direct', trust3: 'Étude personnalisée avec Joanne sur WhatsApp',
+      s1: 'Votre situation', s2: 'Vos finances', s3: 'Votre projet', optional: 'Facultatif',
+      status: 'Où vivez-vous aujourd’hui ?', il: 'En Israël, citoyens ou résidents', oleh: 'Nous préparons notre alyah, ou sommes nouveaux immigrants', abroad: 'À l’étranger',
+      own: 'Avez-vous déjà un logement en Israël ?', none: 'Non', sell: 'Oui, à vendre', keep: 'Oui, on le garde',
+      age: 'Âge de l’emprunteur le plus âgé', ageErr: 'Indiquez un âge entre 18 et 90 ans.',
+      income: 'Revenus nets du foyer, par mois', equity: 'Apport personnel', other: 'Crédits en cours, par mois',
+      type: 'Que recherchez-vous ?', 'new': 'Un appartement neuf (projet en construction)', existing: 'Un bien déjà disponible, via une agence',
       cities: 'Villes qui vous intéressent', jlm: 'Jérusalem', tlv: 'Tel Aviv', netanya: 'Netanya', hadera: 'Hadera', raanana: 'Raanana', batyam: 'Bat Yam', netivot: 'Netivot', cityOther: 'Autre ville',
-      rooms: 'Nombre de pièces', trip: 'Date de votre prochain voyage en Israël', tripPh: 'Par exemple : mars 2027',
-      res: 'Votre estimation', empty: 'Indiquez où vous vivez et si vous avez déjà un logement, puis votre âge, vos revenus et votre apport pour voir l’estimation.',
-      budget: 'Budget d’achat estimé jusqu’à', loan: 'Prêt immobilier', ofPrice: '{p} du prix', monthly: 'Mensualité estimée', years: 'sur {n} ans',
-      equityUsed: 'Votre apport', tax: 'Taxe d’achat estimée', fees: 'Avocat et agence (TVA comprise)',
-      limSavings: 'Ce qui vous limite : votre apport. La banque finance jusqu’à {ltv} du prix : avec plus d’apport, vous pourriez viser plus haut.',
-      limIncome: 'Ce qui vous limite : vos revenus. Cette estimation garde la mensualité sous {pti} de vos revenus nets.',
+      rooms: 'Pièces', trip: 'Prochain voyage en Israël', tripPh: 'Par exemple : mars 2027',
+      budget: 'Budget d’achat estimé jusqu’à', budgetShort: 'Votre budget', details: 'Détails',
+      mixH: 'Comment c’est financé', mixEq: 'Apport', mixLoan: 'Prêt',
+      kLoan: 'Prêt immobilier', kMonthly: 'Mensualité', kTax: 'Taxe d’achat', kFees: 'Avocat et agence',
+      ofPrice: '{p} du prix', years: 'sur {n} ans', vat: 'TVA comprise', taxNote: 'barème 2026',
+      limSavings: 'C’est votre apport qui fixe la limite : la banque finance jusqu’à {ltv} du prix. Avec plus d’apport, vous pourriez viser plus haut.',
+      limIncome: 'Ce sont vos revenus qui fixent la limite : cette estimation garde la mensualité sous {pti} de vos revenus nets.',
       limAge: 'Après {age} ans, les banques prêtent rarement : cette estimation repose sur votre apport seul.',
-      cta: 'Recevoir mon étude personnalisée sur WhatsApp',
+      cta: 'Recevoir mon étude personnalisée',
       fine: 'Estimation indicative, selon votre dossier et sous réserve d’acceptation par la banque. Le non-remboursement d’un prêt peut entraîner des intérêts de retard et des procédures de recouvrement.',
       rateLive: 'Taux : 1 € = {r} ₪ (Banque centrale européenne, {d})', rateFb: 'Taux approximatif : 1 € = {r} ₪',
+      emptyT: 'Votre budget s’affichera ici', emptyP: 'Indiquez où vous vivez et si vous avez déjà un logement : le budget se calcule aussitôt.',
       aT: 'Hypothèses du brouillon (à valider par Malki)',
       a: ['Financement : jusqu’à 75 % (logement unique), 70 % (si vous vendez votre logement actuel), 50 % (investissement ou résidents à l’étranger).',
           'Mensualité : jusqu’à {pti} des revenus nets (la Banque d’Israël autorise jusqu’à 50 %).',
@@ -249,104 +413,197 @@ footer a{color:#F1D27A}
           'Taxe d’achat : barème 2026 de l’administration fiscale israélienne (résidents à l’étranger et logement supplémentaire : 8 % ; nouveaux immigrants : allègement).',
           'Avocat 1 % + TVA. Agence 2 % + TVA seulement pour un bien déjà disponible. Nos honoraires ne sont pas inclus.'],
       wa: { hi: 'Bonjour Joanne, j’ai utilisé le simulateur sur votre site.', status: 'Notre situation', own: 'Logement en Israël', age: 'Âge', income: 'Revenus nets', other: 'Crédits en cours', equity: 'Apport',
-            type: 'Type de bien', cities: 'Villes', rooms: 'Pièces', trip: 'Prochain voyage', est: 'Estimation', perMonth: 'par mois', end: 'Je souhaite une étude personnalisée.' }
+            type: 'Type de bien', cities: 'Villes', rooms: 'Pièces', trip: 'Prochain voyage', est: 'Estimation', perMonth: 'par mois', loan: 'prêt', monthly: 'mensualité', end: 'Je souhaite une étude personnalisée.' }
     }
   };
 
-  var L = 'he', state = { status: '', own: '', cur: '', type: 'new', cities: [] };
+  var L = 'he';
+  var S = { status: '', own: '', cur: '', type: 'new', cities: [], rooms: '', vals: { age: 40, income: 0, equity: 0, other: 0 }, shown: 0 };
   function t(k){ var v = T[L][k]; return v == null ? T.he[k] : v; }
   function fill(s, o){ return s.replace(/\{(\w+)\}/g, function(_, k){ return o[k] != null ? o[k] : ''; }); }
   function pct(x){ return new Intl.NumberFormat(LOC[L], { style: 'percent', maximumFractionDigits: 1 }).format(x); }
+  function pct0(x){ return new Intl.NumberFormat(LOC[L], { style: 'percent', maximumFractionDigits: 0 }).format(x); }
   function money(v, cur){ return new Intl.NumberFormat(LOC[L], { style: 'currency', currency: cur, maximumFractionDigits: 0 }).format(v); }
-  function toIls(v){ return state.cur === 'EUR' ? v * rate.v : v; }
-  function inCur(ils){ return state.cur === 'EUR' ? ils / rate.v : ils; }
-  function other(c){ return c === 'EUR' ? 'ILS' : 'EUR'; }
-  function both(ils){ return { main: money(inCur(ils), state.cur), alt: money(state.cur === 'EUR' ? ils : ils / rate.v, other(state.cur)) }; }
-  function readNum(id){ var d = (document.getElementById(id).value || '').replace(/[^\d]/g, ''); return d === '' ? null : Number(d); }
+  function plain(v){ return new Intl.NumberFormat(LOC[L]).format(v); }
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function toIls(v){ return S.cur === 'EUR' ? v * rate.v : v; }
+  function inCur(ils){ return S.cur === 'EUR' ? ils / rate.v : ils; }
+  function altCur(){ return S.cur === 'EUR' ? 'ILS' : 'EUR'; }
+  function inAlt(ils){ return S.cur === 'EUR' ? ils : ils / rate.v; }
+  function $(id){ return document.getElementById(id); }
+  var ICON_INFO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>';
+  var ICON_WA = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.48-8.41Z"/></svg>';
+  var ICON_CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
 
-  function buildSegs(){
-    var groups = document.querySelectorAll('.seg[data-name]'), i;
-    for (i = 0; i < groups.length; i++) (function(g){
-      var name = g.getAttribute('data-name'), multi = g.getAttribute('data-multi'), opts = g.getAttribute('data-opts').split(','), h = '';
-      opts.forEach(function(o){
-        var on = multi ? state[name].indexOf(o) > -1 : state[name] === o;
-        h += '<label><input type="' + (multi ? 'checkbox' : 'radio') + '" name="' + name + '" value="' + o + '"' + (on ? ' checked' : '') + '><span>' + esc(t(o)) + '</span></label>';
-      });
-      g.innerHTML = h;
-    })(groups[i]);
+  /* sliders and their number boxes */
+  function setRange(id){
+    var r = RANGES[S.cur][id] || [18, 85, 1], el = $('r-' + id);
+    if (id === 'age') r = [18, 85, 1];
+    el.min = r[0]; el.max = r[1]; el.step = r[2];
+    el.value = Math.min(r[1], Math.max(r[0], S.vals[id]));
+    el.style.setProperty('--p', ((el.value - r[0]) / (r[1] - r[0]) * 100) + '%');
+  }
+  function syncBox(id){ $(id).value = id === 'age' ? String(S.vals[id]) : plain(S.vals[id]); }
+  function wireMoney(id){
+    var box = $(id), sl = $('r-' + id);
+    sl.addEventListener('input', function(){ S.vals[id] = Number(sl.value); syncBox(id); setRange(id); compute(); });
+    box.addEventListener('input', function(){ var d = box.value.replace(/[^\d]/g, ''); S.vals[id] = d === '' ? 0 : Number(d); setRange(id); compute(); });
+    box.addEventListener('blur', function(){ syncBox(id); });
+    box.addEventListener('focus', function(){ box.select && box.select(); });
   }
 
-  function render(){
-    var res = document.getElementById('result');
-    var age = readNum('age'), income = readNum('income'), oth = readNum('other') || 0, eq = readNum('equity');
-    var ageErr = document.getElementById('e-age');
-    ageErr.textContent = age != null && (age < 18 || age > 90) ? t('ageErr') : '';
-    document.querySelectorAll('[data-cur]').forEach(function(s){ s.textContent = state.cur === 'EUR' ? '€' : '₪'; });
-    var ready = state.status && state.own && age != null && age >= 18 && age <= 90 && income != null && eq != null && eq > 0;
-    if (!ready){
-      res.innerHTML = '<div class="res-head"><div class="k">' + esc(t('res')) + '</div></div><p class="empty">' + esc(t('empty')) + '</p>';
+  function buildChips(){
+    $('cityChips').innerHTML = CITIES.map(function(c){
+      return '<label class="chip"><input type="checkbox" name="cities" value="' + c + '"' + (S.cities.indexOf(c) > -1 ? ' checked' : '') + '><span>' + esc(t(c)) + '</span></label>';
+    }).join('');
+    $('roomSeg').innerHTML = ROOMS.map(function(r){
+      return '<label><input type="radio" name="rooms" value="' + r + '"' + (S.rooms === r ? ' checked' : '') + '><span>' + r + '</span></label>';
+    }).join('');
+  }
+
+  /* the number that counts */
+  var tween = null;
+  function countTo(el, from, to, fmt){
+    if (tween) cancelAnimationFrame(tween);
+    if (reduce || !isFinite(from) || Math.abs(to - from) < 1){ el.textContent = fmt(to); return; }
+    var t0 = performance.now(), d = 520;
+    (function step(now){
+      var k = Math.min(1, (now - t0) / d), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = fmt(from + (to - from) * e);
+      if (k < 1) tween = requestAnimationFrame(step);
+    })(t0);
+  }
+
+  var last = null;
+  function compute(){
+    var res = $('result'), a = S.vals.age;
+    var ageBad = !(a >= 18 && a <= 90);
+    $('e-age').textContent = ageBad ? t('ageErr') : '';
+    document.querySelectorAll('[data-cur]').forEach(function(s){ s.textContent = S.cur === 'EUR' ? '€' : '₪'; });
+    var answered = (S.status ? 1 : 0) + (S.own ? 1 : 0);
+    if (answered < 2 || ageBad){
+      last = null;
+      res.innerHTML = '<div class="r-top empty"><div class="r-k">' + esc(t('budget')) + '</div><div class="ghost num-tab">' + (S.cur === 'EUR' ? '€ ···' : '₪ ···') + '</div></div>' +
+        '<div class="empty-b"><p><b>' + esc(t('emptyT')) + '</b><br>' + esc(t('emptyP')) + '</p><div class="dots"><i class="' + (S.status ? 'on' : '') + '"></i><i class="' + (S.own ? 'on' : '') + '"></i></div></div>';
+      mbar(null);
       return;
     }
-    var r = K.estimate({ status: state.status, own: state.own, age: age, income: toIls(income), otherLoans: toIls(oth), equity: toIls(eq), existing: state.type === 'existing' });
-    var price = Math.floor(r.price / 10000) * 10000, b = both(price);
+    var r = K.estimate({ status: S.status, own: S.own, age: a, income: toIls(S.vals.income), otherLoans: toIls(S.vals.other), equity: toIls(S.vals.equity), existing: S.type === 'existing' });
+    var price = Math.floor(r.price / 10000) * 10000;
     var lim = r.years <= 0 ? fill(t('limAge'), { age: CFG.endAge }) : r.limit === 'savings' ? fill(t('limSavings'), { ltv: pct(r.ltv) }) : fill(t('limIncome'), { pti: pct(CFG.ptiCap) });
-    function row(label, ils, sub){ var x = both(ils); return '<li><span>' + esc(label) + '</span><span class="v">' + esc(x.main) + '<small>' + esc(sub || x.alt) + '</small></span></li>'; }
-    var h = '<div class="res-head"><div class="k">' + esc(t('budget')) + '</div><div class="big">' + esc(b.main) + '</div><div class="alt">' + esc(b.alt) + '</div></div><div class="res-body"><ul class="rows">';
-    h += row(t('loan'), r.loan, fill(t('ofPrice'), { p: pct(r.ltvUsed) }));
-    h += row(t('monthly'), r.monthly, fill(t('years'), { n: r.years }));
-    h += row(t('equityUsed'), r.equityUsed);
-    h += row(t('tax'), r.tax);
-    h += row(t('fees'), r.lawyer + r.agent);
-    h += '</ul><p class="limit">' + esc(lim) + '</p>';
-    h += '<a class="cta" id="waBtn" target="_blank" rel="noopener" href="' + waLink(r, price, age, income, oth, eq) + '">' + esc(t('cta')) + '</a>';
-    h += '<p class="fine">' + esc(t('fine')) + '<br>' + esc(fill(rate.live ? t('rateLive') : t('rateFb'), { r: rate.v.toFixed(2), d: rate.date })) + '</p>';
-    if (CFG.draft){
-      h += '<div class="assume"><h3>' + esc(t('aT')) + '</h3><ul>';
-      t('a').forEach(function(line){ h += '<li>' + esc(fill(line, { pti: pct(CFG.ptiCap), rate: pct(CFG.rate), age: CFG.endAge })) + '</li>'; });
-      h += '</ul></div>';
+    var total = r.loan + r.equityUsed, loanShare = total > 0 ? r.loan / total : 0;
+    var fresh = !res.querySelector('#bigNum');
+    if (fresh){
+      res.innerHTML =
+        '<div class="r-top"><div class="r-k">' + esc(t('budget')) + '</div><div class="r-big" id="bigNum"></div><div class="r-alt" id="altNum"></div></div>' +
+        '<div class="r-body">' +
+          '<div class="mix-h"><span>' + esc(t('mixH')) + '</span></div>' +
+          '<div class="bar" role="img" id="bar"><div class="loan" id="barLoan"></div></div>' +
+          '<div class="legend"><div><span class="k"><i style="background:var(--gold)"></i>' + esc(t('mixEq')) + ' <b id="lgEqP"></b></span><span class="v" id="lgEq"></span></div>' +
+            '<div><span class="k"><i style="background:var(--sky)"></i>' + esc(t('mixLoan')) + ' <b id="lgLoanP"></b></span><span class="v" id="lgLoan"></span></div></div>' +
+          '<div class="kpis">' +
+            '<div class="kpi"><div class="k">' + esc(t('kLoan')) + '</div><div class="v" id="kLoan"></div><div class="s" id="kLoanS"></div></div>' +
+            '<div class="kpi"><div class="k">' + esc(t('kMonthly')) + '</div><div class="v" id="kMon"></div><div class="s" id="kMonS"></div></div>' +
+            '<div class="kpi"><div class="k">' + esc(t('kTax')) + '</div><div class="v" id="kTax"></div><div class="s">' + esc(t('taxNote')) + '</div></div>' +
+            '<div class="kpi"><div class="k">' + esc(t('kFees')) + '</div><div class="v" id="kFees"></div><div class="s">' + esc(t('vat')) + '</div></div>' +
+          '</div>' +
+          '<div class="insight">' + ICON_INFO + '<span id="lim"></span></div>' +
+          '<a class="cta" id="waBtn" target="_blank" rel="noopener">' + ICON_WA + '<span>' + esc(t('cta')) + '</span></a>' +
+          '<p class="fine"><span>' + esc(t('fine')) + '</span><br><span id="rateLine"></span></p>' +
+          (CFG.draft ? '<details class="assume"><summary>' + esc(t('aT')) + ICON_CHEV + '</summary><ul>' +
+            t('a').map(function(line){ return '<li>' + esc(fill(line, { pti: pct(CFG.ptiCap), rate: pct(CFG.rate), age: CFG.endAge })) + '</li>'; }).join('') + '</ul></details>' : '') +
+        '</div>';
     }
-    res.innerHTML = h + '</div>';
+    var big = $('bigNum'), cur = S.cur;
+    countTo(big, fresh || !last ? 0 : last.shownCur === cur ? last.big : inCur(price), inCur(price), function(v){ return money(v, cur); });
+    $('altNum').textContent = '≈ ' + money(inAlt(price), altCur());
+    $('lgEqP').textContent = pct0(1 - loanShare); $('lgLoanP').textContent = pct0(loanShare);
+    $('bar').setAttribute('aria-label', t('mixEq') + ' ' + pct(1 - loanShare) + ', ' + t('mixLoan') + ' ' + pct(loanShare));
+    $('barLoan').style.setProperty('--cut', ((1 - loanShare) * 100).toFixed(2) + '%');
+    $('lgEq').textContent = money(inCur(r.equityUsed), cur);
+    $('lgLoan').textContent = money(inCur(r.loan), cur);
+    $('kLoan').textContent = money(inCur(r.loan), cur);
+    $('kLoanS').textContent = fill(t('ofPrice'), { p: pct(r.ltvUsed) });
+    $('kMon').textContent = money(inCur(r.monthly), cur);
+    $('kMonS').textContent = r.years > 0 ? fill(t('years'), { n: r.years }) : '-';
+    $('kTax').textContent = money(inCur(r.tax), cur);
+    $('kFees').textContent = money(inCur(r.lawyer + r.agent), cur);
+    $('lim').textContent = lim;
+    $('rateLine').textContent = fill(rate.live ? t('rateLive') : t('rateFb'), { r: rate.v.toFixed(2), d: rate.date });
+    $('waBtn').href = waLink(r, price);
+    last = { big: inCur(price), shownCur: cur, r: r, price: price };
+    mbar(money(inCur(price), cur));
   }
 
-  function waLink(r, price, age, income, oth, eq){
-    var w = t('wa'), c = state.cur, lines = [w.hi, ''];
-    var cities = state.cities.map(function(k){ return t(k); });
-    var co = (document.getElementById('cityOther').value || '').trim(); if (co) cities.push(co);
-    lines.push(w.status + ': ' + t(state.status));
-    lines.push(w.own + ': ' + t(state.own));
-    lines.push(w.age + ': ' + age);
-    lines.push(w.income + ': ' + money(income, c) + ' ' + w.perMonth);
-    if (oth) lines.push(w.other + ': ' + money(oth, c) + ' ' + w.perMonth);
-    lines.push(w.equity + ': ' + money(eq, c));
-    lines.push(w.type + ': ' + t(state.type));
+  /* phone: a small bar with the budget while the result card is off screen */
+  var resultVisible = false;
+  function mbar(text){
+    var m = $('mbar');
+    if (text) $('mbarV').textContent = text;
+    var show = !!text && !resultVisible;
+    m.classList.toggle('show', show);
+    document.body.classList.toggle('has-mbar', !!text);
+  }
+  if ('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){ resultVisible = es[0].isIntersecting; mbar(last ? money(last.big, last.shownCur) : null); }, { threshold: 0.15 }).observe($('result'));
+  }
+
+  function waLink(r, price){
+    var w = t('wa'), c = S.cur, lines = [w.hi, ''];
+    var cities = S.cities.map(function(k){ return t(k); });
+    var co = ($('cityOther').value || '').trim(); if (co) cities.push(co);
+    lines.push(w.status + ': ' + t(S.status));
+    lines.push(w.own + ': ' + t(S.own));
+    lines.push(w.age + ': ' + S.vals.age);
+    lines.push(w.income + ': ' + money(S.vals.income, c) + ' ' + w.perMonth);
+    if (S.vals.other) lines.push(w.other + ': ' + money(S.vals.other, c) + ' ' + w.perMonth);
+    lines.push(w.equity + ': ' + money(S.vals.equity, c));
+    lines.push(w.type + ': ' + t(S.type));
     if (cities.length) lines.push(w.cities + ': ' + cities.join(', '));
-    var rooms = document.getElementById('rooms').value; if (rooms) lines.push(w.rooms + ': ' + rooms);
-    var trip = (document.getElementById('trip').value || '').trim(); if (trip) lines.push(w.trip + ': ' + trip);
+    if (S.rooms) lines.push(w.rooms + ': ' + S.rooms);
+    var trip = ($('trip').value || '').trim(); if (trip) lines.push(w.trip + ': ' + trip);
     lines.push('');
-    lines.push(w.est + ': ' + money(price, 'ILS') + ' (' + money(price / rate.v, 'EUR') + '), ' + t('loan') + ' ' + money(r.loan, 'ILS') + ', ' + t('monthly') + ' ' + money(r.monthly, 'ILS'));
+    lines.push(w.est + ': ' + money(price, 'ILS') + ' (' + money(price / rate.v, 'EUR') + '), ' + w.loan + ' ' + money(r.loan, 'ILS') + ', ' + w.monthly + ' ' + money(r.monthly, 'ILS'));
     lines.push('');
     lines.push(w.end);
     return 'https://wa.me/' + WA[L] + '?text=' + encodeURIComponent(lines.join('\n'));
+  }
+
+  function switchCur(to){
+    if (S.cur === to) return;
+    if (S.cur){
+      ['income', 'equity', 'other'].forEach(function(id){
+        var step = RANGES[to][id][2], v = to === 'ILS' ? S.vals[id] * rate.v : S.vals[id] / rate.v;
+        S.vals[id] = Math.round(v / step) * step;
+      });
+      if (last) last = null;
+    }
+    S.cur = to;
+    document.querySelectorAll('input[name=cur]').forEach(function(i){ i.checked = i.value === to; });
+    ['income', 'equity', 'other'].forEach(function(id){ setRange(id); syncBox(id); });
   }
 
   function applyLang(l){
     L = l;
     document.documentElement.lang = l; document.documentElement.dir = l === 'he' ? 'rtl' : 'ltr';
     document.title = t('doc');
-    if (!state.cur) state.cur = l === 'he' ? 'ILS' : 'EUR';
+    if (!S.cur){
+      var c = l === 'he' ? 'ILS' : 'EUR';
+      S.vals.income = c === 'EUR' ? 6000 : 22000; S.vals.equity = c === 'EUR' ? 150000 : 550000; S.vals.other = 0;
+      switchCur(c);
+    }
     document.querySelectorAll('[data-t]').forEach(function(el){ el.textContent = t(el.getAttribute('data-t')); });
-    document.getElementById('backLink').textContent = t('back');
-    document.getElementById('backLink').href = 'index.html?lang=' + l + '#calc';
-    document.getElementById('homeLink').href = 'index.html?lang=' + l;
-    document.getElementById('footHome').href = 'index.html?lang=' + l;
-    document.getElementById('footPriv').textContent = t('priv');
-    document.getElementById('footPriv').href = 'privacy.html?lang=' + l;
-    document.getElementById('cityOther').placeholder = t('cityOther');
-    document.getElementById('trip').placeholder = t('tripPh');
-    var bar = document.getElementById('draftBar'); bar.hidden = !CFG.draft; bar.textContent = t('draft');
-    document.querySelectorAll('.lang-sw button').forEach(function(b){ if (b.getAttribute('data-lang') === l) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
-    buildSegs(); render();
+    $('h1').innerHTML = t('h1');
+    $('backLink').textContent = t('back'); $('backLink').href = 'index.html?lang=' + l + '#calc';
+    $('homeLink').href = 'index.html?lang=' + l; $('footHome').href = 'index.html?lang=' + l;
+    $('footPriv').textContent = t('priv'); $('footPriv').href = 'privacy.html?lang=' + l;
+    $('cityOther').placeholder = t('cityOther'); $('trip').placeholder = t('tripPh');
+    $('draftBadge').hidden = !CFG.draft;
+    document.querySelectorAll('.lang button').forEach(function(b){ if (b.getAttribute('data-lang') === l) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+    buildChips();
+    ['income', 'equity', 'other', 'age'].forEach(function(id){ setRange(id); syncBox(id); });
+    $('result').innerHTML = ''; last = null;
+    compute();
   }
 
   function pick(){
@@ -357,19 +614,17 @@ footer a{color:#F1D27A}
 
   document.addEventListener('change', function(e){
     var el = e.target; if (!el.name) return;
-    if (el.type === 'radio') state[el.name] = el.value;
-    else if (el.type === 'checkbox'){ var a = state[el.name], i = a.indexOf(el.value); if (el.checked && i < 0) a.push(el.value); if (!el.checked && i > -1) a.splice(i, 1); }
-    render();
+    if (el.name === 'cur'){ switchCur(el.value); compute(); return; }
+    if (el.type === 'radio') S[el.name] = el.value;
+    else if (el.type === 'checkbox'){ var arr = S[el.name], i = arr.indexOf(el.value); if (el.checked && i < 0) arr.push(el.value); if (!el.checked && i > -1) arr.splice(i, 1); }
+    compute();
   });
-  document.getElementById('calc').addEventListener('input', render);
-  document.getElementById('calc').addEventListener('submit', function(e){ e.preventDefault(); });
-  // thousands separators once the visitor leaves a money field
-  ['income', 'other', 'equity'].forEach(function(id){
-    var el = document.getElementById(id);
-    el.addEventListener('blur', function(){ var n = readNum(id); el.value = n == null ? '' : new Intl.NumberFormat(LOC[L]).format(n); });
-  });
+  // free-text answers only change the WhatsApp message, not the numbers
+  ['cityOther', 'trip'].forEach(function(id){ $(id).addEventListener('input', function(){ if (last && $('waBtn')) $('waBtn').href = waLink(last.r, last.price); }); });
+  $('calc').addEventListener('submit', function(e){ e.preventDefault(); });
+  ['income', 'equity', 'other', 'age'].forEach(wireMoney);
   document.addEventListener('click', function(e){
-    var b = e.target.closest && e.target.closest('.lang-sw button[data-lang]'); if (!b) return;
+    var b = e.target.closest && e.target.closest('.lang button[data-lang]'); if (!b) return;
     var l = b.getAttribute('data-lang');
     try { localStorage.setItem('ih4u-lang', l); } catch (err) {}
     try { var u = new URL(location.href); u.searchParams.set('lang', l); history.replaceState(null, '', u.pathname + u.search + u.hash); } catch (err) {}
@@ -383,7 +638,7 @@ footer a{color:#F1D27A}
     if (ctl) setTimeout(function(){ ctl.abort(); }, 5000);
     fetch('https://api.frankfurter.dev/v1/latest?from=EUR&to=ILS', ctl ? { signal: ctl.signal } : {})
       .then(function(r){ return r.json(); })
-      .then(function(j){ if (j && j.rates && j.rates.ILS > 2 && j.rates.ILS < 6){ rate = { v: j.rates.ILS, date: j.date, live: true }; render(); } })
+      .then(function(j){ if (j && j.rates && j.rates.ILS > 2 && j.rates.ILS < 6){ rate = { v: j.rates.ILS, date: j.date, live: true }; compute(); } })
       .catch(function(){});
   } catch (e) {}
 })();
