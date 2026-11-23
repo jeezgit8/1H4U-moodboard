@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Israel Home For You | מדיניות פרטיות</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="images/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="images/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300..800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B1F3A;--ink:#1B5F9E;--paper:#F5FAFF;--line:#D5E3F0;--text:#3C4A63;
+  --gold:linear-gradient(135deg,#B8892B 0%,#F1D27A 45%,#D4AF37 70%,#A9781F 100%)}
+*{box-sizing:border-box;margin:0}
+body{font-family:"Assistant","Heebo",system-ui,sans-serif;background:#fff;color:var(--navy);line-height:1.6}
+a{color:var(--ink)}
+.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px clamp(16px,4vw,48px);background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .brand img{display:block;height:44px;width:auto}
+.top .end{display:flex;align-items:center;gap:18px}
+.back{font-weight:700;text-decoration:none;color:var(--ink)}
+.lang-sw{display:flex;gap:6px;align-items:center;font-weight:700;font-size:14px;color:#8aa0b8}
+.lang-sw button{border:0;background:none;font:inherit;color:var(--navy);cursor:pointer;padding:4px 2px;opacity:.55}
+.lang-sw button[aria-current="true"]{opacity:1;text-decoration:underline;text-underline-offset:5px;text-decoration-color:#D4AF37;text-decoration-thickness:2px}
+.hero{padding:clamp(40px,6vw,80px) clamp(16px,5vw,80px) clamp(24px,3vw,40px);background:var(--paper);border-bottom:1px solid var(--line)}
+.wrap{max-width:760px;margin:0 auto}
+h1{font-size:clamp(30px,4vw,48px);font-weight:800;line-height:1.1;letter-spacing:-.02em}
+.rule{display:block;width:76px;height:4px;margin:18px 0;border-radius:2px;background:var(--gold)}
+.updated{font-size:15px;color:var(--text)}
+main{padding:clamp(24px,4vw,48px) clamp(16px,5vw,80px) clamp(48px,6vw,80px)}
+main section{max-width:760px;margin:0 auto 28px}
+h2{font-size:clamp(21px,2vw,26px);font-weight:800;line-height:1.25;margin-bottom:8px}
+p,li{font-size:18px;color:var(--navy)}
+p{margin-bottom:10px}
+ul{margin:0 0 10px;padding-inline-start:0;list-style:none}
+li{position:relative;padding-inline-start:22px;margin-bottom:6px}
+li::before{content:"";position:absolute;inset-inline-start:2px;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--gold)}
+footer{padding:28px clamp(16px,5vw,80px);background:var(--navy);color:#fff;text-align:center;font-size:14px}
+footer a{color:#F1D27A}
+@media (max-width:560px){.back{display:none}.top .brand img{height:36px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" id="homeLink" href="index.html"><img src="images/logo-ih4u-on-light.png" alt="IH4U Israel Home For You" width="528" height="173"></a>
+  <div class="end">
+    <a class="back" id="backLink" href="index.html"></a>
+    <div class="lang-sw" role="group" aria-label="Language"><button type="button" data-lang="he">HE</button><span aria-hidden="true">·</span><button type="button" data-lang="en">EN</button><span aria-hidden="true">·</span><button type="button" data-lang="fr">FR</button></div>
+  </div>
+</header>
+<section class="hero">
+  <div class="wrap">
+    <h1 id="title"></h1>
+    <i class="rule" aria-hidden="true"></i>
+    <p class="updated" id="updated"></p>
+  </div>
+</section>
+<main id="body"></main>
+<footer><span>© Israel Home For You</span> · <a id="footHome" href="index.html">israelhome4u.co.il</a></footer>
+<script>
+(function(){
+  var LANGS = ['he','en','fr'], MAIL = 'israelh4u@gmail.com';
+  var T = {
+    he: {
+      doc: 'Israel Home For You | מדיניות פרטיות', title: 'מדיניות פרטיות', back: '→ חזרה לאתר', updated: 'עודכן ב-23 בנובמבר 2026',
+      s: [
+        ['מי אנחנו', ['Israel Home For You (IH4U) מלווה משפחות דוברות צרפתית ברכישת נכס בישראל: נדל"ן, ייעוץ משכנתאות וליווי מקצה לקצה. אנחנו פועלים מבית שמש, ישראל. לכל שאלה על המידע שלכם: {mail}.']],
+        ['איזה מידע אנחנו אוספים', ['כשאתם ממלאים טופס (בפייסבוק, באינסטגרם או באתר) או כותבים לנו, אנחנו מקבלים:', '• שם, טלפון וכתובת מייל', '• התשובות שלכם על הפרויקט: מטרת הרכישה, לוח הזמנים ומה הכי חשוב לכם', '• ההודעות שאתם שולחים לנו']],
+        ['למה אנחנו משתמשים בו', ['רק כדי לחזור אליכם בנוגע לפרויקט הנדל"ן או המשכנתא שלכם, לענות על שאלות ולשלוח לכם מידע שביקשתם. אנחנו מסתמכים על ההסכמה שנתתם כששלחתם את הטופס.']],
+        ['מי רואה את המידע', ['• צוות Israel Home For You', '• Kivi Media, שמנהלת עבורנו את הטפסים והפרסום מבחינה טכנית', '• Meta (פייסבוק ואינסטגרם), כשאתם ממלאים טופס בפלטפורמות שלה, לפי מדיניות הפרטיות של Meta', 'אנחנו לא מוכרים את המידע שלכם לאף אחד.']],
+        ['כמה זמן הוא נשמר', ['כל עוד הוא נחוץ כדי ללוות את הפרויקט שלכם, או עד שתבקשו שנמחק אותו.']],
+        ['הזכויות שלכם', ['אתם יכולים לבקש לראות את המידע שלכם, לתקן אותו, למחוק אותו או לבטל את ההסכמה שלכם בכל רגע, בכתיבה אל {mail}. תושבי האיחוד האירופי רשאים גם לפנות לרשות להגנת המידע במדינתם (בצרפת: CNIL).']],
+        ['עוגיות באתר', ['האתר לא משתמש בעוגיות פרסום או מדידה. הוא שומר בדפדפן שלכם רק את השפה שבחרתם, וטוען גופנים מ-Google Fonts.']],
+        ['שינויים', ['אם נשנה את הדרך שבה אנחנו מטפלים במידע (למשל אם נוסיף כלי מדידה לאתר), נעדכן את הדף הזה ואת התאריך שבראשו.']]
+      ]
+    },
+    en: {
+      doc: 'Israel Home For You | Privacy policy', title: 'Privacy policy', back: '← Back to the site', updated: 'Updated November 23, 2026',
+      s: [
+        ['Who we are', ['Israel Home For You (IH4U) helps French-speaking families buy property in Israel: real estate, mortgage advice and support from start to finish. We are based in Beit Shemesh, Israel. For any question about your data: {mail}.']],
+        ['What we collect', ['When you fill in a form (on Facebook, Instagram or this website) or write to us, we receive:', '• Your name, phone number and email address', '• Your answers about your project: why you are buying, your timeline and what matters most to you', '• The messages you send us']],
+        ['Why we use it', ['Only to get back to you about your property or mortgage project, answer your questions and send you the information you asked for. We rely on the consent you give when you send the form.']],
+        ['Who sees it', ['• The Israel Home For You team', '• Kivi Media, which runs our forms and advertising for us on the technical side', '• Meta (Facebook and Instagram), when you fill in a form on its platforms, under Meta’s own privacy policy', 'We never sell your data to anyone.']],
+        ['How long we keep it', ['As long as it is needed to support your project, or until you ask us to delete it.']],
+        ['Your rights', ['You can ask to see, correct or delete your data, or withdraw your consent, at any time by writing to {mail}. Residents of the European Union may also contact the data protection authority in their country (in France: the CNIL).']],
+        ['Cookies on this site', ['This site does not use advertising or analytics cookies. It only stores the language you chose in your browser, and it loads fonts from Google Fonts.']],
+        ['Changes', ['If we change how we handle your data (for example, if we add a measurement tool to the site), we will update this page and the date at the top.']]
+      ]
+    },
+    fr: {
+      doc: 'Israel Home For You | Politique de confidentialité', title: 'Politique de confidentialité', back: '← Retour au site', updated: 'Mise à jour le 23 novembre 2026',
+      s: [
+        ['Qui sommes-nous', ['Israel Home For You (IH4U) accompagne les familles francophones qui achètent un bien en Israël : immobilier, conseil en crédit et accompagnement de A à Z. Nous sommes basés à Beit Shemesh, en Israël. Pour toute question sur vos données : {mail}.']],
+        ['Les données que nous recevons', ['Lorsque vous remplissez un formulaire (sur Facebook, Instagram ou ce site) ou que vous nous écrivez, nous recevons :', '• Vos nom, téléphone et adresse e-mail', '• Vos réponses sur votre projet : l’objectif de l’achat, votre calendrier et ce qui compte le plus pour vous', '• Les messages que vous nous envoyez']],
+        ['Pourquoi nous les utilisons', ['Uniquement pour vous recontacter au sujet de votre projet immobilier ou de votre crédit, répondre à vos questions et vous envoyer les informations demandées. Nous nous appuyons sur le consentement que vous donnez en envoyant le formulaire.']],
+        ['Qui y a accès', ['• L’équipe Israel Home For You', '• Kivi Media, qui gère pour nous la partie technique des formulaires et de la publicité', '• Meta (Facebook et Instagram), lorsque vous remplissez un formulaire sur ses plateformes, selon la politique de confidentialité de Meta', 'Nous ne vendons jamais vos données.']],
+        ['Durée de conservation', ['Aussi longtemps que nécessaire pour accompagner votre projet, ou jusqu’à ce que vous nous demandiez de les supprimer.']],
+        ['Vos droits', ['Vous pouvez à tout moment demander à consulter, corriger ou supprimer vos données, ou retirer votre consentement, en écrivant à {mail}. Les résidents de l’Union européenne peuvent aussi s’adresser à l’autorité de protection des données de leur pays (en France : la CNIL).']],
+        ['Cookies sur ce site', ['Ce site n’utilise pas de cookies publicitaires ni de mesure d’audience. Il enregistre seulement dans votre navigateur la langue que vous avez choisie, et il charge des polices depuis Google Fonts.']],
+        ['Modifications', ['Si nous changeons la façon dont nous traitons vos données (par exemple en ajoutant un outil de mesure au site), nous mettrons à jour cette page et la date indiquée en haut.']]
+      ]
+    }
+  };
+  function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function mail(t){ return esc(t).replace('{mail}', '<a href="mailto:' + MAIL + '" dir="ltr">' + MAIL + '</a>'); }
+  function pick(){
+    var m = /(?:^|[?&])lang=(he|en|fr)(?:&|$)/.exec(location.search); if (m) return m[1];
+    try { var s = localStorage.getItem('ih4u-lang'); if (LANGS.indexOf(s) > -1) return s; } catch (e) {}
+    return 'he';
+  }
+  function render(L){
+    var t = T[L], h = '';
+    document.documentElement.lang = L; document.documentElement.dir = L === 'he' ? 'rtl' : 'ltr';
+    document.title = t.doc;
+    document.getElementById('title').textContent = t.title;
+    document.getElementById('updated').textContent = t.updated;
+    document.getElementById('backLink').textContent = t.back;
+    document.getElementById('backLink').href = 'index.html?lang=' + L;
+    document.getElementById('homeLink').href = 'index.html?lang=' + L;
+    document.getElementById('footHome').href = 'index.html?lang=' + L;
+    t.s.forEach(function(sec){
+      var body = '', inList = false;
+      sec[1].forEach(function(p){
+        if (p.indexOf('• ') === 0){ if (!inList){ body += '<ul>'; inList = true; } body += '<li>' + mail(p.slice(2)) + '</li>'; }
+        else { if (inList){ body += '</ul>'; inList = false; } body += '<p>' + mail(p) + '</p>'; }
+      });
+      if (inList) body += '</ul>';
+      h += '<section><h2>' + esc(sec[0]) + '</h2>' + body + '</section>';
+    });
+    document.getElementById('body').innerHTML = h;
+    var b = document.querySelectorAll('.lang-sw button');
+    for (var i = 0; i < b.length; i++){ if (b[i].getAttribute('data-lang') === L) b[i].setAttribute('aria-current', 'true'); else b[i].removeAttribute('aria-current'); }
+  }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('.lang-sw button[data-lang]'); if (!b) return;
+    var L = b.getAttribute('data-lang');
+    try { localStorage.setItem('ih4u-lang', L); } catch (err) {}
+    try { var u = new URL(location.href); u.searchParams.set('lang', L); history.replaceState(null, '', u.pathname + u.search + u.hash); } catch (err) {}
+    render(L);
+  });
+  render(pick());
+})();
+</script>
+</body>
+</html>
