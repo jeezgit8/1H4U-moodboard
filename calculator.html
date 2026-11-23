@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Israel Home For You | כמה תוכלו לקנות בישראל?</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="images/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="images/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300..800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B1F3A;--ink:#1B5F9E;--blue:#124C7E;--sky:#4097DB;--paper:#F5FAFF;--line:#D5E3F0;--text:#3C4A63;--sun:#F6CF49;--sun-hover:#EFC02C;--teal:#42C4C3;
+  --gold:linear-gradient(135deg,#B8892B 0%,#F1D27A 45%,#D4AF37 70%,#A9781F 100%)}
+*{box-sizing:border-box;margin:0}
+body{font-family:"Assistant","Heebo",system-ui,sans-serif;background:#fff;color:var(--navy);line-height:1.55}
+a{color:var(--ink)}
+.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px clamp(16px,4vw,48px);background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .brand img{display:block;height:44px;width:auto}
+.top .end{display:flex;align-items:center;gap:18px}
+.back{font-weight:700;text-decoration:none;color:var(--ink)}
+.lang-sw{display:flex;gap:6px;align-items:center;font-weight:700;font-size:14px;color:#6b7f96}
+.lang-sw button{border:0;background:none;font:inherit;color:var(--navy);cursor:pointer;padding:4px 2px;opacity:.6}
+.lang-sw button[aria-current="true"]{opacity:1;text-decoration:underline;text-underline-offset:5px;text-decoration-color:#D4AF37;text-decoration-thickness:2px}
+.draft{background:#FFF4CC;border-bottom:1px solid #EAD48A;color:var(--navy);font-size:15px;font-weight:600;padding:10px clamp(16px,4vw,48px);text-align:center}
+.hero{padding:clamp(32px,5vw,64px) clamp(16px,5vw,80px) clamp(20px,3vw,32px);background:var(--paper);border-bottom:1px solid var(--line)}
+.wrap{max-width:1140px;margin:0 auto}
+h1{font-size:clamp(30px,4vw,50px);font-weight:800;line-height:1.1;letter-spacing:-.02em}
+.rule{display:block;width:76px;height:4px;margin:16px 0;border-radius:2px;background:var(--gold)}
+.lead{max-width:62ch;font-size:clamp(17px,1.4vw,20px);color:var(--navy)}
+main{padding:clamp(20px,3vw,40px) clamp(16px,5vw,80px) clamp(48px,6vw,80px)}
+.grid{max-width:1140px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+form{display:flex;flex-direction:column;gap:28px;min-width:0}
+fieldset{border:0;padding:0;min-width:0}
+.step{font-size:13px;font-weight:800;letter-spacing:.06em;color:var(--ink);margin-bottom:4px}
+h2{font-size:clamp(21px,2vw,26px);font-weight:800;line-height:1.2;margin-bottom:14px}
+.q{margin-bottom:18px}
+.q:last-child{margin-bottom:0}
+.lbl{display:block;font-size:17px;font-weight:700;color:var(--navy);margin-bottom:8px}
+.help{display:block;font-size:14px;color:rgba(11,31,58,.72);margin-top:6px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label{position:relative;display:flex}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg span{display:inline-flex;align-items:center;min-height:46px;padding:8px 16px;border:1.5px solid var(--line);border-radius:6px;background:#fff;color:var(--navy);font-size:16px;font-weight:600;cursor:pointer;transition:border-color .2s,background .2s}
+.seg span:hover{border-color:var(--sky)}
+.seg input:checked+span{border-color:var(--blue);background:#E8F2FC;color:var(--navy);box-shadow:inset 0 0 0 1px var(--blue)}
+.seg input:focus-visible+span{outline:3px solid var(--sky);outline-offset:2px}
+.seg.col{flex-direction:column}
+.seg.col span{width:100%}
+.num{display:flex;align-items:stretch;max-width:340px;border:1.5px solid var(--line);border-radius:6px;background:#fff;overflow:hidden}
+.num:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px rgba(64,151,219,.25)}
+.num input{flex:1;min-width:0;border:0;padding:11px 14px;font:inherit;font-size:18px;font-weight:600;color:var(--navy);background:#fff;outline:0}
+.num input::placeholder{color:rgba(11,31,58,.38);font-weight:400}
+.num .cur{display:flex;align-items:center;padding:0 14px;background:var(--paper);color:var(--navy);font-weight:700;border-inline-start:1.5px solid var(--line)}
+.txt{width:100%;max-width:340px;border:1.5px solid var(--line);border-radius:6px;padding:11px 14px;font:inherit;font-size:17px;color:var(--navy);background:#fff}
+.txt:focus{border-color:var(--blue);outline:0;box-shadow:0 0 0 3px rgba(64,151,219,.25)}
+select.txt{appearance:auto}
+.err{display:block;color:#B42318;font-size:14px;font-weight:600;margin-top:6px}
+.err:empty{display:none}
+/* result */
+.res{position:sticky;top:88px;border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:0 10px 30px rgba(11,31,58,.08);overflow:hidden;min-width:0}
+.res-head{padding:20px 22px;background:var(--navy);color:#fff}
+.res-head .k{font-size:15px;font-weight:600;color:rgba(255,255,255,.85)}
+.res-head .big{font-size:clamp(34px,4vw,46px);font-weight:800;line-height:1.1;margin-top:4px;color:#fff}
+.res-head .alt{font-size:17px;color:rgba(255,255,255,.85);margin-top:2px}
+.res-body{padding:18px 22px 22px}
+.empty{padding:26px 22px;font-size:17px;color:var(--text)}
+.rows{list-style:none;padding:0;margin:0 0 14px}
+.rows li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:16px}
+.rows li:last-child{border-bottom:0}
+.rows .v{font-weight:800;white-space:nowrap;text-align:end}
+.rows .v small{display:block;font-weight:500;font-size:13px;color:rgba(11,31,58,.72)}
+.limit{background:var(--paper);border-inline-start:4px solid var(--teal);padding:10px 14px;border-radius:4px;font-size:15.5px;margin-bottom:16px}
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:10px 20px;border-radius:2px;background:var(--sun);color:var(--navy);font-weight:800;font-size:17px;text-decoration:none;text-align:center}
+.cta:hover{background:var(--sun-hover)}
+.cta[aria-disabled="true"]{opacity:.55;pointer-events:none}
+.fine{font-size:13.5px;color:rgba(11,31,58,.72);margin-top:14px}
+.assume{margin-top:16px;border-top:1px dashed #EAD48A;padding-top:12px}
+.assume h3{font-size:15px;font-weight:800;margin-bottom:6px}
+.assume ul{margin:0;padding-inline-start:18px;font-size:14px;color:var(--navy)}
+.assume li{margin-bottom:4px}
+footer{padding:28px clamp(16px,5vw,80px);background:var(--navy);color:#fff;text-align:center;font-size:14px}
+footer a{color:#F1D27A}
+@media (max-width:900px){.grid{grid-template-columns:1fr}.res{position:static}}
+@media (max-width:560px){.back{display:none}.top .brand img{height:36px}.num,.txt{max-width:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" id="homeLink" href="index.html"><img src="images/logo-ih4u-on-light.png" alt="IH4U Israel Home For You" width="528" height="173"></a>
+  <div class="end">
+    <a class="back" id="backLink" href="index.html#calc"></a>
+    <div class="lang-sw" role="group" aria-label="Language"><button type="button" data-lang="he">HE</button><span aria-hidden="true">·</span><button type="button" data-lang="en">EN</button><span aria-hidden="true">·</span><button type="button" data-lang="fr">FR</button></div>
+  </div>
+</header>
+<div class="draft" id="draftBar" hidden></div>
+<section class="hero"><div class="wrap">
+  <h1 data-t="title"></h1>
+  <i class="rule" aria-hidden="true"></i>
+  <p class="lead" data-t="lead"></p>
+</div></section>
+<main>
+  <div class="grid">
+    <form id="calc" novalidate>
+      <fieldset>
+        <p class="step" data-t="s1k"></p>
+        <h2 data-t="s1"></h2>
+        <div class="q"><span class="lbl" id="l-status" data-t="status"></span>
+          <div class="seg col" role="radiogroup" aria-labelledby="l-status" data-name="status" data-opts="il,oleh,abroad"></div></div>
+        <div class="q"><span class="lbl" id="l-own" data-t="own"></span>
+          <div class="seg" role="radiogroup" aria-labelledby="l-own" data-name="own" data-opts="none,sell,keep"></div></div>
+        <div class="q"><label class="lbl" for="age" data-t="age"></label>
+          <div class="num" style="max-width:160px"><input id="age" name="age" inputmode="numeric" autocomplete="off" maxlength="3"></div>
+          <span class="err" id="e-age"></span></div>
+      </fieldset>
+      <fieldset>
+        <p class="step" data-t="s2k"></p>
+        <h2 data-t="s2"></h2>
+        <div class="q"><span class="lbl" id="l-cur" data-t="cur"></span>
+          <div class="seg" role="radiogroup" aria-labelledby="l-cur" data-name="cur" data-opts="EUR,ILS"></div></div>
+        <div class="q"><label class="lbl" for="income" data-t="income"></label>
+          <div class="num"><input id="income" name="income" inputmode="numeric" autocomplete="off"><span class="cur" data-cur></span></div></div>
+        <div class="q"><label class="lbl" for="other" data-t="other"></label>
+          <div class="num"><input id="other" name="other" inputmode="numeric" autocomplete="off" placeholder="0"><span class="cur" data-cur></span></div>
+          <span class="help" data-t="otherHelp"></span></div>
+        <div class="q"><label class="lbl" for="equity" data-t="equity"></label>
+          <div class="num"><input id="equity" name="equity" inputmode="numeric" autocomplete="off"><span class="cur" data-cur></span></div>
+          <span class="help" data-t="equityHelp"></span></div>
+      </fieldset>
+      <fieldset>
+        <p class="step" data-t="s3k"></p>
+        <h2 data-t="s3"></h2>
+        <div class="q"><span class="lbl" id="l-type" data-t="type"></span>
+          <div class="seg col" role="radiogroup" aria-labelledby="l-type" data-name="type" data-opts="new,existing"></div></div>
+        <div class="q"><span class="lbl" id="l-cities" data-t="cities"></span>
+          <div class="seg" role="group" aria-labelledby="l-cities" data-name="cities" data-multi="1" data-opts="jlm,tlv,netanya,hadera,raanana,batyam,netivot"></div>
+          <input class="txt" id="cityOther" style="margin-top:10px" autocomplete="off"></div>
+        <div class="q"><label class="lbl" for="rooms" data-t="rooms"></label>
+          <select class="txt" id="rooms" style="max-width:160px"><option value="">-</option><option>2</option><option>3</option><option>4</option><option>5</option><option value="6+">6+</option></select></div>
+        <div class="q"><label class="lbl" for="trip" data-t="trip"></label>
+          <input class="txt" id="trip" autocomplete="off"></div>
+      </fieldset>
+    </form>
+    <aside class="res" id="result" aria-live="polite"></aside>
+  </div>
+</main>
+<footer><span>© Israel Home For You</span> · <a id="footHome" href="index.html">israelhome4u.co.il</a> · <a id="footPriv" href="privacy.html"></a></footer>
+<script src="calculator-core.js"></script>
+<script>
+(function(){
+  var K = window.IH4UCalc, CFG = K.CONFIG, LANGS = ['he','en','fr'];
+  var WA = { he: '972544991022', en: '972544991022', fr: '33611748064' };
+  var LOC = { he: 'he-IL', en: 'en-US', fr: 'fr-FR' };
+  var rate = { v: CFG.eurIls, date: CFG.eurIlsDate, live: false };
+
+  var T = {
+    he: {
+      doc: 'Israel Home For You | כמה תוכלו לקנות בישראל?', back: '→ חזרה לאתר', priv: 'מדיניות פרטיות',
+      draft: 'טיוטה לבדיקה של מלכי וג׳ואן: המספרים מבוססים על הנחות שעדיין צריך לאשר.',
+      title: 'כמה תוכלו לקנות בישראל?', lead: 'ענו על כמה שאלות וקבלו הערכה של תקציב הרכישה שלכם: כמה משכנתא, כמה הון עצמי ומה ההחזר החודשי.',
+      s1k: 'שלב 1', s1: 'המצב שלכם', s2k: 'שלב 2', s2: 'הכסף שלכם', s3k: 'שלב 3', s3: 'הפרויקט שלכם (לא חובה)',
+      status: 'איפה אתם גרים היום?', il: 'בישראל (אזרחים או תושבים)', oleh: 'עולים לישראל או עולים חדשים', abroad: 'בחו״ל',
+      own: 'יש לכם כבר דירה בישראל?', none: 'לא', sell: 'כן, נמכור אותה', keep: 'כן, נשאיר אותה',
+      age: 'גיל הלווה המבוגר מביניכם', ageErr: 'נא להזין גיל בין 18 ל-90.',
+      cur: 'באיזה מטבע נוח לכם?', EUR: 'יורו €', ILS: 'שקל ₪',
+      income: 'הכנסה נטו של משק הבית, בחודש', other: 'החזרי הלוואות קיימות, בחודש', otherHelp: 'אם אין, השאירו ריק.',
+      equity: 'הון עצמי זמין לרכישה', equityHelp: 'הכסף שלכם לרכישה, כולל מיסים ועלויות.',
+      type: 'איזה נכס אתם מחפשים?', 'new': 'דירה חדשה מקבלן (בבנייה)', existing: 'דירה קיימת (מוכנה, דרך מתווך)',
+      cities: 'ערים שמעניינות אתכם', jlm: 'ירושלים', tlv: 'תל אביב', netanya: 'נתניה', hadera: 'חדרה', raanana: 'רעננה', batyam: 'בת ים', netivot: 'נתיבות', cityOther: 'עיר אחרת',
+      rooms: 'מספר חדרים', trip: 'מתי הנסיעה הבאה שלכם לישראל?', tripPh: 'למשל: מרץ 2027',
+      res: 'ההערכה שלכם', empty: 'בחרו איפה אתם גרים ואם יש לכם דירה, ומלאו את הגיל, ההכנסה וההון העצמי כדי לראות הערכה.',
+      budget: 'תקציב רכישה משוער עד', loan: 'משכנתא', ofPrice: '{p} ממחיר הדירה', monthly: 'החזר חודשי משוער', years: 'ל-{n} שנים',
+      equityUsed: 'ההון העצמי שלכם', tax: 'מס רכישה משוער', fees: 'עורך דין ותיווך (כולל מע״מ)',
+      limSavings: 'מה שמגביל אתכם: ההון העצמי. הבנק מממן עד {ltv} מהמחיר, כך שעם יותר הון עצמי תוכלו לכוון גבוה יותר.',
+      limIncome: 'מה שמגביל אתכם: ההכנסה. ההחזר החודשי בהערכה הזו הוא עד {pti} מההכנסה נטו.',
+      limAge: 'אחרי גיל {age} בנקים כמעט לא נותנים משכנתא, ולכן ההערכה הזו מבוססת על ההון העצמי בלבד.',
+      cta: 'לבדיקה אישית עם מלכי בוואטסאפ',
+      fine: 'הערכה בלבד, בהתאם לתיק שלכם ובכפוף לאישור הבנק. אי עמידה בפירעון ההלוואה עלולה לגרור חיוב בריבית פיגורים והליכי גבייה.',
+      rateLive: 'שער: 1 € = {r} ₪ (הבנק המרכזי האירופי, {d})', rateFb: 'שער משוער: 1 € = {r} ₪',
+      aT: 'ההנחות של הטיוטה (לאישור מלכי)',
+      a: ['מימון: עד 75% (דירה יחידה), 70% (אם תמכרו את הדירה הקיימת), 50% (השקעה או תושבי חוץ).',
+          'החזר חודשי: עד {pti} מההכנסה נטו (בנק ישראל מתיר עד 50%).',
+          'ריבית ממוצעת {rate} בשנה, עד 30 שנה, ופירעון עד גיל {age}.',
+          'מס רכישה: מדרגות 2026 של רשות המסים (תושבי חוץ ודירה נוספת: 8%, עולים חדשים: הקלה).',
+          'עורך דין 1% + מע״מ. מתווך 2% + מע״מ רק בדירה קיימת. בלי שכר הטרחה שלנו.'],
+      wa: { hi: 'שלום מלכי, מילאתי את המחשבון באתר.', status: 'איפה אנחנו גרים', own: 'דירה בישראל', age: 'גיל', income: 'הכנסה נטו', other: 'הלוואות קיימות', equity: 'הון עצמי',
+            type: 'סוג נכס', cities: 'ערים', rooms: 'חדרים', trip: 'נסיעה הבאה', est: 'ההערכה', perMonth: 'לחודש', end: 'אשמח לבדיקה אישית.' }
+    },
+    en: {
+      doc: 'Israel Home For You | How much can you buy in Israel?', back: '← Back to the site', priv: 'Privacy policy',
+      draft: 'Draft for Malki and Joanne to check: the numbers rest on assumptions they still need to confirm.',
+      title: 'How much can you buy in Israel?', lead: 'Answer a few questions and get an estimate of your buying budget: the mortgage, your own funds and the monthly repayment.',
+      s1k: 'STEP 1', s1: 'Your situation', s2k: 'STEP 2', s2: 'Your money', s3k: 'STEP 3', s3: 'Your project (optional)',
+      status: 'Where do you live today?', il: 'In Israel (citizens or residents)', oleh: 'Making aliyah, or new immigrants', abroad: 'Abroad',
+      own: 'Do you already own a home in Israel?', none: 'No', sell: 'Yes, we will sell it', keep: 'Yes, we are keeping it',
+      age: 'Age of the older borrower', ageErr: 'Please enter an age between 18 and 90.',
+      cur: 'Which currency suits you?', EUR: 'Euro €', ILS: 'Shekel ₪',
+      income: 'Household net income, per month', other: 'Current loan repayments, per month', otherHelp: 'Leave it empty if there are none.',
+      equity: 'Savings available for the purchase', equityHelp: 'Your own money for the purchase, including taxes and costs.',
+      type: 'What are you looking for?', 'new': 'A new-build apartment (under construction)', existing: 'An existing home (ready now, through an agent)',
+      cities: 'Cities you are interested in', jlm: 'Jerusalem', tlv: 'Tel Aviv', netanya: 'Netanya', hadera: 'Hadera', raanana: 'Raanana', batyam: 'Bat Yam', netivot: 'Netivot', cityOther: 'Another city',
+      rooms: 'Number of rooms', trip: 'When is your next trip to Israel?', tripPh: 'For example: March 2027',
+      res: 'Your estimate', empty: 'Choose where you live and whether you own a home, then fill in your age, income and savings to see an estimate.',
+      budget: 'Estimated buying budget up to', loan: 'Mortgage', ofPrice: '{p} of the price', monthly: 'Estimated monthly repayment', years: 'over {n} years',
+      equityUsed: 'Your own funds', tax: 'Estimated purchase tax', fees: 'Lawyer and agent (incl. VAT)',
+      limSavings: 'What limits you: your savings. The bank finances up to {ltv} of the price, so more savings would raise your budget.',
+      limIncome: 'What limits you: your income. This estimate keeps the monthly repayment within {pti} of your net income.',
+      limAge: 'Banks rarely lend past age {age}, so this estimate uses your savings only.',
+      cta: 'Get a personal check from Malki on WhatsApp',
+      fine: 'An estimate only, depending on your file and subject to bank approval. Failure to repay a loan may result in late-payment interest charges and debt collection proceedings.',
+      rateLive: 'Rate: €1 = ₪{r} (European Central Bank, {d})', rateFb: 'Approximate rate: €1 = ₪{r}',
+      aT: 'Draft assumptions (for Malki to confirm)',
+      a: ['Financing: up to 75% (only home), 70% (if you sell your current home), 50% (investment or living abroad).',
+          'Monthly repayment: up to {pti} of net income (the Bank of Israel allows up to 50%).',
+          'Average rate {rate} a year, up to 30 years, repaid by age {age}.',
+          'Purchase tax: Israel Tax Authority 2026 brackets (living abroad or an additional home: 8%; new immigrants: relief).',
+          'Lawyer 1% + VAT. Agent 2% + VAT for an existing home only. Our own fee is not included.'],
+      wa: { hi: 'Hello Malki, I used the calculator on your website.', status: 'Where we live', own: 'Home in Israel', age: 'Age', income: 'Net income', other: 'Current loans', equity: 'Savings',
+            type: 'Property', cities: 'Cities', rooms: 'Rooms', trip: 'Next trip', est: 'Estimate', perMonth: 'a month', end: 'I would like a personal check.' }
+    },
+    fr: {
+      doc: 'Israel Home For You | Combien pouvez-vous acheter en Israël ?', back: '← Retour au site', priv: 'Politique de confidentialité',
+      draft: 'Brouillon à valider par Malki et Joanne : les chiffres reposent sur des hypothèses à confirmer.',
+      title: 'Combien pouvez-vous acheter en Israël ?', lead: 'Répondez à quelques questions et obtenez une estimation de votre budget : le prêt, votre apport et la mensualité.',
+      s1k: 'ÉTAPE 1', s1: 'Votre situation', s2k: 'ÉTAPE 2', s2: 'Vos finances', s3k: 'ÉTAPE 3', s3: 'Votre projet (facultatif)',
+      status: 'Où vivez-vous aujourd’hui ?', il: 'En Israël (citoyens ou résidents)', oleh: 'Nous préparons notre alyah, ou sommes nouveaux immigrants', abroad: 'À l’étranger',
+      own: 'Avez-vous déjà un logement en Israël ?', none: 'Non', sell: 'Oui, nous allons le vendre', keep: 'Oui, nous le gardons',
+      age: 'Âge de l’emprunteur le plus âgé', ageErr: 'Merci d’indiquer un âge entre 18 et 90 ans.',
+      cur: 'Dans quelle devise ?', EUR: 'Euro €', ILS: 'Shekel ₪',
+      income: 'Revenus nets du foyer, par mois', other: 'Crédits en cours, par mois', otherHelp: 'Laissez vide si vous n’en avez pas.',
+      equity: 'Apport personnel disponible', equityHelp: 'Votre argent pour l’achat, taxes et frais compris.',
+      type: 'Que recherchez-vous ?', 'new': 'Un projet en construction (neuf)', existing: 'Un bien déjà disponible (via une agence)',
+      cities: 'Villes qui vous intéressent', jlm: 'Jérusalem', tlv: 'Tel Aviv', netanya: 'Netanya', hadera: 'Hadera', raanana: 'Raanana', batyam: 'Bat Yam', netivot: 'Netivot', cityOther: 'Autre ville',
+      rooms: 'Nombre de pièces', trip: 'Date de votre prochain voyage en Israël', tripPh: 'Par exemple : mars 2027',
+      res: 'Votre estimation', empty: 'Indiquez où vous vivez et si vous avez déjà un logement, puis votre âge, vos revenus et votre apport pour voir l’estimation.',
+      budget: 'Budget d’achat estimé jusqu’à', loan: 'Prêt immobilier', ofPrice: '{p} du prix', monthly: 'Mensualité estimée', years: 'sur {n} ans',
+      equityUsed: 'Votre apport', tax: 'Taxe d’achat estimée', fees: 'Avocat et agence (TVA comprise)',
+      limSavings: 'Ce qui vous limite : votre apport. La banque finance jusqu’à {ltv} du prix : avec plus d’apport, vous pourriez viser plus haut.',
+      limIncome: 'Ce qui vous limite : vos revenus. Cette estimation garde la mensualité sous {pti} de vos revenus nets.',
+      limAge: 'Après {age} ans, les banques prêtent rarement : cette estimation repose sur votre apport seul.',
+      cta: 'Recevoir mon étude personnalisée sur WhatsApp',
+      fine: 'Estimation indicative, selon votre dossier et sous réserve d’acceptation par la banque. Le non-remboursement d’un prêt peut entraîner des intérêts de retard et des procédures de recouvrement.',
+      rateLive: 'Taux : 1 € = {r} ₪ (Banque centrale européenne, {d})', rateFb: 'Taux approximatif : 1 € = {r} ₪',
+      aT: 'Hypothèses du brouillon (à valider par Malki)',
+      a: ['Financement : jusqu’à 75 % (logement unique), 70 % (si vous vendez votre logement actuel), 50 % (investissement ou résidents à l’étranger).',
+          'Mensualité : jusqu’à {pti} des revenus nets (la Banque d’Israël autorise jusqu’à 50 %).',
+          'Taux moyen {rate} par an, jusqu’à 30 ans, remboursé avant {age} ans.',
+          'Taxe d’achat : barème 2026 de l’administration fiscale israélienne (résidents à l’étranger et logement supplémentaire : 8 % ; nouveaux immigrants : allègement).',
+          'Avocat 1 % + TVA. Agence 2 % + TVA seulement pour un bien déjà disponible. Nos honoraires ne sont pas inclus.'],
+      wa: { hi: 'Bonjour Joanne, j’ai utilisé le simulateur sur votre site.', status: 'Notre situation', own: 'Logement en Israël', age: 'Âge', income: 'Revenus nets', other: 'Crédits en cours', equity: 'Apport',
+            type: 'Type de bien', cities: 'Villes', rooms: 'Pièces', trip: 'Prochain voyage', est: 'Estimation', perMonth: 'par mois', end: 'Je souhaite une étude personnalisée.' }
+    }
+  };
+
+  var L = 'he', state = { status: '', own: '', cur: '', type: 'new', cities: [] };
+  function t(k){ var v = T[L][k]; return v == null ? T.he[k] : v; }
+  function fill(s, o){ return s.replace(/\{(\w+)\}/g, function(_, k){ return o[k] != null ? o[k] : ''; }); }
+  function pct(x){ return new Intl.NumberFormat(LOC[L], { style: 'percent', maximumFractionDigits: 1 }).format(x); }
+  function money(v, cur){ return new Intl.NumberFormat(LOC[L], { style: 'currency', currency: cur, maximumFractionDigits: 0 }).format(v); }
+  function toIls(v){ return state.cur === 'EUR' ? v * rate.v : v; }
+  function inCur(ils){ return state.cur === 'EUR' ? ils / rate.v : ils; }
+  function other(c){ return c === 'EUR' ? 'ILS' : 'EUR'; }
+  function both(ils){ return { main: money(inCur(ils), state.cur), alt: money(state.cur === 'EUR' ? ils : ils / rate.v, other(state.cur)) }; }
+  function readNum(id){ var d = (document.getElementById(id).value || '').replace(/[^\d]/g, ''); return d === '' ? null : Number(d); }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+  function buildSegs(){
+    var groups = document.querySelectorAll('.seg[data-name]'), i;
+    for (i = 0; i < groups.length; i++) (function(g){
+      var name = g.getAttribute('data-name'), multi = g.getAttribute('data-multi'), opts = g.getAttribute('data-opts').split(','), h = '';
+      opts.forEach(function(o){
+        var on = multi ? state[name].indexOf(o) > -1 : state[name] === o;
+        h += '<label><input type="' + (multi ? 'checkbox' : 'radio') + '" name="' + name + '" value="' + o + '"' + (on ? ' checked' : '') + '><span>' + esc(t(o)) + '</span></label>';
+      });
+      g.innerHTML = h;
+    })(groups[i]);
+  }
+
+  function render(){
+    var res = document.getElementById('result');
+    var age = readNum('age'), income = readNum('income'), oth = readNum('other') || 0, eq = readNum('equity');
+    var ageErr = document.getElementById('e-age');
+    ageErr.textContent = age != null && (age < 18 || age > 90) ? t('ageErr') : '';
+    document.querySelectorAll('[data-cur]').forEach(function(s){ s.textContent = state.cur === 'EUR' ? '€' : '₪'; });
+    var ready = state.status && state.own && age != null && age >= 18 && age <= 90 && income != null && eq != null && eq > 0;
+    if (!ready){
+      res.innerHTML = '<div class="res-head"><div class="k">' + esc(t('res')) + '</div></div><p class="empty">' + esc(t('empty')) + '</p>';
+      return;
+    }
+    var r = K.estimate({ status: state.status, own: state.own, age: age, income: toIls(income), otherLoans: toIls(oth), equity: toIls(eq), existing: state.type === 'existing' });
+    var price = Math.floor(r.price / 10000) * 10000, b = both(price);
+    var lim = r.years <= 0 ? fill(t('limAge'), { age: CFG.endAge }) : r.limit === 'savings' ? fill(t('limSavings'), { ltv: pct(r.ltv) }) : fill(t('limIncome'), { pti: pct(CFG.ptiCap) });
+    function row(label, ils, sub){ var x = both(ils); return '<li><span>' + esc(label) + '</span><span class="v">' + esc(x.main) + '<small>' + esc(sub || x.alt) + '</small></span></li>'; }
+    var h = '<div class="res-head"><div class="k">' + esc(t('budget')) + '</div><div class="big">' + esc(b.main) + '</div><div class="alt">' + esc(b.alt) + '</div></div><div class="res-body"><ul class="rows">';
+    h += row(t('loan'), r.loan, fill(t('ofPrice'), { p: pct(r.ltvUsed) }));
+    h += row(t('monthly'), r.monthly, fill(t('years'), { n: r.years }));
+    h += row(t('equityUsed'), r.equityUsed);
+    h += row(t('tax'), r.tax);
+    h += row(t('fees'), r.lawyer + r.agent);
+    h += '</ul><p class="limit">' + esc(lim) + '</p>';
+    h += '<a class="cta" id="waBtn" target="_blank" rel="noopener" href="' + waLink(r, price, age, income, oth, eq) + '">' + esc(t('cta')) + '</a>';
+    h += '<p class="fine">' + esc(t('fine')) + '<br>' + esc(fill(rate.live ? t('rateLive') : t('rateFb'), { r: rate.v.toFixed(2), d: rate.date })) + '</p>';
+    if (CFG.draft){
+      h += '<div class="assume"><h3>' + esc(t('aT')) + '</h3><ul>';
+      t('a').forEach(function(line){ h += '<li>' + esc(fill(line, { pti: pct(CFG.ptiCap), rate: pct(CFG.rate), age: CFG.endAge })) + '</li>'; });
+      h += '</ul></div>';
+    }
+    res.innerHTML = h + '</div>';
+  }
+
+  function waLink(r, price, age, income, oth, eq){
+    var w = t('wa'), c = state.cur, lines = [w.hi, ''];
+    var cities = state.cities.map(function(k){ return t(k); });
+    var co = (document.getElementById('cityOther').value || '').trim(); if (co) cities.push(co);
+    lines.push(w.status + ': ' + t(state.status));
+    lines.push(w.own + ': ' + t(state.own));
+    lines.push(w.age + ': ' + age);
+    lines.push(w.income + ': ' + money(income, c) + ' ' + w.perMonth);
+    if (oth) lines.push(w.other + ': ' + money(oth, c) + ' ' + w.perMonth);
+    lines.push(w.equity + ': ' + money(eq, c));
+    lines.push(w.type + ': ' + t(state.type));
+    if (cities.length) lines.push(w.cities + ': ' + cities.join(', '));
+    var rooms = document.getElementById('rooms').value; if (rooms) lines.push(w.rooms + ': ' + rooms);
+    var trip = (document.getElementById('trip').value || '').trim(); if (trip) lines.push(w.trip + ': ' + trip);
+    lines.push('');
+    lines.push(w.est + ': ' + money(price, 'ILS') + ' (' + money(price / rate.v, 'EUR') + '), ' + t('loan') + ' ' + money(r.loan, 'ILS') + ', ' + t('monthly') + ' ' + money(r.monthly, 'ILS'));
+    lines.push('');
+    lines.push(w.end);
+    return 'https://wa.me/' + WA[L] + '?text=' + encodeURIComponent(lines.join('\n'));
+  }
+
+  function applyLang(l){
+    L = l;
+    document.documentElement.lang = l; document.documentElement.dir = l === 'he' ? 'rtl' : 'ltr';
+    document.title = t('doc');
+    if (!state.cur) state.cur = l === 'he' ? 'ILS' : 'EUR';
+    document.querySelectorAll('[data-t]').forEach(function(el){ el.textContent = t(el.getAttribute('data-t')); });
+    document.getElementById('backLink').textContent = t('back');
+    document.getElementById('backLink').href = 'index.html?lang=' + l + '#calc';
+    document.getElementById('homeLink').href = 'index.html?lang=' + l;
+    document.getElementById('footHome').href = 'index.html?lang=' + l;
+    document.getElementById('footPriv').textContent = t('priv');
+    document.getElementById('footPriv').href = 'privacy.html?lang=' + l;
+    document.getElementById('cityOther').placeholder = t('cityOther');
+    document.getElementById('trip').placeholder = t('tripPh');
+    var bar = document.getElementById('draftBar'); bar.hidden = !CFG.draft; bar.textContent = t('draft');
+    document.querySelectorAll('.lang-sw button').forEach(function(b){ if (b.getAttribute('data-lang') === l) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+    buildSegs(); render();
+  }
+
+  function pick(){
+    var m = /(?:^|[?&])lang=(he|en|fr)(?:&|$)/.exec(location.search); if (m) return m[1];
+    try { var s = localStorage.getItem('ih4u-lang'); if (LANGS.indexOf(s) > -1) return s; } catch (e) {}
+    return 'he';
+  }
+
+  document.addEventListener('change', function(e){
+    var el = e.target; if (!el.name) return;
+    if (el.type === 'radio') state[el.name] = el.value;
+    else if (el.type === 'checkbox'){ var a = state[el.name], i = a.indexOf(el.value); if (el.checked && i < 0) a.push(el.value); if (!el.checked && i > -1) a.splice(i, 1); }
+    render();
+  });
+  document.getElementById('calc').addEventListener('input', render);
+  document.getElementById('calc').addEventListener('submit', function(e){ e.preventDefault(); });
+  // thousands separators once the visitor leaves a money field
+  ['income', 'other', 'equity'].forEach(function(id){
+    var el = document.getElementById(id);
+    el.addEventListener('blur', function(){ var n = readNum(id); el.value = n == null ? '' : new Intl.NumberFormat(LOC[L]).format(n); });
+  });
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('.lang-sw button[data-lang]'); if (!b) return;
+    var l = b.getAttribute('data-lang');
+    try { localStorage.setItem('ih4u-lang', l); } catch (err) {}
+    try { var u = new URL(location.href); u.searchParams.set('lang', l); history.replaceState(null, '', u.pathname + u.search + u.hash); } catch (err) {}
+    applyLang(l);
+  });
+
+  applyLang(pick());
+  // today's EUR to ILS rate from the European Central Bank; the fallback in CONFIG stays if it does not answer
+  try {
+    var ctl = window.AbortController ? new AbortController() : null;
+    if (ctl) setTimeout(function(){ ctl.abort(); }, 5000);
+    fetch('https://api.frankfurter.dev/v1/latest?from=EUR&to=ILS', ctl ? { signal: ctl.signal } : {})
+      .then(function(r){ return r.json(); })
+      .then(function(j){ if (j && j.rates && j.rates.ILS > 2 && j.rates.ILS < 6){ rate = { v: j.rates.ILS, date: j.date, live: true }; render(); } })
+      .catch(function(){});
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
