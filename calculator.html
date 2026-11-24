@@ -116,6 +116,7 @@ button,input{font:inherit;color:inherit}
 .range:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 5px rgba(64,151,219,.3)}
 .range-ends{display:flex;justify-content:space-between;font-size:var(--t5);color:var(--ink-70);margin-top:2px}
 .err{display:block;color:#B42318;font-size:var(--t5);font-weight:700;margin-top:var(--s2)}
+.hint{display:block;margin-top:var(--s2);font-size:var(--t5);line-height:1.45;color:var(--ink-70)}
 .err:empty{display:none}
 
 /* chips */
@@ -271,8 +272,9 @@ footer a{color:#F1D27A}
           <input class="range" type="range" id="r-equity" aria-label="equity">
         </div>
         <div class="q" data-money="other">
-          <div class="slider-head"><label class="lbl" for="other" data-t="other"></label><div class="val"><input id="other" inputmode="numeric" autocomplete="off"><span class="u" data-cur></span></div></div>
-          <input class="range" type="range" id="r-other" aria-label="other loans">
+          <div class="slider-head"><label class="lbl" for="other" data-t="other"></label><div class="val"><input id="other" inputmode="numeric" autocomplete="off" aria-describedby="h-other"><span class="u" data-cur></span></div></div>
+          <input class="range" type="range" id="r-other" aria-label="other loans" aria-describedby="h-other">
+          <span class="hint" id="h-other" data-t="otherHint"></span>
         </div>
       </section>
 
@@ -326,6 +328,7 @@ footer a{color:#F1D27A}
       own: 'יש לכם כבר דירה בישראל?', none: 'לא', sell: 'כן, נמכור', keep: 'כן, נשאיר',
       age: 'גיל הלווה המבוגר מביניכם', ageErr: 'גיל בין 18 ל-90, בבקשה.',
       income: 'הכנסה נטו של משק הבית, בחודש', equity: 'הון עצמי לרכישה', other: 'החזרי הלוואות קיימות, בחודש',
+      otherHint: 'רק הלוואות שנשארו בהן יותר מ-18 חודשי החזר. הלוואה שמסתיימת בתוך 18 חודשים לא נכנסת לחישוב.',
       type: 'איזה נכס אתם מחפשים?', 'new': 'דירה חדשה מקבלן', existing: 'דירה קיימת, דרך מתווך',
       cities: 'ערים שמעניינות אתכם', jlm: 'ירושלים', tlv: 'תל אביב', netanya: 'נתניה', hadera: 'חדרה', raanana: 'רעננה', batyam: 'בת ים', netivot: 'נתיבות', cityOther: 'עיר אחרת',
       rooms: 'חדרים', trip: 'הנסיעה הבאה לישראל', tripPh: 'למשל: מרץ 2027',
@@ -346,7 +349,7 @@ footer a{color:#F1D27A}
           'ריבית ממוצעת {rate} בשנה, עד 30 שנה, ופירעון עד גיל {age}.',
           'מס רכישה: מדרגות 2026 של רשות המסים (תושבי חוץ ודירה נוספת: 8%, עולים חדשים: הקלה).',
           'עורך דין 1% + מע״מ. מתווך 2% + מע״מ רק בדירה קיימת. בלי שכר הטרחה שלנו.'],
-      wa: { hi: 'שלום מלכי, מילאתי את המחשבון באתר.', status: 'איפה אנחנו גרים', own: 'דירה בישראל', age: 'גיל', income: 'הכנסה נטו', other: 'הלוואות קיימות', equity: 'הון עצמי',
+      wa: { hi: 'שלום מלכי, מילאתי את המחשבון באתר.', status: 'איפה אנחנו גרים', own: 'דירה בישראל', age: 'גיל', income: 'הכנסה נטו', other: 'הלוואות קיימות (מעל 18 חודשים)', equity: 'הון עצמי',
             type: 'סוג נכס', cities: 'ערים', rooms: 'חדרים', trip: 'נסיעה הבאה', est: 'ההערכה', perMonth: 'לחודש', loan: 'משכנתא', monthly: 'החזר חודשי', end: 'אשמח לבדיקה אישית.' }
     },
     en: {
@@ -359,6 +362,7 @@ footer a{color:#F1D27A}
       own: 'Do you already own a home in Israel?', none: 'No', sell: 'Yes, selling it', keep: 'Yes, keeping it',
       age: 'Age of the older borrower', ageErr: 'Please enter an age between 18 and 90.',
       income: 'Household net income, per month', equity: 'Savings for the purchase', other: 'Current loan repayments, per month',
+      otherHint: 'Only loans with more than 18 months of repayments left. A loan that ends within 18 months is not counted.',
       type: 'What are you looking for?', 'new': 'A new-build apartment', existing: 'An existing home, through an agent',
       cities: 'Cities you are interested in', jlm: 'Jerusalem', tlv: 'Tel Aviv', netanya: 'Netanya', hadera: 'Hadera', raanana: 'Raanana', batyam: 'Bat Yam', netivot: 'Netivot', cityOther: 'Another city',
       rooms: 'Rooms', trip: 'Next trip to Israel', tripPh: 'For example: March 2027',
@@ -379,7 +383,7 @@ footer a{color:#F1D27A}
           'Average rate {rate} a year, up to 30 years, repaid by age {age}.',
           'Purchase tax: Israel Tax Authority 2026 brackets (living abroad or an additional home: 8%; new immigrants: relief).',
           'Lawyer 1% + VAT. Agent 2% + VAT for an existing home only. Our own fee is not included.'],
-      wa: { hi: 'Hello Malki, I used the calculator on your website.', status: 'Where we live', own: 'Home in Israel', age: 'Age', income: 'Net income', other: 'Current loans', equity: 'Savings',
+      wa: { hi: 'Hello Malki, I used the calculator on your website.', status: 'Where we live', own: 'Home in Israel', age: 'Age', income: 'Net income', other: 'Current loans (18+ months left)', equity: 'Savings',
             type: 'Property', cities: 'Cities', rooms: 'Rooms', trip: 'Next trip', est: 'Estimate', perMonth: 'a month', loan: 'mortgage', monthly: 'monthly repayment', end: 'I would like a personal check.' }
     },
     fr: {
@@ -392,6 +396,7 @@ footer a{color:#F1D27A}
       own: 'Avez-vous déjà un logement en Israël ?', none: 'Non', sell: 'Oui, à vendre', keep: 'Oui, on le garde',
       age: 'Âge de l’emprunteur le plus âgé', ageErr: 'Indiquez un âge entre 18 et 90 ans.',
       income: 'Revenus nets du foyer, par mois', equity: 'Apport personnel', other: 'Crédits en cours, par mois',
+      otherHint: 'Uniquement les crédits dont il reste plus de 18 mois de remboursement. Un crédit qui se termine dans les 18 mois n’est pas pris en compte.',
       type: 'Que recherchez-vous ?', 'new': 'Un appartement neuf (projet en construction)', existing: 'Un bien déjà disponible, via une agence',
       cities: 'Villes qui vous intéressent', jlm: 'Jérusalem', tlv: 'Tel Aviv', netanya: 'Netanya', hadera: 'Hadera', raanana: 'Raanana', batyam: 'Bat Yam', netivot: 'Netivot', cityOther: 'Autre ville',
       rooms: 'Pièces', trip: 'Prochain voyage en Israël', tripPh: 'Par exemple : mars 2027',
@@ -412,7 +417,7 @@ footer a{color:#F1D27A}
           'Taux moyen {rate} par an, jusqu’à 30 ans, remboursé avant {age} ans.',
           'Taxe d’achat : barème 2026 de l’administration fiscale israélienne (résidents à l’étranger et logement supplémentaire : 8 % ; nouveaux immigrants : allègement).',
           'Avocat 1 % + TVA. Agence 2 % + TVA seulement pour un bien déjà disponible. Nos honoraires ne sont pas inclus.'],
-      wa: { hi: 'Bonjour Joanne, j’ai utilisé le simulateur sur votre site.', status: 'Notre situation', own: 'Logement en Israël', age: 'Âge', income: 'Revenus nets', other: 'Crédits en cours', equity: 'Apport',
+      wa: { hi: 'Bonjour Joanne, j’ai utilisé le simulateur sur votre site.', status: 'Notre situation', own: 'Logement en Israël', age: 'Âge', income: 'Revenus nets', other: 'Crédits en cours (plus de 18 mois)', equity: 'Apport',
             type: 'Type de bien', cities: 'Villes', rooms: 'Pièces', trip: 'Prochain voyage', est: 'Estimation', perMonth: 'par mois', loan: 'prêt', monthly: 'mensualité', end: 'Je souhaite une étude personnalisée.' }
     }
   };
