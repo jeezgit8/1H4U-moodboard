@@ -186,10 +186,42 @@ button,input{font:inherit;color:inherit}
 .mbar .v{font-size:var(--t2);font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
 .mbar a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;background:var(--gold);color:var(--navy);font-weight:800;font-size:var(--t4);text-decoration:none}
 
+/* aliyah: the bank can finance up to 75% instead of 50% */
+.aliyah{max-width:1180px;margin:var(--s7) auto 0;position:relative;overflow:hidden;border-radius:var(--r-lg);color:#fff;background:radial-gradient(120% 140% at 0% 0%,#1A5C96 0%,#0F3560 45%,var(--navy) 100%);box-shadow:var(--shadow-lift);padding:clamp(24px,4vw,52px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,56px);align-items:center}
+[dir=rtl] .aliyah{background:radial-gradient(120% 140% at 100% 0%,#1A5C96 0%,#0F3560 45%,var(--navy) 100%)}
+.aliyah::after{content:"";position:absolute;inset-inline-end:-80px;top:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(246,207,73,.22),rgba(246,207,73,0) 70%);pointer-events:none}
+.al-ey{display:inline-flex;align-items:center;gap:var(--s2);padding:6px 12px;border-radius:10px;background:rgba(246,207,73,.16);border:1px solid rgba(246,207,73,.45);color:#FFE79A;font-weight:800;font-size:var(--t5)}
+.al-ey i{width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.aliyah h2{font-size:clamp(27px,3.3vw,42px);font-weight:800;line-height:1.12;letter-spacing:-.02em;margin-top:var(--s4);max-width:22ch}
+.aliyah h2 b{color:var(--gold);font-weight:800;white-space:nowrap}
+.al-p{margin-top:var(--s4);color:rgba(255,255,255,.9);font-size:var(--t3);line-height:1.6;max-width:58ch}
+.al-steps{list-style:none;padding:0;margin:var(--s5) 0 0;display:grid;gap:var(--s3);counter-reset:st}
+.al-steps li{display:flex;gap:var(--s3);align-items:flex-start;font-size:var(--t4);line-height:1.5;color:rgba(255,255,255,.92)}
+.al-steps li::before{counter-increment:st;content:counter(st);flex:none;width:28px;height:28px;margin-top:-2px;border-radius:9px;background:rgba(246,207,73,.16);border:1px solid rgba(246,207,73,.5);color:#FFE79A;font-weight:800;font-size:var(--t5);display:grid;place-items:center}
+.al-go{display:inline-flex;align-items:center;gap:var(--s3);margin-top:var(--s6);min-height:54px;padding:10px 22px;border-radius:var(--r-md);border:0;cursor:pointer;background:var(--gold);color:var(--navy);font-weight:800;font-size:var(--t3);text-align:start;box-shadow:0 10px 24px -12px rgba(217,162,27,.9);transition:transform .2s,box-shadow .2s,background .2s}
+.al-go:hover{background:#F9D964;transform:translateY(-1px);box-shadow:0 14px 28px -12px rgba(217,162,27,.95)}
+.al-go svg{flex:none;width:20px;height:20px}
+.al-note{margin-top:var(--s3);font-size:var(--t5);color:rgba(255,255,255,.82);max-width:58ch}
+.al-done{display:flex;gap:var(--s2);align-items:flex-start;margin-top:var(--s3);padding:10px 14px;border-radius:var(--r-sm);background:rgba(66,196,195,.16);border:1px solid rgba(66,196,195,.5);font-size:var(--t4);font-weight:700;color:#fff;max-width:58ch}
+.al-done[hidden]{display:none}
+.al-done svg{flex:none;width:18px;height:18px;margin-top:3px;color:var(--teal)}
+.al-cmp{position:relative;z-index:1;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:var(--r-md);padding:clamp(18px,2.4vw,28px);display:grid;gap:var(--s5)}
+.al-row .k{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3);font-weight:700;font-size:var(--t4);color:rgba(255,255,255,.9);margin-bottom:var(--s2)}
+.al-row .k b{font-size:clamp(24px,2.4vw,30px);font-weight:800;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.01em}
+.al-row.hi .k b{color:var(--gold)}
+.al-bar{height:16px;border-radius:9px;background:rgba(255,255,255,.14);overflow:hidden}
+.al-bar i{display:block;height:100%;width:var(--w,50%);border-radius:9px;background:linear-gradient(90deg,#8BBDE6,var(--sky))}
+.al-row.hi .al-bar i{background:linear-gradient(90deg,var(--gold-deep),var(--gold))}
+.al-cap{font-size:var(--t5);line-height:1.5;color:rgba(255,255,255,.8)}
+.disclaim{max-width:1180px;margin:var(--s5) auto 0;font-size:var(--t5);line-height:1.5;color:var(--ink-70);text-align:center}
+.flash .opt-card input[value=oleh]+.face{animation:alflash 1.8s ease-out}
+@keyframes alflash{0%{box-shadow:0 0 0 0 rgba(246,207,73,.95)}100%{box-shadow:0 0 0 16px rgba(246,207,73,0)}}
+
 footer{padding:var(--s6) clamp(16px,5vw,80px);background:var(--navy);color:rgba(255,255,255,.85);text-align:center;font-size:var(--t5)}
 footer a{color:#F1D27A}
 
 @media (max-width:980px){
+  .aliyah{grid-template-columns:1fr}
   .layout{grid-template-columns:1fr}
   .result{position:static}
   .mbar{display:flex}
@@ -298,6 +330,24 @@ footer a{color:#F1D27A}
 
     <aside class="card result" id="result" aria-live="polite"></aside>
   </div>
+
+  <section class="aliyah" id="aliyah" aria-labelledby="alH">
+    <div>
+      <span class="al-ey"><i></i><span data-t="alEy"></span></span>
+      <h2 id="alH"></h2>
+      <p class="al-p" data-tf="alP"></p>
+      <ol class="al-steps"><li data-t="alS1"></li><li data-t="alS2"></li><li data-tf="alS3"></li></ol>
+      <button type="button" class="al-go" id="alGo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg><span data-t="alGo"></span></button>
+      <p class="al-done" id="alDone" role="status" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="alDoneT"></span></p>
+      <p class="al-note" data-t="alNote"></p>
+    </div>
+    <div class="al-cmp">
+      <div class="al-row"><div class="k"><span data-t="alAbroad"></span><b id="alLo"></b></div><div class="al-bar"><i id="alLoBar"></i></div></div>
+      <div class="al-row hi"><div class="k"><span data-t="alOleh"></span><b id="alHi"></b></div><div class="al-bar"><i id="alHiBar"></i></div></div>
+      <p class="al-cap" data-t="alCap"></p>
+    </div>
+  </section>
+  <p class="disclaim" data-t="disclaim"></p>
 </main>
 
 <div class="mbar" id="mbar" aria-hidden="true"><div><div class="k" data-t="budgetShort"></div><div class="v" id="mbarV"></div></div><a href="#result" tabindex="-1" data-t="details"></a></div>
@@ -341,6 +391,13 @@ footer a{color:#F1D27A}
       limAge: 'אחרי גיל {age} בנקים כמעט לא נותנים משכנתא, ולכן ההערכה מבוססת על ההון העצמי בלבד.',
       cta: 'לבדיקה אישית עם מלכי',
       fine: 'הערכה בלבד, בהתאם לתיק שלכם ובכפוף לאישור הבנק. אי עמידה בפירעון ההלוואה עלולה לגרור חיוב בריבית פיגורים והליכי גבייה.',
+      alEy: 'מתכננים עלייה?', alH: 'הצהירו על כוונת עלייה, והבנק יכול לממן עד <b>{hi}</b> במקום {lo}',
+      alP: 'למי שגר בחו״ל, הבנקים בישראל מממנים בדרך כלל עד {lo} ממחיר הדירה. אם תצהירו על כוונה לעלות, ותעלו בפועל בטווח זמן גמיש, הבנק יכול לממן עד {hi}. כלומר, תביאו מהכיס {eqHi} מהמחיר במקום {eqLo}, לפני מס רכישה והוצאות.',
+      alS1: 'ספרו לנו שאתם מתכננים לעלות. התאריך יכול להישאר גמיש.', alS2: 'מקבלים מסמך שמאשר את כוונת העלייה שלכם. נסביר לכם איפה ואיך.', alS3: 'הבנק בוחן את התיק שלכם למימון של עד {hi} מהמחיר.',
+      alGo: 'הפעילו במחשבון את אפשרות העלייה', alNote: 'כל בנק מחליט לפי התיק שלכם. מלכי בודקת את זה מול הבנק בשבילכם.',
+      alDone: 'בוצע: המחשבון מחשב לכם עכשיו לפי ״{o}״. התקציב שלכם למעלה מעודכן.', alDone2: 'בוצע: סימנו ״{o}״. ענו למעלה אם יש לכם כבר דירה בישראל, והתקציב יופיע.',
+      alAbroad: 'גרים בחו״ל, מימון עד', alOleh: 'מתכננים עלייה, מימון עד', alCap: 'החלק מהמחיר שהבנק יכול לממן, לדירה יחידה, לפני מס רכישה והוצאות.',
+      disclaim: 'המחשבון נועד להערכה ראשונית בלבד ואינו מחליף ייעוץ של איש מקצוע.',
       rateLive: 'שער: 1 € = {r} ₪ (הבנק המרכזי האירופי, {d})', rateFb: 'שער משוער: 1 € = {r} ₪',
       emptyT: 'התקציב שלכם יופיע כאן', emptyP: 'בחרו איפה אתם גרים ואם יש לכם כבר דירה, והתקציב יחושב מיד.',
       aT: 'ההנחות של הטיוטה (לאישור מלכי)',
@@ -375,6 +432,13 @@ footer a{color:#F1D27A}
       limAge: 'Banks rarely lend past age {age}, so this estimate uses your savings only.',
       cta: 'Get a personal check with Malki',
       fine: 'An estimate only, depending on your file and subject to bank approval. Failure to repay a loan may result in late-payment interest charges and debt collection proceedings.',
+      alEy: 'Planning aliyah?', alH: 'Declare your aliyah plan, and the bank can finance up to <b>{hi}</b> instead of {lo}',
+      alP: 'If you live abroad, Israeli banks usually finance up to {lo} of the price. If you declare your intention to make aliyah, and make it within a flexible time frame, the bank can finance up to {hi}. That means you bring {eqHi} of the price instead of {eqLo}, before purchase tax and costs.',
+      alS1: 'Tell us you plan to make aliyah. The date can stay flexible.', alS2: 'You get a document that confirms your aliyah plan. We explain where and how.', alS3: 'The bank reviews your file for financing of up to {hi} of the price.',
+      alGo: 'Turn on the aliyah option in the calculator', alNote: 'Each bank decides according to your file. Malki checks it with the bank for you.',
+      alDone: 'Done: the calculator now counts you as “{o}”. Your budget above is updated.', alDone2: 'Done: “{o}” is selected. Now answer above whether you already own a home in Israel, and your budget appears.',
+      alAbroad: 'Living abroad, financing up to', alOleh: 'Planning aliyah, financing up to', alCap: 'The share of the price the bank can finance, for an only home, before purchase tax and costs.',
+      disclaim: 'This calculator gives a first estimate only and does not replace advice from a professional.',
       rateLive: 'Rate: €1 = ₪{r} (European Central Bank, {d})', rateFb: 'Approximate rate: €1 = ₪{r}',
       emptyT: 'Your budget will appear here', emptyP: 'Choose where you live and whether you already own a home, and your budget is calculated at once.',
       aT: 'Draft assumptions (for Malki to confirm)',
@@ -387,36 +451,43 @@ footer a{color:#F1D27A}
             type: 'Property', cities: 'Cities', rooms: 'Rooms', trip: 'Next trip', est: 'Estimate', perMonth: 'a month', loan: 'mortgage', monthly: 'monthly repayment', end: 'I would like a personal check.' }
     },
     fr: {
-      doc: 'Israel Home For You | Combien pouvez-vous acheter en Israël ?', back: '← Retour au site', priv: 'Politique de confidentialité',
-      draft: 'Brouillon à valider par Malki et Joanne', h1: 'Combien pouvez-vous <b>acheter en Israël ?</b>',
-      lead: 'Quelques questions, et vous voyez tout de suite votre budget d’achat : le prêt, votre apport et la mensualité.',
+      doc: 'Israel Home For You | Combien pouvez-vous acheter en Israël ?', back: '← Retour au site', priv: 'Politique de confidentialité',
+      draft: 'Brouillon à valider par Malki et Joanne', h1: 'Combien pouvez-vous <b>acheter en Israël ?</b>',
+      lead: 'Quelques questions, et vous voyez tout de suite votre budget d’achat : le prêt, votre apport et la mensualité.',
       trust1: 'Sans inscription', trust2: 'Résultat mis à jour en direct', trust3: 'Étude personnalisée avec Joanne sur WhatsApp',
       s1: 'Votre situation', s2: 'Vos finances', s3: 'Votre projet', optional: 'Facultatif',
-      status: 'Où vivez-vous aujourd’hui ?', il: 'En Israël, citoyens ou résidents', oleh: 'Nous préparons notre alyah, ou sommes nouveaux immigrants', abroad: 'À l’étranger',
-      own: 'Avez-vous déjà un logement en Israël ?', none: 'Non', sell: 'Oui, à vendre', keep: 'Oui, on le garde',
+      status: 'Où vivez-vous aujourd’hui ?', il: 'En Israël, citoyens ou résidents', oleh: 'Nous préparons notre alyah, ou sommes nouveaux immigrants', abroad: 'À l’étranger',
+      own: 'Avez-vous déjà un logement en Israël ?', none: 'Non', sell: 'Oui, à vendre', keep: 'Oui, on le garde',
       age: 'Âge de l’emprunteur le plus âgé', ageErr: 'Indiquez un âge entre 18 et 90 ans.',
       income: 'Revenus nets du foyer, par mois', equity: 'Apport personnel', other: 'Crédits en cours, par mois',
       otherHint: 'Uniquement les crédits dont il reste plus de 18 mois de remboursement. Un crédit qui se termine dans les 18 mois n’est pas pris en compte.',
-      type: 'Que recherchez-vous ?', 'new': 'Un appartement neuf (projet en construction)', existing: 'Un bien déjà disponible, via une agence',
+      type: 'Que recherchez-vous ?', 'new': 'Un appartement neuf (projet en construction)', existing: 'Un bien déjà disponible, via une agence',
       cities: 'Villes qui vous intéressent', jlm: 'Jérusalem', tlv: 'Tel Aviv', netanya: 'Netanya', hadera: 'Hadera', raanana: 'Raanana', batyam: 'Bat Yam', netivot: 'Netivot', cityOther: 'Autre ville',
-      rooms: 'Pièces', trip: 'Prochain voyage en Israël', tripPh: 'Par exemple : mars 2027',
+      rooms: 'Pièces', trip: 'Prochain voyage en Israël', tripPh: 'Par exemple : mars 2027',
       budget: 'Budget d’achat estimé jusqu’à', budgetShort: 'Votre budget', details: 'Détails',
       mixH: 'Comment c’est financé', mixEq: 'Apport', mixLoan: 'Prêt',
       kLoan: 'Prêt immobilier', kMonthly: 'Mensualité', kTax: 'Taxe d’achat', kFees: 'Avocat et agence',
       ofPrice: '{p} du prix', years: 'sur {n} ans', vat: 'TVA comprise', taxNote: 'barème 2026',
-      limSavings: 'C’est votre apport qui fixe la limite : la banque finance jusqu’à {ltv} du prix. Avec plus d’apport, vous pourriez viser plus haut.',
-      limIncome: 'Ce sont vos revenus qui fixent la limite : cette estimation garde la mensualité sous {pti} de vos revenus nets.',
-      limAge: 'Après {age} ans, les banques prêtent rarement : cette estimation repose sur votre apport seul.',
+      limSavings: 'C’est votre apport qui fixe la limite : la banque finance jusqu’à {ltv} du prix. Avec plus d’apport, vous pourriez viser plus haut.',
+      limIncome: 'Ce sont vos revenus qui fixent la limite : cette estimation garde la mensualité sous {pti} de vos revenus nets.',
+      limAge: 'Après {age} ans, les banques prêtent rarement : cette estimation repose sur votre apport seul.',
       cta: 'Recevoir mon étude personnalisée',
       fine: 'Estimation indicative, selon votre dossier et sous réserve d’acceptation par la banque. Le non-remboursement d’un prêt peut entraîner des intérêts de retard et des procédures de recouvrement.',
-      rateLive: 'Taux : 1 € = {r} ₪ (Banque centrale européenne, {d})', rateFb: 'Taux approximatif : 1 € = {r} ₪',
-      emptyT: 'Votre budget s’affichera ici', emptyP: 'Indiquez où vous vivez et si vous avez déjà un logement : le budget se calcule aussitôt.',
+      alEy: 'Vous préparez votre alyah ?', alH: 'Déclarez votre projet d’alyah : la banque peut financer jusqu’à <b>{hi}</b> au lieu de {lo}',
+      alP: 'Quand on vit à l’étranger, les banques israéliennes financent en général jusqu’à {lo} du prix. Si vous déclarez votre intention de faire votre alyah, et que vous la faites dans un délai souple, la banque peut financer jusqu’à {hi}. Vous apportez alors {eqHi} du prix au lieu de {eqLo}, hors taxe d’achat et frais.',
+      alS1: 'Dites-nous que vous préparez votre alyah. La date peut rester souple.', alS2: 'Vous obtenez un document qui confirme votre projet d’alyah. Nous vous expliquons où et comment.', alS3: 'La banque étudie votre dossier pour un financement jusqu’à {hi} du prix.',
+      alGo: 'Activer l’option alyah dans le simulateur', alNote: 'Chaque banque décide selon votre dossier. Malki le vérifie pour vous auprès de la banque.',
+      alDone: 'C’est fait : le simulateur vous compte maintenant comme « {o} ». Votre budget plus haut est à jour.', alDone2: 'C’est fait : « {o} » est sélectionné. Indiquez plus haut si vous avez déjà un logement en Israël, et votre budget s’affiche.',
+      alAbroad: 'Résidents à l’étranger : jusqu’à', alOleh: 'Projet d’alyah : jusqu’à', alCap: 'Part du prix que la banque peut financer, pour un logement unique, hors taxe d’achat et frais.',
+      disclaim: 'Ce simulateur donne une première estimation seulement et ne remplace pas les conseils d’un professionnel.',
+      rateLive: 'Taux : 1 € = {r} ₪ (Banque centrale européenne, {d})', rateFb: 'Taux approximatif : 1 € = {r} ₪',
+      emptyT: 'Votre budget s’affichera ici', emptyP: 'Indiquez où vous vivez et si vous avez déjà un logement : le budget se calcule aussitôt.',
       aT: 'Hypothèses du brouillon (à valider par Malki)',
-      a: ['Financement : jusqu’à 75 % (logement unique), 70 % (si vous vendez votre logement actuel), 50 % (investissement ou résidents à l’étranger).',
-          'Mensualité : jusqu’à {pti} des revenus nets (la Banque d’Israël autorise jusqu’à 50 %).',
+      a: ['Financement : jusqu’à 75 % (logement unique), 70 % (si vous vendez votre logement actuel), 50 % (investissement ou résidents à l’étranger).',
+          'Mensualité : jusqu’à {pti} des revenus nets (la Banque d’Israël autorise jusqu’à 50 %).',
           'Taux moyen {rate} par an, jusqu’à 30 ans, remboursé avant {age} ans.',
-          'Taxe d’achat : barème 2026 de l’administration fiscale israélienne (résidents à l’étranger et logement supplémentaire : 8 % ; nouveaux immigrants : allègement).',
-          'Avocat 1 % + TVA. Agence 2 % + TVA seulement pour un bien déjà disponible. Nos honoraires ne sont pas inclus.'],
+          'Taxe d’achat : barème 2026 de l’administration fiscale israélienne (résidents à l’étranger et logement supplémentaire : 8 % ; nouveaux immigrants : allègement).',
+          'Avocat 1 % + TVA. Agence 2 % + TVA seulement pour un bien déjà disponible. Nos honoraires ne sont pas inclus.'],
       wa: { hi: 'Bonjour Joanne, j’ai utilisé le simulateur sur votre site.', status: 'Notre situation', own: 'Logement en Israël', age: 'Âge', income: 'Revenus nets', other: 'Crédits en cours (plus de 18 mois)', equity: 'Apport',
             type: 'Type de bien', cities: 'Villes', rooms: 'Pièces', trip: 'Prochain voyage', est: 'Estimation', perMonth: 'par mois', loan: 'prêt', monthly: 'mensualité', end: 'Je souhaite une étude personnalisée.' }
     }
@@ -598,6 +669,13 @@ footer a{color:#F1D27A}
       switchCur(c);
     }
     document.querySelectorAll('[data-t]').forEach(function(el){ el.textContent = t(el.getAttribute('data-t')); });
+    // aliyah section: the percentages come from CONFIG (living abroad vs planning aliyah, no home yet)
+    var lo = CFG.ltv.abroad.none, hi = CFG.ltv.oleh.none, P = { lo: pct0(lo), hi: pct0(hi), eqLo: pct0(1 - lo), eqHi: pct0(1 - hi) };
+    document.querySelectorAll('[data-tf]').forEach(function(el){ el.textContent = fill(t(el.getAttribute('data-tf')), P); });
+    $('alH').innerHTML = fill(t('alH'), P);
+    $('alLo').textContent = P.lo; $('alHi').textContent = P.hi;
+    $('alLoBar').style.setProperty('--w', (lo * 100) + '%'); $('alHiBar').style.setProperty('--w', (hi * 100) + '%');
+    $('alDone').hidden = true;
     $('h1').innerHTML = t('h1');
     $('backLink').textContent = t('back'); $('backLink').href = 'index.html?lang=' + l + '#calc';
     $('homeLink').href = 'index.html?lang=' + l; $('footHome').href = 'index.html?lang=' + l;
@@ -627,6 +705,16 @@ footer a{color:#F1D27A}
   // free-text answers only change the WhatsApp message, not the numbers
   ['cityOther', 'trip'].forEach(function(id){ $(id).addEventListener('input', function(){ if (last && $('waBtn')) $('waBtn').href = waLink(last.r, last.price); }); });
   $('calc').addEventListener('submit', function(e){ e.preventDefault(); });
+  // "turn on the aliyah option": select "making aliyah" in question 1, scroll back to it and say what changed
+  $('alGo').addEventListener('click', function(){
+    var inp = document.querySelector('input[name=status][value=oleh]'), q = $('l-status').parentNode;
+    if (!inp.checked){ inp.checked = true; inp.dispatchEvent(new Event('change', { bubbles: true })); }
+    q.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+    try { inp.focus({ preventScroll: true }); } catch (e) {}
+    q.classList.remove('flash'); void q.offsetWidth; q.classList.add('flash');
+    $('alDoneT').textContent = fill(t(S.own ? 'alDone' : 'alDone2'), { o: t('oleh') });
+    $('alDone').hidden = false;
+  });
   ['income', 'equity', 'other', 'age'].forEach(wireMoney);
   document.addEventListener('click', function(e){
     var b = e.target.closest && e.target.closest('.lang button[data-lang]'); if (!b) return;
