@@ -140,6 +140,36 @@
   .adv span{color:var(--ink-soft);font-size:13.5px}
   .pc-adv{color:#8A6400!important;font-weight:700}
   .badge2{position:absolute;top:16px;inset-inline-end:16px;background:rgba(11,31,58,.82);color:#fff;font-weight:700;font-size:12.5px;padding:6px 12px;border-radius:99px}
+
+  /* project switcher: every project, same order, the current one marked */
+  .jump a{display:inline-flex;align-items:center;gap:8px;transition:background .2s,color .2s,border-color .2s}
+  .jump a.on{background:#fff;color:var(--primary-deep);border-color:#fff;box-shadow:0 8px 22px rgba(0,20,60,.25)}
+  .jump a.on::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--sun-deep)}
+  .jump a.on:hover{background:#fff}
+  /* phones: one swipeable row in the same order, the current project scrolled into view */
+  @media (max-width:620px){
+    .jump{flex-wrap:nowrap;gap:8px;margin-top:18px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin-inline:calc(-1 * clamp(18px,4vw,40px));padding:2px clamp(18px,4vw,40px) 6px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16px,#000 calc(100% - 16px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 16px,#000 calc(100% - 16px),transparent 100%)}
+    .jump::-webkit-scrollbar{display:none}
+    .jump a{flex:none;white-space:nowrap;scroll-snap-align:center;font-size:14px;padding:8px 14px}
+  }
+  /* bottom strip: our other projects */
+  .more{padding-top:52px}
+  .more[hidden]{display:none}
+  .more-h{display:flex;align-items:flex-end;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;margin-bottom:18px}
+  .more-h h2{font-size:clamp(23px,2.6vw,30px);font-weight:800;line-height:1.15}
+  .more-h p{color:var(--ink-soft);margin-top:4px}
+  .more-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  @media (max-width:980px){ .more-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  @media (max-width:620px){ .more-grid{grid-template-columns:1fr} }
+  .mcard{display:flex;align-items:center;gap:14px;min-width:0;background:#fff;border:1px solid var(--hair);border-radius:16px;padding:10px;text-decoration:none;color:inherit;box-shadow:0 6px 18px rgba(11,31,58,.06);transition:transform .2s,box-shadow .2s,border-color .2s}
+  .mcard:hover{transform:translateY(-2px);border-color:#BCD6F0;box-shadow:0 14px 30px rgba(11,31,58,.12)}
+  .mcard img{flex:none;display:block;width:104px;height:78px;object-fit:cover;border-radius:11px;background:#0E1B33}
+  .mcard div{min-width:0;display:flex;flex-direction:column;gap:2px}
+  .mcard .mflag{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--bronze)}
+  .mcard b{font-size:16px;line-height:1.25}
+  .mcard .mprice{font-size:14px;font-weight:700;color:var(--primary)}
+  /* phones: long prices and long location lines wrap instead of being cut off */
+  @media (max-width:700px){ .units td.p{white-space:normal} .units td.p .q{display:block;font-size:13px} .walk b{white-space:normal;text-align:end} .two{grid-template-columns:minmax(0,1fr)} }
 </style>
 </head>
 <body>
@@ -163,6 +193,8 @@
 </div></section>
 
 <main class="wrap" id="projects" style="padding-top:0"></main>
+
+<section class="wrap more" id="more" aria-labelledby="moreH" hidden></section>
 
 <div class="wrap">
   <div class="soon"><b data-t="soonH"></b><span data-t="soonP"></span></div>
@@ -463,7 +495,7 @@
   ];
 
   var T = {
-    he:{ doc:'Israel Home For You | פרויקטים חדשים מקבלן', advH:'למה דווקא הפרויקט הזה', allProj:'אל כל הפרויקטים', toProj:'לפרטי הפרויקט ←', back:'→ חזרה לאתר', priv:'מדיניות פרטיות',
+    he:{ doc:'Israel Home For You | פרויקטים חדשים מקבלן', advH:'למה דווקא הפרויקט הזה', allProj:'אל כל הפרויקטים', allPill:'כל הפרויקטים', navAria:'הפרויקטים שלנו', moreH:'הפרויקטים האחרים שלנו', moreP:'עוד פרויקטים שאנחנו משווקות, כל אחד בעמוד משלו.', moreAll:'לכל הפרויקטים ←', toProj:'לפרטי הפרויקט ←', back:'→ חזרה לאתר', priv:'מדיניות פרטיות',
       eyebrow:'דירות חדשות מקבלן', h1:'פרויקטי הדגל <b>שאנחנו משווקות</b>',
       render:'הדמיה להמחשה בלבד', priceH:'טווח מחירים', wa:'לשיחה עם ג׳ואן ומלכי', seeUnits:'סוגי הדירות והמחירים',
       unitsH:'סוגי דירות ומחירים', thType:'סוג דירה', thSize:'מ״ר (+ מרפסת)', thPrice:'מחיר', thEq:'הון עצמי מינימלי*',
@@ -474,7 +506,7 @@
       finNote:'לפני מס רכישה, עו״ד והוצאות נלוות. עולים חדשים זכאים להקלה במס רכישה.', finCalc:'לחישוב אישי במחשבון ←',
       soonH:'פרויקטים נוספים בקרוב', soonP:'אנחנו מוסיפות לעמוד הזה רק פרויקטים שבדקנו ושאנחנו מאמינות בהם.',
       fine:'ההדמיות, המפרט ופרטי הפרויקטים לקוחים מחומרי השיווק של היזמים ומהפרסומים שלהם, ונועדו להמחשה בלבד. מחירי VISION, הולילנד, קרני ים ותדהר בגיבורים הם מחירי ״החל מ-״ שהיזמים מפרסמים, וההנחה ב-VISION ותנאי התשלום בקרני ים הם לפי פרסום היזמים ועשויה להשתנות. מחירי מגרש 40 הם הערכה לפי המחיר שהיזם מפרסם ועסקאות שנרשמו בפרויקט (נתוני רשות המסים כפי שמוצגים במדלן, אוגוסט–ספטמבר 2026). המחירים אינם הצעה מחייבת; המחיר, המפרט ומועדי המסירה נקבעים בחוזה מול היזם. ההון העצמי מחושב לפי תקרות המימון של בנק ישראל, והאישור בפועל תלוי בבנק ובתיק שלכם.' },
-    en:{ doc:'Israel Home For You | New-build projects', advH:'Why this project', allProj:'All projects', toProj:'See the project →', back:'← Back to the site', priv:'Privacy policy',
+    en:{ doc:'Israel Home For You | New-build projects', advH:'Why this project', allProj:'All projects', allPill:'All projects', navAria:'Our projects', moreH:'Our other projects', moreP:'More projects we market, each on its own page.', moreAll:'See all projects →', toProj:'See the project →', back:'← Back to the site', priv:'Privacy policy',
       eyebrow:'New homes from the developer', h1:'The flagship projects <b>we are marketing</b>',
       render:'Architect’s rendering, for illustration only', priceH:'Price range', wa:'Talk to Joanne and Malki', seeUnits:'Apartment types and prices',
       unitsH:'Apartment types and prices', thType:'Type', thSize:'m² (+ balcony)', thPrice:'Price', thEq:'Minimum savings*',
@@ -485,7 +517,7 @@
       finNote:'Before purchase tax, lawyer and other costs. New immigrants get purchase-tax relief.', finCalc:'Work out your own numbers →',
       soonH:'More projects soon', soonP:'We only add projects we have checked and believe in.',
       fine:'Renderings, specifications and project details come from the developers’ marketing material and announcements and are for illustration only. VISION, Holyland, Karney Yam and Tidhar BaGiborim prices are the developers’ published “from” prices, and the VISION discount and Karney Yam payment terms follow the developer’s advertising and may change. Lot 40 prices are estimates based on the developer’s published price and sales recorded in the project (Tax Authority data shown on Madlan, August–September 2026). Prices are not a binding offer; price, specification and delivery dates are set in the contract with the developer. Savings follow the Bank of Israel financing caps; actual approval depends on the bank and your file.' },
-    fr:{ doc:'Israel Home For You | Projets neufs', advH:'Pourquoi ce projet', allProj:'Tous les projets', toProj:'Voir le projet →', back:'← Retour au site', priv:'Politique de confidentialité',
+    fr:{ doc:'Israel Home For You | Projets neufs', advH:'Pourquoi ce projet', allProj:'Tous les projets', allPill:'Tous les projets', navAria:'Nos projets', moreH:'Nos autres projets', moreP:'D’autres projets que nous commercialisons, chacun sur sa propre page.', moreAll:'Voir tous les projets →', toProj:'Voir le projet →', back:'← Retour au site', priv:'Politique de confidentialité',
       eyebrow:'Logements neufs, directement du promoteur', h1:'Les projets phares <b>que nous commercialisons</b>',
       render:'Perspective d’architecte, à titre d’illustration', priceH:'Fourchette de prix', wa:'Parler à Joanne et Malki', seeUnits:'Types d’appartements et prix',
       unitsH:'Types d’appartements et prix', thType:'Type', thSize:'m² (+ balcon)', thPrice:'Prix', thEq:'Apport minimum*',
@@ -510,6 +542,7 @@
     return (L==='he' ? m2(a)+'–'+m2(b)+' מיליון ₪' : L==='fr' ? m2(a)+'–'+m2(b)+' M ₪' : '₪'+m2(a)+'–'+m2(b)+'M') + ' ' + t('andUp');
   }
   function src(k){ return 'data:image/jpeg;base64,' + IMG[k]; }
+  function pill(href,label,on){ return '<a href="'+href+'"'+(on?' class="on" aria-current="page"':'')+'>'+esc(label)+'</a>'; }
   function list(items){ return items.map(function(s){ return '<li>'+icon(s[0])+'<div><b>'+esc(s[1])+'</b>'+(s[2]?'<span>'+esc(s[2])+'</span>':'')+'</div></li>'; }).join(''); }
 
   function project(p){
@@ -557,9 +590,22 @@
     document.getElementById('homeLink').href = 'index.html?lang='+L;
     document.getElementById('footPriv').textContent = t('priv');
     document.getElementById('footPriv').href = 'privacy.html?lang='+L;
-    var others = PROJECTS.filter(function(p){ return p.id!==ONLY; });
-    document.getElementById('jump').innerHTML = (ONLY==='index'?'':'<a href="projects.html?lang='+L+'">'+esc(t('allProj'))+'</a>') +
-      others.map(function(p){ return '<a href="project-'+p.id+'.html?lang='+L+'">'+esc(pt(p,'name'))+'</a>'; }).join('');
+    // the switcher always lists every project in the same order; the page you are on stays visible and marked
+    var jump = document.getElementById('jump');
+    jump.setAttribute('aria-label', t('navAria'));
+    jump.innerHTML = pill('projects.html?lang='+L, t('allPill'), ONLY==='index') +
+      PROJECTS.map(function(p){ return pill('project-'+p.id+'.html?lang='+L, pt(p,'name'), p.id===ONLY); }).join('');
+    var on = jump.querySelector('.on');
+    if (on && jump.scrollWidth > jump.clientWidth + 1) { var jr = jump.getBoundingClientRect(), or = on.getBoundingClientRect(); jump.scrollBy({ left: (or.left + or.width/2) - (jr.left + jr.width/2) }); }
+    // the bottom of a project page: the other projects, in the same order, and a link to all of them
+    var more = document.getElementById('more');
+    if (ONLY!=='index') {
+      more.innerHTML = '<div class="more-h"><div><h2 id="moreH">'+esc(t('moreH'))+'</h2><p>'+esc(t('moreP'))+'</p></div><a class="btn line" href="projects.html?lang='+L+'">'+esc(t('moreAll'))+'</a></div>'+
+        '<div class="more-grid">'+PROJECTS.filter(function(p){ return p.id!==ONLY; }).map(function(p){
+          return '<a class="mcard" href="project-'+p.id+'.html?lang='+L+'"><img loading="lazy" src="images/projects/'+p.id+'.webp" alt="" width="320" height="240">'+
+            '<div><span class="mflag">'+esc(pt(p,'flag'))+'</span><b>'+esc(pt(p,'name'))+'</b><span class="mprice">'+esc(p.range?range(p.range[0],p.range[1]):t('ask'))+'</span></div></a>'; }).join('')+'</div>';
+      more.hidden = false;
+    }
     if (ONLY==='index') {
       document.getElementById('projects').innerHTML = '<div class="cards">'+PROJECTS.map(function(p){
         return '<a class="pcard" href="project-'+p.id+'.html?lang='+L+'"><div class="pc-img"><img loading="lazy" src="'+src(p.hero)+'" alt=""><span class="flag">'+esc(pt(p,'flag'))+'</span></div>'+
