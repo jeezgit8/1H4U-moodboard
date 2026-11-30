@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Israel Home For You | הצעות לאתר</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B1F3A">
+<link rel="icon" href="images/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="images/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0B1F3A;--navy-2:#124C7E;--sky:#4097DB;--sky-soft:#E9F3FC;--gold:#F6CF49;--gold-deep:#D9A21B;--teal:#42C4C3;--peach:#F2B7A6;
+  --ink:#0B1F3A;--ink-80:rgba(11,31,58,.82);--ink-70:rgba(11,31,58,.72);--line:#E3ECF5;--bg:#F6F9FC;--card:#fff;
+  --r-lg:22px;--r-md:14px;--r-sm:10px;
+  --shadow:0 1px 2px rgba(11,31,58,.04),0 12px 32px -12px rgba(11,31,58,.18);
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:"Assistant",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--navy-2)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radius:6px}
+svg{display:block}
+
+/* nav (same as the calculator) */
+.nav{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:var(--s4);padding:var(--s3) clamp(16px,4vw,48px);background:rgba(255,255,255,.9);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid rgba(227,236,245,.9)}
+.nav .brand img{display:block;height:40px;width:auto}
+.nav .end{display:flex;align-items:center;gap:var(--s5)}
+.back{font-weight:700;font-size:15px;text-decoration:none;color:var(--navy-2)}
+.lang{display:flex;padding:3px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.lang button{border:0;background:none;cursor:pointer;font-weight:800;font-size:14px;padding:6px 12px;min-height:34px;border-radius:9px;color:var(--ink-70)}
+.lang button[aria-current="true"]{background:#fff;color:var(--navy);box-shadow:0 1px 3px rgba(11,31,58,.14)}
+
+/* page hero */
+.hero{position:relative;isolation:isolate;overflow:hidden;color:#fff;padding:clamp(44px,6vw,88px) clamp(16px,5vw,80px) clamp(40px,5vw,72px)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:url("images/hero-ih4u-living-room.webp") center 55%/cover no-repeat}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgba(11,31,58,.95) 0%,rgba(11,31,58,.86) 50%,rgba(18,76,126,.62) 100%)}
+[dir=rtl] .hero::after{background:linear-gradient(-100deg,rgba(11,31,58,.95) 0%,rgba(11,31,58,.86) 50%,rgba(18,76,126,.62) 100%)}
+.hero .in{max-width:1180px;margin:0 auto}
+.badge{display:inline-flex;align-items:center;gap:var(--s2);padding:6px 12px;border-radius:10px;background:rgba(246,207,73,.16);border:1px solid rgba(246,207,73,.45);color:#FFE79A;font-weight:700;font-size:14px;margin-bottom:var(--s5)}
+.badge i{width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.hero h1{font-size:clamp(34px,4.4vw,56px);font-weight:300;line-height:1.08;letter-spacing:-.02em;max-width:20ch}
+.hero h1 b{font-weight:800;color:var(--gold)}
+.hero .lead{margin-top:var(--s4);max-width:60ch;font-size:clamp(17px,1.5vw,19px);color:rgba(255,255,255,.9);line-height:1.6}
+.toc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3);margin-top:var(--s6);max-width:980px}
+.toc a{display:flex;align-items:center;gap:var(--s3);min-height:64px;padding:12px 14px;border-radius:var(--r-md);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);color:#fff;text-decoration:none;font-weight:700;font-size:16px;line-height:1.3;transition:background .2s,border-color .2s}
+.toc a:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.4)}
+.toc .n{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--gold);color:var(--navy);font-weight:800}
+
+/* a proposal */
+main{padding:0 clamp(16px,5vw,80px) var(--s8)}
+.prop{max-width:1180px;margin:clamp(44px,6vw,80px) auto 0;scroll-margin-top:84px}
+.prop-h{display:flex;gap:var(--s4);align-items:flex-start;margin-bottom:var(--s5)}
+.prop-h .pn{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:var(--navy);color:var(--gold);font-weight:800;font-size:22px}
+.kick{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3);font-size:14px;font-weight:800;color:var(--navy-2);letter-spacing:.02em}
+.status{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:#FFF6D6;border:1px solid #F1D27A;color:#6B4E00;font-weight:700;font-size:13px}
+.status i{width:7px;height:7px;border-radius:50%;background:var(--gold-deep)}
+.prop-h h2{font-size:clamp(24px,2.7vw,32px);font-weight:800;line-height:1.2;letter-spacing:-.01em;margin-top:4px}
+.where{margin-top:var(--s2);max-width:78ch;color:var(--ink-70);font-size:16px}
+.frame{border-radius:var(--r-lg);background:#fff;box-shadow:var(--shadow);border:1px solid var(--line);overflow:hidden}
+.frame-bar{display:flex;align-items:center;gap:6px;padding:10px 16px;border-bottom:1px solid var(--line);background:#FBFDFF;font-size:13px;font-weight:700;color:var(--ink-70)}
+.frame-bar i{width:10px;height:10px;border-radius:50%;background:#DCE7F2}
+.frame-bar span{margin-inline-start:8px}
+
+/* shared preview type */
+.pv{padding:clamp(28px,5vw,72px) clamp(18px,5vw,72px)}
+.pv-ey{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+[lang=he] .pv-ey{letter-spacing:.04em}
+.pv h3{font-size:clamp(32px,4.6vw,60px);line-height:1.04;letter-spacing:-.025em;font-weight:800;margin-top:var(--s3)}
+.pv h3 .thin{font-weight:300}
+
+/* 1. about: one roof */
+.pv-about{background:var(--teal);color:var(--navy)}
+.ab-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,64px);align-items:center}
+.ab-text p{margin-top:var(--s4);font-size:clamp(17px,1.45vw,19px);line-height:1.65;color:var(--navy);max-width:60ch}
+.ab-text p:first-of-type{margin-top:var(--s5)}
+.ab-hl{display:inline-block;margin-top:var(--s5)!important;padding:10px 16px;border-radius:12px;background:var(--navy);color:#fff!important;font-weight:800;font-size:clamp(17px,1.6vw,20px)!important}
+.ab-hl b{color:var(--gold)}
+.roof{background:#fff;border-radius:var(--r-lg);padding:clamp(18px,2.6vw,28px);box-shadow:0 24px 48px -24px rgba(11,31,58,.45)}
+.roof svg.r{width:100%;height:auto}
+.roof-lbl{text-align:center;font-weight:800;font-size:15px;color:var(--navy-2);margin:var(--s2) 0 var(--s4)}
+.roof ul{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:var(--s2)}
+.roof li{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-weight:700;font-size:15.5px;color:var(--navy)}
+.roof li svg{flex:none;width:20px;height:20px;color:var(--navy-2)}
+.roof li.key{grid-column:1/-1;justify-content:center;background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.roof li.key svg{color:var(--navy)}
+
+/* 2. on your own vs with IH4U */
+.pv-cmp{background:#fff}
+.cm-head{text-align:center;max-width:760px;margin:0 auto}
+.cm-head .pv-ey{color:var(--navy-2)}
+.cm-head h3 b{color:var(--navy-2)}
+.cm-head p{margin-top:var(--s4);font-size:clamp(17px,1.45vw,19px);color:var(--ink-80)}
+.cm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto repeat(5,auto);column-gap:clamp(14px,2vw,24px);margin-top:clamp(28px,4vw,44px)}
+.cm-col{grid-row:1/span 6;display:grid;grid-template-rows:subgrid;row-gap:0;border-radius:var(--r-lg);padding:var(--s3) clamp(14px,2vw,22px) var(--s4)}
+.cm-col.alone{background:#F1F4F8;border:1px solid #E2E8F0}
+.cm-col.with{background:var(--navy);color:#fff;box-shadow:0 28px 56px -28px rgba(11,31,58,.6)}
+.cm-ch{display:flex;align-items:center;gap:var(--s3);padding:var(--s3) 0 var(--s4);font-size:clamp(20px,2vw,24px);font-weight:800}
+.cm-ch .ic{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px}
+.alone .cm-ch .ic{background:#E2E8F0;color:#4A5568}
+.with .cm-ch .ic{background:#fff}
+.with .cm-ch .ic img{width:30px;height:auto;display:block}
+.cm-it{display:flex;gap:var(--s3);align-items:flex-start;padding:var(--s4) 0;border-top:1px solid #DFE6EE}
+.with .cm-it{border-top-color:rgba(255,255,255,.14)}
+.cm-it .mk{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;margin-top:1px}
+.cm-it .mk svg{width:14px;height:14px}
+.alone .mk{background:#FDE8E7;color:#B42318}
+.with .mk{background:var(--gold);color:var(--navy)}
+.cm-it small{display:block;font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+[lang=he] .cm-it small{letter-spacing:.02em}
+.alone .cm-it small{color:#5A6B82}
+.with .cm-it small{color:#FFE79A}
+.cm-it span{font-size:16.5px;line-height:1.5}
+.alone .cm-it span{color:#26374F}
+.with .cm-it span{color:#fff}
+.cm-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:var(--s3) var(--s5);margin-top:clamp(24px,3vw,36px)}
+.btn-gold{display:inline-flex;align-items:center;justify-content:center;gap:var(--s3);min-height:54px;padding:10px 24px;border-radius:var(--r-md);background:var(--gold);color:var(--navy);font-weight:800;font-size:17px;text-decoration:none;box-shadow:0 10px 24px -12px rgba(217,162,27,.9);transition:transform .2s,background .2s}
+.btn-gold:hover{background:#F9D964;transform:translateY(-1px)}
+.cm-cta .nc{font-weight:700;color:var(--ink-70);font-size:15px}
+
+/* 3. what we believe */
+.pv-why{position:relative;overflow:hidden;color:#fff;background:radial-gradient(120% 140% at 0% 0%,#1A5C96 0%,#0F3560 42%,var(--navy) 100%)}
+[dir=rtl] .pv-why{background:radial-gradient(120% 140% at 100% 0%,#1A5C96 0%,#0F3560 42%,var(--navy) 100%)}
+.pv-why .pv-ey{color:var(--gold)}
+.pv-why h3{max-width:20ch;font-weight:300}
+.pv-why h3 b{font-weight:800;color:var(--gold)}
+.bel{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4);margin-top:clamp(28px,4vw,48px)}
+.bel li{position:relative;padding:var(--s5) var(--s5) var(--s5);border-radius:var(--r-md);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);font-size:clamp(17px,1.5vw,19px);line-height:1.55;color:rgba(255,255,255,.92)}
+.bel li::before{content:"";display:block;width:36px;height:4px;border-radius:4px;background:var(--gold);margin-bottom:var(--s4)}
+.bel b{color:#fff;font-weight:800}
+.why-how{margin-top:clamp(28px,4vw,48px);padding-top:clamp(24px,3vw,36px);border-top:1px solid rgba(255,255,255,.16);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s5);align-items:end}
+.why-how p{font-size:clamp(18px,1.7vw,22px);line-height:1.55;max-width:58ch;color:#fff}
+.why-how p b{color:var(--gold)}
+.sign{margin-top:var(--s3);font-weight:700;color:rgba(255,255,255,.85);font-size:16px}
+
+.next{max-width:1180px;margin:clamp(44px,6vw,80px) auto 0;display:flex;gap:var(--s4);align-items:flex-start;padding:var(--s5);border-radius:var(--r-lg);background:#fff;border:1px solid var(--line);box-shadow:var(--shadow)}
+.next svg{flex:none;width:28px;height:28px;color:var(--navy-2);margin-top:2px}
+.next h2{font-size:20px;font-weight:800}
+.next p{margin-top:4px;color:var(--ink-80)}
+
+footer{padding:var(--s6) clamp(16px,5vw,80px);background:var(--navy);color:rgba(255,255,255,.85);text-align:center;font-size:14px}
+footer a{color:#F1D27A}
+
+@media (max-width:980px){
+  .toc{grid-template-columns:1fr}
+  .ab-grid{grid-template-columns:1fr}
+  .bel{grid-template-columns:1fr}
+  .why-how{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  .cm-grid{grid-template-columns:1fr;grid-template-rows:none;row-gap:var(--s4)}
+  .cm-col{grid-row:auto;grid-template-rows:none}
+}
+@media (max-width:560px){
+  .back{display:none}
+  .nav .brand img{height:34px}
+  .prop-h .pn{width:40px;height:40px;font-size:19px;border-radius:12px}
+  .roof ul{grid-template-columns:1fr 1fr}
+  .roof li{font-size:14.5px;padding:8px 10px;gap:8px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" id="homeLink" href="index.html"><img src="images/logo-ih4u-on-light.png" alt="IH4U Israel Home For You" width="528" height="173"></a>
+  <div class="end">
+    <a class="back" id="backLink" href="index.html"></a>
+    <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="he">HE</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="fr">FR</button></div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="in">
+    <span class="badge"><i></i><span data-t="badge"></span></span>
+    <h1 data-h="h1"></h1>
+    <p class="lead" data-t="lead"></p>
+    <nav class="toc" id="toc" aria-label="Proposals"></nav>
+  </div>
+</section>
+
+<main>
+  <!-- 1. About: the whole package under one roof -->
+  <section class="prop" id="p1" aria-labelledby="p1h">
+    <div class="prop-h"><span class="pn">1</span><div>
+      <div class="kick"><span data-k="1"></span><span class="status"><i></i><span data-t="status"></span></span></div>
+      <h2 id="p1h" data-t="p1t"></h2><p class="where" data-t="p1w"></p></div></div>
+    <div class="frame"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span data-t="preview"></span></div>
+      <div class="pv pv-about">
+        <div class="ab-grid">
+          <div class="ab-text">
+            <div class="pv-ey" data-t="abEy"></div>
+            <h3 data-h="abH"></h3>
+            <p data-t="abP1"></p><p data-t="abP2"></p><p data-t="abP3"></p>
+            <p class="ab-hl" data-h="abHl"></p>
+          </div>
+          <div class="roof">
+            <svg class="r" viewBox="0 0 400 96" aria-hidden="true"><defs><linearGradient id="gd" x1="0" x2="1"><stop offset="0" stop-color="#A9781F"/><stop offset=".5" stop-color="#E8C266"/><stop offset="1" stop-color="#A9781F"/></linearGradient></defs><path d="M16 88 200 14 384 88" fill="none" stroke="url(#gd)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><rect x="292" y="22" width="22" height="40" rx="3" fill="#C9A24A"/></svg>
+            <div class="roof-lbl" data-t="roofLbl"></div>
+            <ul id="roofList"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. On your own vs with IH4U -->
+  <section class="prop" id="p2" aria-labelledby="p2h">
+    <div class="prop-h"><span class="pn">2</span><div>
+      <div class="kick"><span data-k="2"></span><span class="status"><i></i><span data-t="status"></span></span></div>
+      <h2 id="p2h" data-t="p2t"></h2><p class="where" data-t="p2w"></p></div></div>
+    <div class="frame"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span data-t="preview"></span></div>
+      <div class="pv pv-cmp">
+        <div class="cm-head"><div class="pv-ey" data-t="cmEy"></div><h3 data-h="cmH"></h3><p data-t="cmP"></p></div>
+        <div class="cm-grid">
+          <div class="cm-col alone" id="cmAlone"></div>
+          <div class="cm-col with" id="cmWith"></div>
+        </div>
+        <div class="cm-cta"><a class="btn-gold" id="cmBtn" href="index.html#contact" data-t="cmBtn"></a><span class="nc" data-t="nocommit"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. What we believe (Start With Why) -->
+  <section class="prop" id="p3" aria-labelledby="p3h">
+    <div class="prop-h"><span class="pn">3</span><div>
+      <div class="kick"><span data-k="3"></span><span class="status"><i></i><span data-t="status"></span></span></div>
+      <h2 id="p3h" data-t="p3t"></h2><p class="where" data-t="p3w"></p></div></div>
+    <div class="frame"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span data-t="preview"></span></div>
+      <div class="pv pv-why">
+        <div class="pv-ey" data-t="whyEy"></div>
+        <h3 data-h="whyH"></h3>
+        <ul class="bel" id="belList"></ul>
+        <div class="why-how">
+          <div><p data-h="whyHow"></p><div class="sign" data-t="sign"></div></div>
+          <a class="btn-gold" id="whyBtn" href="index.html#contact" data-t="whyBtn"></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    <div><h2 data-t="nextH"></h2><p data-t="nextP"></p></div></div>
+</main>
+
+<footer><span>© Israel Home For You</span> · <a id="footHome" href="index.html">israelhome4u.co.il</a> · <a id="footPriv" href="privacy.html"></a></footer>
+
+<script>
+(function(){
+  'use strict';
+  var LANGS = ['he', 'en', 'fr'];
+  var I = {
+    home: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+    loan: '<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/>',
+    apr: '<path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m9 14 2 2 4-4"/>',
+    law: '<path d="M12 3v18M7 21h10M5 7h14"/><path d="m5 7-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/>',
+    bank: '<path d="M3 21h18M5 21V10M19 21V10M9.5 21V10M14.5 21V10"/><path d="M2 10 12 4l10 6z"/>',
+    file: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',
+    key: '<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M15 8l2 2"/>',
+    user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
+    x: '<path d="M18 6 6 18M6 6l12 12"/>',
+    check: '<path d="M20 6 9 17l-5-5"/>'
+  };
+  function ico(k, w){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (w || 2) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + I[k] + '</svg>'; }
+  var ROOF = ['home', 'loan', 'apr', 'law', 'bank', 'file', 'key'];
+
+  var T = {
+    he: {
+      doc: 'Israel Home For You | הצעות לאתר', back: '→ חזרה לאתר', priv: 'מדיניות פרטיות',
+      badge: 'למלכי ולג׳ואן, לאישורכן', h1: 'שלוש הצעות <b>לאתר שלכן</b>',
+      lead: 'כל הצעה מוצגת כפי שהיא תיראה באתר. אפשר להחליף שפה למעלה ולקרוא בעברית, בצרפתית או באנגלית, ואז לכתוב לנו בקבוצה: מאשרות, או מה לשנות.',
+      toc: ['אודות: קורת גג אחת', 'לבד, או עם IH4U?', 'במה אנחנו מאמינות'],
+      kick: 'הצעה {n} מתוך 3', status: 'ממתינה לאישורכן', preview: 'תצוגה מקדימה, כפי שזה ייראה באתר',
+      p1t: 'טקסט חדש לאודות: הכול תחת קורת גג אחת',
+      p1w: 'איפה: באזור ״אז מי אנחנו?״, כטקסט החדש של הלשונית ״למה זה חשוב״. מבוסס על מה שאמרה לכן היועצת הצרפתייה: הייחוד שלכן הוא כל המעטפת במקום אחד.',
+      abEy: 'מי אנחנו', abH: '<span class="thin">הכול,</span> תחת קורת גג אחת',
+      abP1: 'מי שקונה דירה בישראל מחו״ל מתחיל בדרך כלל לבד. צריך למצוא יועץ משכנתאות, שמאי, עורך דין ובנק שיקשיב, וקשה לדעת מי מספר לכם את כל התמונה.',
+      abP2: 'בצרפת יש מתווכי משכנתאות ושירותי נדל״ן, כל אחד לחוד. מה שחסר הוא גג אחד מעל הכול.',
+      abP3: 'את זה בדיוק בנינו. ב-Israel Home For You כל הדרך נמצאת במקום אחד: הנכס, המשכנתא, אנשי המקצוע והניירת, עם צוות אחד שמדבר את השפה שלכם והולך איתכם מהשיחה הראשונה ועד המפתח.',
+      abHl: 'כתובת אחת. צוות אחד. <b>מהחלום ועד המפתח.</b>',
+      roofLbl: 'תחת הגג שלנו', roof: ['הנכס', 'המשכנתא', 'השמאות', 'עורך הדין', 'הבנק', 'הניירת', 'המפתח'],
+      p2t: 'סקשן חדש: לבד, או עם IH4U?',
+      p2w: 'מיקום מוצע: מיד אחרי ״אז מי אנחנו?״. במחשב שתי עמודות זו מול זו, ובטלפון אחת מתחת לשנייה.',
+      cmEy: 'ההבדל', cmH: '<span class="thin">לבד,</span> <b>או עם IH4U?</b>',
+      cmP: 'קנייה מחו״ל פירושה הרבה אנשי מקצוע, הרבה פגישות והרבה תשלומים. זה ההבדל.',
+      alone: 'לבד', withU: 'עם IH4U',
+      topics: ['אנשי מקצוע', 'פגישות', 'תשלום', 'התמונה המלאה', 'אמון'],
+      aloneL: ['אתם מחפשים בעצמכם יועץ משכנתאות, שמאי ועורך דין.', 'פגישות נפרדות עם הבנק, עם עורך הדין ועם כל השאר, לרוב מחו״ל.', 'רבים מהם מבקשים תשלום מראש, עוד לפני שמשהו סגור.', 'אתם מעבירים הודעות בין כולם, ואף אחד לא רואה את התמונה המלאה.', 'אף פעם לא ברור על מי אפשר לסמוך.'],
+      withL: ['צוות אחד מחבר אתכם לאנשי המקצוע הנכונים ומתאם ביניהם.', 'אנחנו מטפלות בבנק ובמעקב בשבילכם, בשפה שלכם.', 'לא משלמים כלום מראש, וללא התחייבות.', 'צוות אחד מלווה את כל התיק שלכם, מהשיחה הראשונה ועד המפתח.', 'אנשים שאפשר לסמוך עליהם, שמתייחסים לתיק שלכם כאילו היה שלהם.'],
+      cmBtn: 'דברו עם מלכי וג׳ואן', nocommit: 'ללא התחייבות וללא עלות',
+      p3t: 'סקשן חדש: במה אנחנו מאמינות',
+      p3w: 'היום אין באתר סקשן של ״אנחנו מאמינות״ (הכי קרוב: הלשונית ״למה זה חשוב״ באודות). ברוח Start With Why של סיימון סינק: קודם למה, אחר כך איך, ורק אז מה. מיקום מוצע: מיד לפני ״אז מי אנחנו?״.',
+      whyEy: 'למה אנחנו עושות את זה', whyH: 'אנחנו מאמינות שתוכלו לקנות בית בישראל, <b>גם מרחוק.</b>',
+      bel: [['אנחנו מאמינות', 'שאף משפחה לא צריכה לעבור את זה לבד, או לתהות על מי אפשר לסמוך.'], ['אנחנו מאמינות', 'שמגיע לכם להבין כל שלב, בשפה שלכם.'], ['אנחנו מאמינות', 'שבית בישראל הוא יותר מעסקה. הוא תחילת העתיד שלכם כאן.']],
+      whyHow: '<b>לכן בנינו מקום אחד לכל הדרך:</b> הנכס, המשכנתא וכל אנשי המקצוע סביבם, עם צוות אחד שהולך איתכם מהשיחה הראשונה ועד המפתח.',
+      sign: 'מלכי וג׳ואן', whyBtn: 'קבעו פגישת ייעוץ',
+      nextH: 'מה הלאה', nextP: 'כתבו לנו בקבוצה ״מאשרות 1, 2, 3״, או מה לשנות בכל הצעה. אחרי האישור אנג׳ל מכניסה את הסקשנים לאתר.'
+    },
+    en: {
+      doc: 'Israel Home For You | Proposals for the website', back: '← Back to the site', priv: 'Privacy policy',
+      badge: 'For Malki and Joanne, for your approval', h1: 'Three proposals <b>for your website</b>',
+      lead: 'Each proposal is shown the way it would look on the site. Switch the language at the top to read it in Hebrew, French or English, then tell us in the group: approved, or what to change.',
+      toc: ['About: one roof', 'On your own, or with IH4U?', 'What we believe'],
+      kick: 'Proposal {n} of 3', status: 'Waiting for your approval', preview: 'Preview, as it would look on the site',
+      p1t: 'New About text: everything under one roof',
+      p1w: 'Where: the “Who are we?” section, as the new text of the “Why it matters” tab. Based on what the French adviser told you: what makes you different is the whole package in one place.',
+      abEy: 'Who we are', abH: '<span class="thin">Everything,</span> under one roof',
+      abP1: 'When you buy in Israel from abroad, you usually start alone. You need a mortgage adviser, an appraiser, a lawyer and a bank that will listen, and it is hard to know who is telling you the whole story.',
+      abP2: 'In France there are mortgage brokers and real estate services, each on its own. What is missing is one roof over all of it.',
+      abP3: 'That is exactly what we built. At Israel Home For You the whole journey is in one place: the property, the mortgage, the professionals and the paperwork, with one team that speaks your language and walks with you from the first call to the keys.',
+      abHl: 'One address. One team. <b>From the dream to the keys.</b>',
+      roofLbl: 'Under our roof', roof: ['The property', 'The mortgage', 'The appraisal', 'The lawyer', 'The bank', 'The paperwork', 'The keys'],
+      p2t: 'New section: on your own, or with IH4U?',
+      p2w: 'Suggested place: right after “Who are we?”. Two columns side by side on a computer, one under the other on a phone.',
+      cmEy: 'The difference', cmH: '<span class="thin">On your own,</span> <b>or with IH4U?</b>',
+      cmP: 'Buying from abroad means many professionals, many meetings and many bills. Here is the difference.',
+      alone: 'On your own', withU: 'With IH4U',
+      topics: ['Professionals', 'Meetings', 'Payment', 'The whole picture', 'Trust'],
+      aloneL: ['You find a mortgage adviser, an appraiser and a lawyer yourself.', 'Separate meetings with the bank, the lawyer and everyone else, often from abroad.', 'Many ask to be paid up front, before anything is certain.', 'You pass messages between everyone, and no one sees the whole picture.', 'You are never quite sure who to trust.'],
+      withL: ['One team connects you with the right professionals and coordinates them.', 'We handle the bank and the follow-up for you, in your language.', 'Nothing to pay up front, and no commitment.', 'One team follows your whole file, from the first call to the keys.', 'People you can trust, who treat your file as if it were their own.'],
+      cmBtn: 'Talk to Malki & Joanne', nocommit: 'No commitment, no cost',
+      p3t: 'New section: what we believe',
+      p3w: 'Today the site has no “we believe” section (the closest is the “Why it matters” tab in About). In the spirit of Simon Sinek’s Start With Why: first why, then how, then what. Suggested place: right before “Who are we?”.',
+      whyEy: 'Why we do this', whyH: 'We believe you can buy your home in Israel, <b>even from far away.</b>',
+      bel: [['We believe', 'no family should go through this alone, or wonder who to trust.'], ['We believe', 'you deserve to understand every step, in your own language.'], ['We believe', 'a home in Israel is more than a purchase. It is the start of your future here.']],
+      whyHow: '<b>That is why we built one place for the whole journey:</b> the property, the mortgage and every professional around them, with one team that walks with you from the first call to the keys.',
+      sign: 'Malki and Joanne', whyBtn: 'Book a Consultation',
+      nextH: 'What happens next', nextP: 'Write to us in the group “approved 1, 2, 3”, or what to change in each proposal. Once you approve, Angel places the sections on the site.'
+    },
+    fr: {
+      doc: 'Israel Home For You | Propositions pour le site', back: '← Retour au site', priv: 'Politique de confidentialité',
+      badge: 'Pour Malki et Joanne, à valider', h1: 'Trois propositions <b>pour votre site</b>',
+      lead: 'Chaque proposition est présentée telle qu’elle apparaîtrait sur le site. Changez la langue en haut pour la lire en hébreu, en français ou en anglais, puis dites-nous dans le groupe : validé, ou ce qu’il faut changer.',
+      toc: ['Qui sommes-nous : un même toit', 'Tout seul, ou avec IH4U ?', 'Ce en quoi nous croyons'],
+      kick: 'Proposition {n} sur 3', status: 'En attente de votre validation', preview: 'Aperçu, tel que sur le site',
+      p1t: 'Nouveau texte « Qui sommes-nous » : tout sous un même toit',
+      p1w: 'Où : la section « Qui sommes-nous ? », comme nouveau texte de l’onglet « Pourquoi c’est important ». D’après ce que vous a dit la conseillère française : ce qui vous distingue, c’est tout l’accompagnement réuni au même endroit.',
+      abEy: 'Qui sommes-nous', abH: '<span class="thin">Tout,</span> sous un même toit',
+      abP1: 'Quand on achète en Israël depuis l’étranger, on commence souvent seul. Il faut trouver un conseiller en crédit, un expert immobilier, un avocat et une banque qui écoute, et il est difficile de savoir qui vous dit toute la vérité.',
+      abP2: 'En France, il existe des courtiers en crédit et des services immobiliers, chacun de son côté. Ce qui manque, c’est un seul toit pour tout réunir.',
+      abP3: 'C’est exactement ce que nous avons construit. Chez Israel Home For You, tout le parcours est réuni au même endroit : le bien, le financement, les professionnels et les démarches, avec une seule équipe qui parle votre langue et vous accompagne du premier appel jusqu’à la remise des clés.',
+      abHl: 'Une adresse. Une équipe. <b>Du rêve à la remise des clés.</b>',
+      roofLbl: 'Sous notre toit', roof: ['Le bien', 'Le crédit', 'L’expertise', 'L’avocat', 'La banque', 'Les démarches', 'Les clés'],
+      p2t: 'Nouvelle section : tout seul, ou avec IH4U ?',
+      p2w: 'Emplacement proposé : juste après « Qui sommes-nous ? ». Deux colonnes côte à côte sur ordinateur, l’une sous l’autre sur téléphone.',
+      cmEy: 'La différence', cmH: '<span class="thin">Tout seul,</span> <b>ou avec IH4U ?</b>',
+      cmP: 'Acheter depuis l’étranger, c’est beaucoup d’interlocuteurs, de rendez-vous et de factures. Voici la différence.',
+      alone: 'Tout seul', withU: 'Avec IH4U',
+      topics: ['Professionnels', 'Rendez-vous', 'Paiement', 'Vue d’ensemble', 'Confiance'],
+      aloneL: ['Vous cherchez vous-même un conseiller en crédit, un expert immobilier et un avocat.', 'Des rendez-vous séparés avec la banque, l’avocat et tous les autres, souvent à distance.', 'Beaucoup demandent à être payés d’avance, avant que rien ne soit sûr.', 'Vous faites passer les messages entre tous, et personne ne voit l’ensemble du dossier.', 'Vous ne savez jamais vraiment à qui faire confiance.'],
+      withL: ['Une seule équipe vous met en relation avec les bons professionnels et les coordonne.', 'Nous gérons pour vous la banque et le suivi, dans votre langue.', 'Rien à payer d’avance, et sans engagement.', 'Une seule équipe suit tout votre dossier, du premier appel jusqu’aux clés.', 'Des personnes de confiance, qui traitent votre dossier comme si c’était le leur.'],
+      cmBtn: 'Parler à Malki et Joanne', nocommit: 'Sans engagement, sans frais',
+      p3t: 'Nouvelle section : ce en quoi nous croyons',
+      p3w: 'Aujourd’hui, le site n’a pas de section « Nous croyons » (le plus proche : l’onglet « Pourquoi c’est important »). Dans l’esprit de Start With Why de Simon Sinek : d’abord le pourquoi, puis le comment, puis le quoi. Emplacement proposé : juste avant « Qui sommes-nous ? ».',
+      whyEy: 'Pourquoi nous faisons ce métier', whyH: 'Nous croyons que vous pouvez acheter votre chez-vous en Israël, <b>même à distance.</b>',
+      bel: [['Nous croyons', 'qu’aucune famille ne devrait vivre ce parcours seule, ni se demander à qui faire confiance.'], ['Nous croyons', 'que vous méritez de comprendre chaque étape, dans votre langue.'], ['Nous croyons', 'qu’un chez-vous en Israël est plus qu’un achat. C’est le début de votre avenir ici.']],
+      whyHow: '<b>C’est pourquoi nous avons créé un seul endroit pour tout le parcours :</b> le bien, le financement et tous les professionnels autour, avec une seule équipe qui vous accompagne du premier appel jusqu’à la remise des clés.',
+      sign: 'Malki et Joanne', whyBtn: 'Prendre rendez-vous',
+      nextH: 'Et maintenant ?', nextP: 'Écrivez-nous dans le groupe « validé 1, 2, 3 », ou ce qu’il faut changer dans chaque proposition. Après votre accord, Angel intègre les sections au site.'
+    }
+  };
+
+  var L = 'he';
+  function t(k){ var v = T[L][k]; return v == null ? T.he[k] : v; }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function $(id){ return document.getElementById(id); }
+
+  function col(cls, head, items, mark){
+    var ic = cls === 'with' ? '<span class="ic"><img src="images/logo-ih4u-emblem.png" alt="" width="198" height="165"></span>' : '<span class="ic">' + ico('user') + '</span>';
+    return '<div class="cm-ch">' + ic + '<span>' + esc(head) + '</span></div>' + items.map(function(txt, i){
+      return '<div class="cm-it"><span class="mk">' + ico(mark, 3) + '</span><div><small>' + esc(t('topics')[i]) + '</small><span>' + esc(txt) + '</span></div></div>';
+    }).join('');
+  }
+
+  function render(l){
+    L = l;
+    document.documentElement.lang = l; document.documentElement.dir = l === 'he' ? 'rtl' : 'ltr';
+    document.title = t('doc');
+    document.querySelectorAll('[data-t]').forEach(function(el){ el.textContent = t(el.getAttribute('data-t')); });
+    document.querySelectorAll('[data-h]').forEach(function(el){ el.innerHTML = t(el.getAttribute('data-h')); });
+    document.querySelectorAll('[data-k]').forEach(function(el){ el.textContent = t('kick').replace('{n}', el.getAttribute('data-k')); });
+    $('toc').innerHTML = t('toc').map(function(s, i){ return '<a href="#p' + (i + 1) + '"><span class="n">' + (i + 1) + '</span><span>' + esc(s) + '</span></a>'; }).join('');
+    $('roofList').innerHTML = t('roof').map(function(s, i){ return '<li' + (i === 6 ? ' class="key"' : '') + '>' + ico(ROOF[i]) + '<span>' + esc(s) + '</span></li>'; }).join('');
+    $('cmAlone').innerHTML = col('alone', t('alone'), t('aloneL'), 'x');
+    $('cmWith').innerHTML = col('with', t('withU'), t('withL'), 'check');
+    $('belList').innerHTML = t('bel').map(function(b){ return '<li><b>' + esc(b[0]) + '</b> ' + esc(b[1]) + '</li>'; }).join('');
+    var q = '?lang=' + l;
+    $('backLink').textContent = t('back'); $('backLink').href = 'index.html' + q;
+    $('homeLink').href = 'index.html' + q; $('footHome').href = 'index.html' + q;
+    $('footPriv').textContent = t('priv'); $('footPriv').href = 'privacy.html' + q;
+    $('cmBtn').href = 'index.html' + q + '#contact'; $('whyBtn').href = 'index.html' + q + '#contact';
+    document.querySelectorAll('.lang button').forEach(function(b){ if (b.getAttribute('data-lang') === l) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+  }
+
+  function pick(){
+    var m = /(?:^|[?&])lang=(he|en|fr)(?:&|$)/.exec(location.search); if (m) return m[1];
+    try { var s = localStorage.getItem('ih4u-lang'); if (LANGS.indexOf(s) > -1) return s; } catch (e) {}
+    return 'he';
+  }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('.lang button[data-lang]'); if (!b) return;
+    var l = b.getAttribute('data-lang');
+    try { localStorage.setItem('ih4u-lang', l); } catch (err) {}
+    try { var u = new URL(location.href); u.searchParams.set('lang', l); history.replaceState(null, '', u.pathname + u.search + u.hash); } catch (err) {}
+    render(l);
+  });
+  render(pick());
+})();
+</script>
+</body>
+</html>
