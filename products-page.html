@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B1F3A">
+<title>Israel Home For You | דירות לפי עיר ותקציב</title>
+<link rel="icon" href="images/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300..700&family=Inter:wght@300..600&family=Assistant:wght@300..800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --primary:#0050B0; --primary-deep:#003C87; --primary-2:#0078D7; --sun:#FFD700; --sun-deep:#FFB900;
+    --ink:#0B1F3A; --ink-soft:#34465F; --muted:#4A5E7A; --paper:#F7FBFF; --soft:#EAF4FF; --hair:#DCE8F5;
+    --emerald:#0D8A4A; --radius:18px;
+    --font-he:"Assistant","Heebo",system-ui,sans-serif;
+    --font-head:"Montserrat",var(--font-he); --font-body:"Inter",var(--font-he);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:var(--font-body);-webkit-font-smoothing:antialiased;line-height:1.5}
+  html[lang=he] body{font-family:var(--font-he)}
+  a{color:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+
+  /* top bar */
+  .top{background:#fff;border-bottom:1px solid var(--hair);position:sticky;top:0;z-index:20}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+  .brand img{height:44px;width:auto;display:block}
+  .brand .txt{font-family:var(--font-head);font-weight:700;font-size:18px;text-decoration:none;color:var(--primary)}
+  .top-end{display:flex;align-items:center;gap:18px}
+  .back{font-size:14px;font-weight:600;text-decoration:none;color:var(--primary)}
+  .lang{display:flex;gap:4px;font-size:13px;font-weight:600}
+  .lang button{border:0;background:none;color:var(--muted);cursor:pointer;padding:6px 8px;border-radius:8px;font:inherit}
+  .lang button[aria-current=true]{color:var(--primary);background:var(--soft)}
+
+  /* hero */
+  .hero{background:linear-gradient(160deg,var(--primary-2),var(--primary) 55%,var(--primary-deep));color:#fff;padding:56px 0 88px}
+  .eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--sun)}
+  .hero h1{font-family:var(--font-head);font-weight:300;font-size:clamp(30px,4.6vw,54px);letter-spacing:-.02em;line-height:1.1;margin:10px 0 14px}
+  html[lang=he] .hero h1{font-family:var(--font-he)}
+  .hero h1 b{font-weight:700}
+  .hero p{max-width:720px;font-size:clamp(16px,1.6vw,19px);opacity:.92}
+
+  /* city tabs */
+  .tabs{margin-top:-44px;background:#fff;border-radius:var(--radius);box-shadow:0 12px 40px rgba(11,31,58,.12);padding:10px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:1 0 auto;border:0;background:none;cursor:pointer;padding:14px 18px;border-radius:12px;font:inherit;font-weight:700;font-size:16px;color:var(--ink-soft);white-space:nowrap;transition:background .2s,color .2s}
+  .tab small{display:block;font-weight:500;font-size:12px;color:var(--muted)}
+  .tab:hover{background:var(--soft)}
+  .tab[aria-selected=true]{background:var(--primary);color:#fff}
+  .tab[aria-selected=true] small{color:rgba(255,255,255,.8)}
+  .tab:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+
+  /* city panel */
+  .city{padding:44px 0 20px}
+  .city-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 32px;margin-bottom:26px}
+  .city-head h2{font-family:var(--font-head);font-size:clamp(26px,3vw,36px);font-weight:700;letter-spacing:-.01em}
+  html[lang=he] .city-head h2{font-family:var(--font-he)}
+  .city-head p{color:var(--ink-soft);max-width:640px;margin-top:6px}
+  .range-note{font-size:13px;color:var(--muted)}
+
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  @media (max-width:980px){.grid{grid-template-columns:1fr 1fr}}
+  @media (max-width:660px){.grid{grid-template-columns:1fr}}
+
+  .card{background:#fff;border:1px solid var(--hair);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+  .card:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(11,31,58,.10)}
+  .pic{position:relative;aspect-ratio:36/17;background:var(--soft)}
+  .pic img{display:block;width:100%;height:100%;object-fit:cover}
+  .pic-tag{position:absolute;bottom:8px;inset-inline-start:10px;font-size:11px;font-weight:600;color:var(--ink);background:rgba(255,255,255,.85);padding:2px 8px;border-radius:99px}
+  .band{padding:18px 20px 16px;color:#fff;position:relative}
+  .td .band{background:linear-gradient(135deg,#FFD700,#FFB900);color:var(--ink)}
+  .td .tier{background:var(--ink);color:var(--sun)}
+  .td .tier-range{font-weight:700;opacity:1}
+  .td{border-color:#F3D774}
+  .sea{display:flex;align-items:center;gap:8px;font-size:14px;color:#0B5FA5;background:#EAF4FF;border-radius:10px;padding:8px 12px}
+  .sea svg{width:18px;height:18px;flex:none}
+  .sea span{color:var(--muted);font-size:12.5px}
+  .note{font-size:13.5px;color:var(--ink-soft);background:#FFF8DC;border-radius:10px;padding:8px 12px}
+  .deals-head{margin:46px 0 22px;padding-top:30px;border-top:1px dashed var(--hair)}
+  .deals-head h3{font-size:clamp(22px,2.4vw,28px);font-weight:700}
+  .deals-head h3::before{content:"★ ";color:var(--sun-deep)}
+  .deals-head p{color:var(--ink-soft);max-width:760px;margin-top:6px;font-size:15px}
+  .t1 .band{background:linear-gradient(135deg,#1A8BE0,#0078D7)}
+  .t2 .band{background:linear-gradient(135deg,#0078D7,#0050B0)}
+  .t3 .band{background:linear-gradient(135deg,#0050B0,#0B1F3A)}
+  .tier{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.16);padding:4px 10px;border-radius:99px}
+  .t3 .tier{background:var(--sun);color:var(--ink)}
+  .tier-range{font-size:13px;opacity:.88;margin-top:8px}
+  .price{font-family:var(--font-head);font-size:30px;font-weight:700;letter-spacing:-.01em;margin-top:6px;direction:ltr;text-align:start}
+  html[dir=rtl] .price{text-align:right}
+  .price-eur{font-size:14px;opacity:.85;direction:ltr}
+  html[dir=rtl] .price-eur{text-align:right}
+
+  .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:14px;flex:1}
+  .kind{font-size:13px;font-weight:700;color:var(--primary);text-transform:uppercase;letter-spacing:.05em}
+  .where{font-size:18px;font-weight:700;line-height:1.3}
+  .street{font-size:14px;color:var(--muted)}
+  .specs{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--hair);border-radius:12px;overflow:hidden}
+  .specs div{padding:10px 6px;text-align:center}
+  .specs div+div{border-inline-start:1px solid var(--hair)}
+  .specs b{display:block;font-size:17px;font-family:var(--font-head)}
+  .specs span{font-size:12px;color:var(--muted)}
+  .cond{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--soft);color:var(--primary-deep)}
+  .cond.new{background:#E6F6EE;color:var(--emerald)}
+  .cond.fix{background:#FFF6D6;color:#7A5A00}
+  .feats{display:flex;flex-wrap:wrap;gap:6px}
+  .feats li{list-style:none;font-size:12.5px;padding:4px 10px;border:1px solid var(--hair);border-radius:99px;color:var(--ink-soft)}
+  .ppm{font-size:13px;color:var(--muted)}
+  .equity{background:var(--paper);border-radius:12px;padding:12px 14px;font-size:13.5px}
+  .equity h4{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .equity div{display:flex;justify-content:space-between;gap:10px;padding:2px 0}
+  .equity div b{direction:ltr;font-weight:700}
+  .actions{margin-top:auto;display:flex;flex-direction:column;gap:8px}
+  .btn{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:700;font-size:15px;padding:12px 16px;border-radius:12px;transition:filter .2s,background .2s}
+  .btn.sun{background:var(--sun);color:var(--ink)}
+  .btn.sun:hover{filter:brightness(.95)}
+  .btn.line{border:1.5px solid var(--hair);color:var(--primary)}
+  .btn.line:hover{background:var(--soft)}
+  .btn svg{width:18px;height:18px;flex:none}
+  .btn:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+
+  /* bottom CTA + fine print */
+  .cta{margin:50px 0 20px;background:var(--ink);color:#fff;border-radius:var(--radius);padding:34px clamp(22px,4vw,44px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
+  .cta h3{font-size:clamp(20px,2.4vw,28px);font-weight:700}
+  .cta p{opacity:.8;margin-top:4px}
+  .cta .btns{display:flex;flex-wrap:wrap;gap:10px}
+  .cta .btn.line{border-color:rgba(255,255,255,.3);color:#fff}
+  .cta .btn.line:hover{background:rgba(255,255,255,.08)}
+  .fine{font-size:12.5px;color:var(--muted);padding:10px 0 50px;max-width:900px}
+  footer{border-top:1px solid var(--hair);background:#fff;font-size:13px;color:var(--muted)}
+  footer .wrap{display:flex;justify-content:space-between;gap:12px;padding-top:20px;padding-bottom:20px}
+  footer a{text-decoration:none}
+  [hidden]{display:none!important}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" id="homeLink" href="index.html"><img src="images/logo-ih4u-on-light.png" alt="IH4U Israel Home For You" width="528" height="173" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'txt',textContent:'Israel Home For You'}))"></a>
+    <div class="top-end">
+      <a class="back" id="backLink" href="index.html#gallery"></a>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="he">HE</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="fr">FR</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow" data-t="eyebrow"></div>
+    <h1 id="h1"></h1>
+  </div>
+</section>
+
+<main class="wrap">
+  <nav class="tabs" role="tablist" id="tabs" aria-label="Cities"></nav>
+  <section class="city" id="panel" role="tabpanel" tabindex="-1"></section>
+
+  <div class="cta">
+    <div><h3 data-t="ctaH"></h3><p data-t="ctaP"></p></div>
+    <div class="btns">
+      <a class="btn sun" id="ctaWa" target="_blank" rel="noopener"></a>
+      <a class="btn line" id="ctaCalc" href="calculator.html"></a>
+    </div>
+  </div>
+  <p class="fine" id="fine"></p>
+</main>
+
+<footer><div class="wrap"><span>© Israel Home For You</span><a id="footPriv" href="privacy.html"></a></div></footer>
+
+<script>
+(function(){
+  'use strict';
+  var EUR_ILS = 3.6517, RATE_DATE = '26.11.2026', DATA_DATE = '27.11.2026';
+  var WA = { he:'33611748064', en:'33611748064', fr:'33611748064' }; // Joanne
+  var LOC = { he:'he-IL', en:'en-US', fr:'fr-FR' };
+  var ICON_WA = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.48-8.41A11.82 11.82 0 0 0 12.05 0Zm5.42 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/></svg>';
+  var ICON_WAVE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 8c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 4-2"/><path d="M2 14c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 4-2"/><path d="M2 20c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 4-2"/></svg>';
+  var ICON_EXT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>';
+
+  /* Listings: asking prices as published on Yad2 on 27-Nov-2026.
+     Tiers = thirds of ~100 apartment listings per city on Yad2 that day. */
+  var CITIES = [
+    { id:'jlm', stone:true, n:111, cuts:[3150000,4500000], name:{he:'ירושלים',en:'Jerusalem',fr:'Jérusalem'},
+      blurb:{he:'בירת ישראל וקהילה צרפתית ותיקה ומבוססת. ביקוש יציב לאורך זמן, במיוחד בשכונות המערביות.',
+             en:'Israel’s capital, with a long-established French-speaking community and steady long-term demand, especially in the western neighbourhoods.',
+             fr:'La capitale d’Israël, avec une communauté francophone bien installée et une demande stable, surtout dans les quartiers ouest.'},
+      items:[
+        {tok:'fqchq83t',p:2550000,type:'apt',nb:['קרית היובל','Kiryat HaYovel'],st:['הרב חיים חביב 1','1 HaRav Haim Haviv St.'],r:3.5,m:65,f:2,tf:4,c:'ren',ft:['shelter','kosher','ac']},
+        {tok:'kp1kzdnr',p:3750000,type:'apt',nb:['בית הכרם','Beit HaKerem'],st:['בית הכרם 16','16 Beit HaKerem St.'],r:3,m:84,f:2,tf:9,c:'newc',ft:['mamad','parking','elevator','balcony','storage','immediate']},
+        {tok:'gzro41ci',p:6050000,type:'ph',nb:['בית הכרם','Beit HaKerem'],st:['מרה 7','7 Mara St.'],r:5.5,m:145,f:5,tf:5,c:'kept',ft:['mamad','parking','elevator','balcony','storage']}
+      ]},
+    { id:'ashdod', coast:true, n:110, cuts:[1850000,2560000], name:{he:'אשדוד',en:'Ashdod',fr:'Ashdod'},
+      blurb:{he:'עיר חוף גדולה עם קהילה צרפתית מהגדולות בארץ, ים, פארקים ושירותים בצרפתית.',
+             en:'A large coastal city with one of Israel’s biggest French-speaking communities: the sea, parks and services in French.',
+             fr:'Grande ville côtière avec l’une des plus grandes communautés francophones du pays : la mer, des parcs et des services en français.'},
+      items:[
+        {tok:'79l0bzvw',p:1590000,type:'apt',nb:['רובע י"ג','Quarter 13 (Yud-Gimel)'],st:['אליקים המלך 16','16 Elyakim HaMelech St.'],r:3,m:67,f:3,tf:3,c:'kept',ft:['shelter','ac']},
+        {tok:'qauis9i9',p:2120000,type:'apt',nb:['רובע ו\'','Quarter 6 (Vav)'],st:['שלמה בן יוסף 6','6 Shlomo Ben Yosef St.'],r:4.5,m:130,f:3,tf:6,c:'ren',ft:['mamad','parking','elevator','balcony','immediate']},
+        {tok:'9q7125bt',p:3300000,type:'ph',nb:['רובע ד\'','Quarter 4 (Dalet)'],st:['קרן היסוד 20','20 Keren HaYesod St.'],r:4,m:137,f:7,tf:7,c:'newl',ft:['mamad','parking','elevator','balcony','storage']}
+      ]},
+    { id:'netanya', coast:true, n:113, cuts:[2350000,3390000], name:{he:'נתניה',en:'Netanya',fr:'Netanya'},
+      blurb:{he:'"הריביירה הצרפתית" של ישראל: טיילת, חופים ושכונות שבהן מדברים צרפתית בכל פינה.',
+             en:'Israel’s “French Riviera”: a seafront promenade, beaches and neighbourhoods where French is heard on every corner.',
+             fr:'La « Riviera française » d’Israël : promenade, plages et quartiers où l’on parle français à chaque coin de rue.'},
+      items:[
+        {tok:'cad51fgc',p:1990000,type:'apt',nb:['משכנות זבולון','Mishkenot Zevulun'],st:['אסתר המלכה 10','10 Esther HaMalka St.'],r:3,m:87,f:2,tf:3,c:'ren',ft:['mamad','parking','elevator','balcony','immediate']},
+        {tok:'ky27efpm',p:2800000,type:'apt',nb:['נוף השרון','Nof HaSharon'],st:['המהר"ל מפראג 1','1 HaMaharal MiPrag St.'],r:4,m:126,f:5,tf:9,c:'newc',ft:['mamad','parking','elevator','balcony','storage','immediate']},
+        {tok:'atu7imco',p:5150000,type:'apt',nb:['עיר ימים','Ir Yamim'],st:['בני ברמן 9','9 Beni Berman St.'],r:5,m:165,f:24,tf:31,c:'kept',ft:['mamad','parking','elevator','balcony','storage','immediate']}
+      ]},
+    { id:'hadera', coast:true, n:103, cuts:[1920000,2950000], name:{he:'חדרה',en:'Hadera',fr:'Hadera'},
+      blurb:{he:'עיר בצמיחה מהירה בין תל אביב לחיפה, עם רכבת, חוף ושכונות חדשות במחירים נוחים יותר מהמרכז.',
+             en:'A fast-growing city between Tel Aviv and Haifa, with a train line, a beach and new neighbourhoods priced below the centre.',
+             fr:'Ville en plein essor entre Tel-Aviv et Haïfa : train, plage et nouveaux quartiers moins chers que le centre.'},
+      items:[
+        {tok:'t7xaxqsv',p:1630000,type:'apt',nb:['מרכז העיר','City centre'],st:['הלל יפה 39','39 Hillel Yaffe St.'],r:4,m:116,f:3,tf:4,c:'ren',ft:['parking','elevator','shelter']},
+        {tok:'npp5694t',p:2480000,type:'apt',nb:['גבעת אולגה','Givat Olga'],st:['הגדוד העברי 10','10 HaGdud HaIvri St.'],r:4.5,m:130,f:17,tf:32,c:'newc',ft:['mamad','parking','elevator','balcony']},
+        {tok:'zbl0ahrv',p:3450000,type:'apt',nb:['גבעת אולגה','Givat Olga'],st:['שד\' רחבעם זאבי 13','13 Rehavam Ze’evi Blvd.'],r:4,m:132,f:22,tf:24,c:'newl',ft:['mamad','parking','elevator','storage','furnished']}
+      ]},
+    { id:'nahariya', coast:true, n:106, cuts:[1750000,2200000], name:{he:'נהריה',en:'Nahariya',fr:'Nahariya'},
+      blurb:{he:'עיר חוף צפונית ושקטה עם אווירה של עיירת נופש, חופים יפים ומחירים נגישים.',
+             en:'A quiet northern seaside town with a holiday feel, beautiful beaches and accessible prices.',
+             fr:'Ville balnéaire calme du nord, ambiance de station de vacances, belles plages et prix accessibles.'},
+      items:[
+        {tok:'mxlsxe4z',p:1350000,type:'apt',nb:['מרכז העיר','City centre'],st:['אחד העם 18','18 Ahad HaAm St.'],r:4,m:109,f:3,tf:3,c:'fix',ft:['parking','shelter','immediate']},
+        {tok:'98jnd611',p:1900000,type:'apt',nb:['שכונת יצחק שמיר','Yitzhak Shamir'],st:['חיים לבב 25','25 Haim Levav St.'],r:4,m:126,f:7,tf:9,c:'newl',ft:['mamad','parking','elevator','balcony','storage','immediate']},
+        {tok:'52qgn3sa',p:2790000,type:'apt',nb:['שמעון פרס / האצטדיון','Shimon Peres / Stadium'],st:['דרך השלום 16','16 Derech HaShalom'],r:5,m:144,f:12,tf:15,c:'newl',ft:['sea','mamad','parking','elevator','balcony','storage']}
+      ]},
+    { id:'batyam', n:109, cuts:[2120000,2970000], coast:true, name:{he:'בת ים',en:'Bat Yam',fr:'Bat Yam'},
+      blurb:{he:'עיר חוף צמודה לתל אביב, בעיצומה של התחדשות עירונית רחבה, עם רכבת קלה, טיילת חדשה ומגדלים מול הים.',
+             en:'A seaside city right next to Tel Aviv, in the middle of a wide urban renewal, with a light rail, a new promenade and towers facing the sea.',
+             fr:'Ville balnéaire collée à Tel-Aviv, en pleine rénovation urbaine : tramway, nouvelle promenade et tours face à la mer.'},
+      items:[
+        {tok:'h14t295g',p:1800000,type:'apt',nb:['לב העיר','City centre'],st:['יוספטל 61','61 Yoseftal St.'],r:3,m:80,f:4,tf:4,c:'fix',ft:['parking','shelter','ac']},
+        {tok:'99kjjei8',p:2500000,type:'apt',nb:['דרום מערב ותיק','Old South-West'],st:['השיקמה 17','17 HaShikma St.'],r:4,m:103,f:1,tf:6,c:'newc',ft:['mamad','elevator','balcony','ac']},
+        {tok:'z8aovc32',p:3400000,type:'apt',nb:['רמת יוסף','Ramat Yosef'],st:['כצנלסון 45','45 Katznelson St.'],r:4.5,m:125,f:18,tf:23,c:'newc',ft:['mamad','elevator','storage','immediate']}
+      ]},
+    { id:'beersheva', n:281, cuts:[1070000,1700000], name:{he:'באר שבע',en:'Be’er Sheva',fr:'Beer-Sheva'},
+      blurb:{he:'בירת הנגב: אוניברסיטה, בית חולים גדול, פארק ההייטק ורכבת לתל אביב, עם המחירים הנמוכים ביותר בין הערים הגדולות.',
+             en:'Capital of the Negev: a university, a major hospital, a high-tech park and a train to Tel Aviv, with the lowest prices among the big cities.',
+             fr:'Capitale du Néguev : université, grand hôpital, parc high-tech et train pour Tel-Aviv, avec les prix les plus bas des grandes villes.'},
+      items:[
+        {tok:'cp2345fi',p:830000,type:'apt',nb:['שכונה ה\'','Neighbourhood Hey'],st:['בורלא','Burla St.'],r:4,m:95,f:2,tf:4,c:'ren',ft:['parking','ac']},
+        {tok:'wf5nqye1',p:1450000,type:'apt',nb:['רמות הרכס','Ramot HaRechess'],st:['משה קהירי 45','45 Moshe Kahiri St.'],r:4,m:123,f:1,tf:4,c:'kept',ft:['mamad','parking','elevator','balcony','kosher']},
+        {tok:'947qoafd',p:2300000,type:'apt',nb:['רמות','Ramot'],st:['התבונה','HaTvuna St.'],r:5,m:145,f:3,tf:6,c:'newl',ft:['mamad','parking','elevator','balcony','storage','immediate']}
+      ]},
+    { id:'netivot', n:94, cuts:[1400000,1580000], name:{he:'נתיבות',en:'Netivot',fr:'Netivot'},
+      blurb:{he:'עיר בדרום עם אופי מסורתי וקהילתי, שכונות חדשות והמחירים הנמוכים ביותר ברשימה.',
+             en:'A southern city with a traditional, community feel, new neighbourhoods and the lowest prices on this list.',
+             fr:'Ville du sud au caractère traditionnel et communautaire, nouveaux quartiers et les prix les plus bas de cette liste.'},
+      items:[
+        {tok:'gpwv044g',p:1330000,type:'apt',nb:['נווה שרון','Neve Sharon'],st:['אריאל שרון 14','14 Ariel Sharon St.'],r:4,m:114,f:2,tf:9,c:'newl',ft:['mamad','parking','elevator','balcony','immediate']},
+        {tok:'p9xje7um',p:1490000,type:'apt',nb:['נתיבות מערב','Netivot West'],st:['קטיף 48','48 Katif St.'],r:4,m:135,f:2,tf:4,c:'newl',ft:['mamad','parking','elevator','balcony','storage']},
+        {tok:'ibvkg2gk',p:1750000,type:'apt',nb:['נתיבות מערב','Netivot West'],st:['יוסף אבו 5','5 Yosef Abu St.'],r:5,m:140,f:11,tf:15,c:'newl',ft:['mamad','parking','elevator','balcony','storage']}
+      ]}
+  ];
+
+  /* Bargains: asking price per m² well below the median of comparable apartment listings
+     (same neighbourhood for Jerusalem, same city elsewhere) on Yad2, 27-Nov-2026.
+     Each listing's description was read; partial ownership and split units were left out. */
+  var SEA = { '79l0bzvw':2549,'qauis9i9':2380,'9q7125bt':890,'n016l5c0':649,'jr9l9j7d':2249,
+    'cad51fgc':3412,'ky27efpm':1821,'atu7imco':875,'8573p3dx':1010,'50bwpekk':1074,
+    't7xaxqsv':3716,'npp5694t':1107,'zbl0ahrv':241,'bohstmz2':4287,'j9d0veig':5951,
+    'mxlsxe4z':699,'98jnd611':1840,'52qgn3sa':1033,'u9kdv8zy':695,'ah7au6hp':820,
+    'h14t295g':1209,'99kjjei8':748,'z8aovc32':1515,'p5rialz7':2205,'n91e25xk':1079 };
+
+  var DEALS = {
+    jlm:[
+      {tok:'oaof51zi',p:2550000,type:'apt',nb:['קרית היובל','Kiryat HaYovel'],st:['הציונות','HaTzionut St.'],r:5,m:117,f:4,tf:7,c:'kept',ft:['mamad','elevator','storage','immediate'],disc:38,basis:'nb',
+       note:{he:'בניין אחרי תמ״א 38 בשלבי סיום',en:'Building finishing a TAMA 38 upgrade',fr:'Immeuble en fin de rénovation TAMA 38'}},
+      {tok:'v2002iwp',p:2790000,type:'apt',nb:['בקעה','Baka'],st:['גנרל פייר קניג 17','17 General Pierre Koenig St.'],r:4,m:82,f:3,tf:5,c:'kept',ft:['parking','elevator','storage'],disc:31,basis:'nb',
+       note:{he:'יחידת הורים, 2 חדרי רחצה',en:'Master suite, 2 bathrooms',fr:'Suite parentale, 2 salles de bain'}},
+      {tok:'x7gp97da',p:2850000,type:'apt',nb:['רמת שרת','Ramat Sharet'],st:['רמת שרת','Ramat Sharet'],r:4.5,m:110,f:3,tf:8,c:'ren',ft:['mamad','parking','elevator','balcony','storage'],disc:24,basis:'nb',
+       note:{he:'משופצת, נוף, המחיר גמיש לפי המודעה',en:'Renovated, a view, price flexible per the ad',fr:'Rénové, vue, prix négociable selon l’annonce'}},
+      {tok:'6vm4mtc0',p:3550000,type:'apt',nb:['בית וגן','Bayit VeGan'],st:['אליעזרי','Eliezri St.'],r:4,m:120,f:1,tf:4,c:'kept',ft:['parking','elevator','balcony','storage'],disc:25,basis:'nb',
+       note:{he:'120 מ״ר בבית וגן, עם נוף',en:'120 m² in Bayit VeGan, with a view',fr:'120 m² à Bayit VeGan, avec vue'}}
+    ],
+    batyam:[
+      {tok:'p5rialz7',p:1800000,type:'apt',nb:['רמת הנשיא','Ramat HaNasi'],st:['ליבורנו 20','20 Livorno St.'],r:3.5,m:100,f:9,tf:9,c:'ren',ft:['parking','elevator','storage'],disc:27,basis:'city',
+       note:{he:'ללא תיווך, נוף פתוח לשני כיוונים',en:'No agent fee, open views on two sides',fr:'Sans agence, vue dégagée des deux côtés'}},
+      {tok:'n91e25xk',p:1990000,type:'apt',nb:['הנביאים','HaNevi’im'],st:['השר רבינוביץ 1','1 HaSar Rabinovitz St.'],r:4,m:110,f:1,tf:7,c:'ren',ft:['elevator','balcony','immediate'],disc:27,basis:'city',
+       note:{he:'ללא תיווך. בתיאור כתוב 103 מ״ר',en:'No agent fee. The description says 103 m²',fr:'Sans agence. La description indique 103 m²'}}
+    ],
+    ashdod:[
+      {tok:'n016l5c0',p:1950000,type:'apt',nb:['רובע א\'','Quarter 1 (Alef)'],st:['האצ״ל 3','3 HaEtzel St.'],r:3.5,m:143,f:2,tf:7,c:'ren',ft:['mamad','elevator','balcony'],disc:28,basis:'city',
+       note:{he:'ללא תיווך, דקות מהים. כולל מרפסת סגורה 16 מ״ר',en:'No agent fee, minutes from the sea. Includes a 16 m² closed balcony',fr:'Sans agence, à quelques minutes de la mer. Dont véranda fermée de 16 m²'}},
+      {tok:'jr9l9j7d',p:1760000,type:'apt',nb:['רובע ג\'','Quarter 3 (Gimel)'],st:['הרב שמואל רוזובסקי 6','6 HaRav Shmuel Rozovsky St.'],r:5.5,m:130,f:1,tf:4,c:'kept',ft:['balcony','storage','kosher'],disc:28,basis:'city',
+       note:{he:'חתום פינוי בינוי. אין מעלית',en:'Urban-renewal deal signed. No lift',fr:'Projet de démolition-reconstruction signé. Sans ascenseur'}}
+    ],
+    netanya:[
+      {tok:'8573p3dx',p:1650000,type:'apt',nb:['מרכז העיר דרום','South city centre'],st:['שדרות בנימין','Sderot Binyamin'],r:4,m:110,f:1,tf:4,c:'kept',ft:['elevator','immediate'],disc:36,basis:'city',
+       note:{he:'בניין ותיק, תהליך פינוי בינוי עתידי',en:'Older building, future urban-renewal process',fr:'Immeuble ancien, projet de renouvellement urbain à venir'}},
+      {tok:'50bwpekk',p:1699000,type:'apt',nb:['צפון מזרח מרכז העיר','North-east city centre'],st:['מלחמת ששת הימים','Milhemet Sheshet HaYamim St.'],r:3.5,m:110,f:4,tf:5,c:'kept',ft:['parking','elevator','shelter','immediate'],disc:34,basis:'city',
+       note:{he:'דירה גדולה עם חניה פרטית',en:'A large apartment with private parking',fr:'Grand appartement avec parking privé'}}
+    ],
+    hadera:[
+      {tok:'bohstmz2',p:1750000,type:'apt',nb:['מרכז העיר','City centre'],st:['הגיבורים 84','84 HaGiborim St.'],r:4,m:140,f:1,tf:5,c:'kept',ft:['parking','elevator','balcony','kosher'],disc:31,basis:'city',
+       note:{he:'מושכרת לטווח ארוך. כולל מרפסת מקורה 20 מ״ר',en:'Let long-term. Includes a 20 m² covered balcony',fr:'Louée à long terme. Dont balcon couvert de 20 m²'}},
+      {tok:'j9d0veig',p:1740000,type:'apt',nb:['אחוזת דניה','Ahuzat Denya'],st:['נחל פרת 8','8 Nahal Prat St.'],r:4,m:140,f:7,tf:8,c:'ren',ft:['mamad','parking','elevator','balcony'],disc:31,basis:'city',
+       note:{he:'משופצת, יחידת הורים עם חדר ארונות',en:'Renovated, master suite with walk-in closet',fr:'Rénové, suite parentale avec dressing'}}
+    ],
+    nahariya:[
+      {tok:'u9kdv8zy',p:1195000,type:'apt',nb:['מרכז העיר','City centre'],st:['הרצל 31','31 Herzl St.'],r:4,m:125,f:2,tf:3,c:'kept',ft:['parking','storage','shelter'],disc:34,basis:'city',
+       note:{he:'יש שוכר בדירה. אין מעלית',en:'Tenant in place. No lift',fr:'Locataire en place. Sans ascenseur'}},
+      {tok:'ah7au6hp',p:1300000,type:'apt',nb:['מרכז העיר','City centre'],st:['וולפסון 25','25 Wolfson St.'],r:4.5,m:130,f:5,tf:6,c:'kept',ft:['parking','elevator','balcony','storage','furnished'],disc:31,basis:'city',
+       note:{he:'ללא תיווך, מרוהטת',en:'No agent fee, furnished',fr:'Sans agence, meublé'}}
+    ],
+    beersheva:[
+      {tok:'xewr9ibq',p:630000,type:'apt',nb:['שכונה ו\'','Neighbourhood Vav'],st:['מבצע נחשון','Mivtza Nahshon St.'],r:3.5,m:87,f:3,tf:4,c:'kept',ft:['storage','furnished','immediate'],disc:37,basis:'city',
+       note:{he:'מול וילות מצדה. אין מעלית, המחיר גמיש',en:'Facing the Metzada villas. No lift, price flexible',fr:'Face aux villas Metzada. Sans ascenseur, prix négociable'}},
+      {tok:'k6fwovjx',p:780000,type:'apt',nb:['שכונה ו\'','Neighbourhood Vav'],st:['רחבת שלומציון 20','20 Rehavat Shlomtzion'],r:4.5,m:96,f:4,tf:4,c:'kept',ft:['parking','shelter','kosher','immediate'],disc:30,basis:'city',
+       note:{he:'ליד קניון אביה ופארק. קומה אחרונה בלי מעלית',en:'Near Avia mall and a park. Top floor, no lift',fr:'Près du centre Avia et d’un parc. Dernier étage, sans ascenseur'}},
+      {tok:'cbz519x0',p:834999,type:'apt',nb:['מרכז אזרחי','Civic centre'],st:['דוד וולפסון 34','34 David Wolfson St.'],r:4,m:100,f:7,tf:8,c:'ren',ft:['elevator','furnished','shelter'],disc:28,basis:'city',
+       note:{he:'הליכה לרכבת ולקניון הנגב. מושכרת עד סוף אוגוסט',en:'Walk to the train and the Negev mall. Let until end of August',fr:'À pied du train et du centre Negev. Louée jusqu’à fin août'}}
+    ],
+    netivot:[
+      {tok:'ujow62dd',p:1450000,type:'apt',nb:['רמות יורם','Ramot Yoram'],st:['יהדות מרוקו 115','115 Yahadut Maroko St.'],r:4,m:160,f:7,tf:9,c:'newc',ft:['mamad','parking','elevator','balcony','storage','immediate'],disc:26,basis:'city',
+       note:{he:'חדשה מקבלן, לא גרו בה',en:'New from the developer, never lived in',fr:'Neuf promoteur, jamais habité'}},
+      {tok:'xuqaqcg8',p:1470000,type:'apt',nb:['נווה שרון','Neve Sharon'],st:['אריאל שרון','Ariel Sharon St.'],r:5,m:145,f:6,tf:9,c:'newl',ft:['elevator','storage','immediate'],disc:18,basis:'city',
+       note:{he:'2 חניות בטאבו, נוף פתוח',en:'2 registered parking spaces, open view',fr:'2 places de parking enregistrées, vue dégagée'}}
+    ]
+  };
+
+  var T = {
+    he:{ doc:'Israel Home For You | דירות לפי עיר ותקציב', back:'→ חזרה לאתר', priv:'מדיניות פרטיות',
+      eyebrow:'דירות לפי עיר ותקציב', h1:'מה אפשר לקנות <b>בכל עיר, בכל תקציב</b>',
+      lead:'בחרנו שמונה ערים, חילקנו את הדירות שמוצעות בהן למכירה לשלוש רמות מחיר, ולכל רמה הבאנו דירה אמיתית שמוצעת עכשיו בשוק. בנוסף, בכל עיר תמצאו דירות מציאה: מחיר למ״ר נמוך משמעותית מהממוצע.',
+      tiers:['רמת כניסה','אמצע','פרמיום'], upTo:'עד {a}', between:'{a} – {b}', from:'מעל {a}',
+      rangeNote:'רמות המחיר נקבעו לפי {n} מודעות דירות בעיר ביד2, {d}',
+      types:{apt:'דירה',ph:'פנטהאוז'}, rooms:'חדרים', sqm:'מ״ר', floor:'קומה', of:'מתוך',
+      cond:{newc:'חדש מקבלן',newl:'חדש',ren:'משופץ',kept:'במצב שמור',fix:'דרוש שיפוץ'},
+      ft:{mamad:'ממ״ד',parking:'חניה',elevator:'מעלית',balcony:'מרפסת',storage:'מחסן',shelter:'מקלט בבניין',immediate:'כניסה מיידית',sea:'נוף לים',furnished:'מרוהטת',kosher:'מטבח כשר',ac:'מיזוג'},
+      ppm:'{v} למ״ר', eqH:'הון עצמי מינימלי לפי בנק ישראל', eqRes:'אזרחים ועולים (75% מימון)', eqFor:'תושבי חוץ (50% מימון)',
+      eqNote:'לפני מס רכישה, עו״ד ותיווך', view:'לצפייה במודעה ביד2', ask:'רוצים את הדירה הזו? דברו עם מלכי וג׳ואן',
+      ctaH:'לא מצאתם בדיוק את מה שחיפשתם?', ctaP:'נחפש בשבילכם את הדירה המתאימה, נבדוק אותה ונלווה אתכם עד המפתח, וגם מרחוק.',
+      ctaWa:'לשיחה עם ג׳ואן', ctaCalc:'כמה תוכלו לקנות? למחשבון',
+      fine:'הדירות בעמוד הן מודעות של מוכרים ומתווכים אחרים שפורסמו ביד2 ב-{d}, ומוצגות כדוגמה למה שאפשר לקנות בכל תקציב. הן אינן בבלעדיות של Israel Home For You, והמחיר הוא מחיר המבוקש. מודעות יכולות להשתנות או להימכר בכל רגע. שער האירו: 1 € = {r} ₪ (הבנק המרכזי האירופי, {rd}). ההון העצמי מחושב לפי תקרות המימון של בנק ישראל, והאישור בפועל תלוי בבנק ובתיק שלכם. התמונות הן תמונות אווירה מ-Unsplash ואינן של הדירות עצמן. המרחק מהים מחושב בקו אווירי מכתובת המודעה.',
+      illus:'תמונה להמחשה בלבד', seaM:'כ-{v} מ׳ מהים', seaKm:'כ-{v} ק״מ מהים', seaNote:'בקו אווירי', deal:'מציאה', dealNb:'{d}% מתחת לממוצע למ״ר בשכונה', dealCity:'{d}% מתחת לממוצע למ״ר בעיר', dealsH:'מציאות ב{c}', dealsP:'דירות שהמחיר המבוקש שלהן למ״ר נמוך משמעותית מהממוצע. קראנו כל מודעה וסיננו חלקי דירות ודירות מחולקות, אבל למחיר נמוך יש בדרך כלל סיבה, ולכן כדאי לבדוק כל מציאה איתנו לפני שמתחייבים.', waHi:'שלום מלכי וג׳ואן, ראיתי באתר את הדירה הזו ואשמח לבדיקה:', waGen:'שלום ג׳ואן, אשמח לעזרה במציאת דירה בישראל.' },
+    en:{ doc:'Israel Home For You | Homes by city and budget', back:'← Back to the site', priv:'Privacy policy',
+      eyebrow:'Homes by city and budget', h1:'What you can buy <b>in every city, on every budget</b>',
+      lead:'We chose eight cities, split the apartments for sale in each into three price levels, and picked a real apartment on the market today for every level. Each city also has bargains: apartments priced well below the average per m².',
+      tiers:['Entry','Mid-range','Premium'], upTo:'Up to {a}', between:'{a} – {b}', from:'Over {a}',
+      rangeNote:'Price levels based on {n} apartment listings in the city on Yad2, {d}',
+      types:{apt:'Apartment',ph:'Penthouse'}, rooms:'rooms', sqm:'m²', floor:'floor', of:'of',
+      cond:{newc:'New from developer',newl:'New',ren:'Renovated',kept:'Well kept',fix:'Needs renovation'},
+      ft:{mamad:'Safe room',parking:'Parking',elevator:'Lift',balcony:'Balcony',storage:'Storage',shelter:'Building shelter',immediate:'Available now',sea:'Sea view',furnished:'Furnished',kosher:'Kosher kitchen',ac:'Air conditioning'},
+      ppm:'{v} per m²', eqH:'Minimum savings under Bank of Israel rules', eqRes:'Citizens and olim (75% financing)', eqFor:'Foreign residents (50% financing)',
+      eqNote:'Before purchase tax, lawyer and agent', view:'See the listing on Yad2', ask:'Want this one? Talk to Malki and Joanne',
+      ctaH:'Not quite what you are looking for?', ctaP:'We will find the right home for you, check it and guide you all the way to the keys, even from abroad.',
+      ctaWa:'Talk to Joanne', ctaCalc:'How much can you buy? Calculator',
+      fine:'The apartments on this page are listings by other sellers and agents, published on Yad2 on {d} and shown as examples of what each budget buys. They are not Israel Home For You exclusives, and prices are asking prices. Listings may change or sell at any time. Exchange rate: €1 = ₪{r} (European Central Bank, {rd}). Savings are worked out from the Bank of Israel financing caps; actual approval depends on the bank and your file. Photos are mood images from Unsplash, not the apartments themselves. Distance to the sea is a straight line from the listing’s address.',
+      illus:'Photo for illustration only', seaM:'About {v} m from the sea', seaKm:'About {v} km from the sea', seaNote:'as the crow flies', deal:'Bargain', dealNb:'{d}% below the neighbourhood average per m²', dealCity:'{d}% below the city average per m²', dealsH:'Bargains in {c}', dealsP:'Apartments whose asking price per m² is well below the average. We read every listing and left out partial shares and split units, but a low price usually has a reason, so check any bargain with us before you commit.', waHi:'Hello Malki and Joanne, I saw this apartment on your website and would like you to look into it:', waGen:'Hello Joanne, I would like help finding a home in Israel.' },
+    fr:{ doc:'Israel Home For You | Biens par ville et par budget', back:'← Retour au site', priv:'Politique de confidentialité',
+      eyebrow:'Biens par ville et par budget', h1:'Ce que vous pouvez acheter <b>dans chaque ville, à chaque budget</b>',
+      lead:'Nous avons choisi huit villes, réparti les appartements à vendre en trois niveaux de prix, et sélectionné pour chacun un vrai bien actuellement sur le marché. Chaque ville a aussi ses bonnes affaires : des biens nettement sous le prix moyen au m².',
+      tiers:['Accessible','Intermédiaire','Premium'], upTo:'Jusqu’à {a}', between:'{a} – {b}', from:'Plus de {a}',
+      rangeNote:'Niveaux de prix établis sur {n} annonces d’appartements de la ville sur Yad2, le {d}',
+      types:{apt:'Appartement',ph:'Penthouse'}, rooms:'pièces', sqm:'m²', floor:'étage', of:'sur',
+      cond:{newc:'Neuf (promoteur)',newl:'Récent',ren:'Rénové',kept:'Bien entretenu',fix:'À rénover'},
+      ft:{mamad:'Pièce sécurisée',parking:'Parking',elevator:'Ascenseur',balcony:'Balcon',storage:'Cave',shelter:'Abri dans l’immeuble',immediate:'Libre de suite',sea:'Vue mer',furnished:'Meublé',kosher:'Cuisine cachère',ac:'Climatisation'},
+      ppm:'{v} le m²', eqH:'Apport minimum selon la Banque d’Israël', eqRes:'Citoyens et olim (financement 75 %)', eqFor:'Résidents étrangers (financement 50 %)',
+      eqNote:'Hors taxe d’achat, avocat et agence', view:'Voir l’annonce sur Yad2', ask:'Ce bien vous intéresse ? Parlez à Malki et Joanne',
+      ctaH:'Vous n’avez pas trouvé exactement ce que vous cherchez ?', ctaP:'Nous trouvons le bien qui vous correspond, le vérifions et vous accompagnons jusqu’aux clés, même à distance.',
+      ctaWa:'Parler à Joanne', ctaCalc:'Combien pouvez-vous acheter ? Simulateur',
+      fine:'Les appartements présentés sont des annonces d’autres vendeurs et agences, publiées sur Yad2 le {d}, à titre d’exemple de ce que permet chaque budget. Ce ne sont pas des exclusivités Israel Home For You, et les prix sont des prix demandés. Les annonces peuvent changer ou être vendues à tout moment. Taux : 1 € = {r} ₪ (Banque centrale européenne, {rd}). L’apport est calculé selon les plafonds de financement de la Banque d’Israël ; l’accord final dépend de la banque et de votre dossier. Les photos sont des images d’ambiance Unsplash, pas les biens eux-mêmes. La distance à la mer est calculée à vol d’oiseau depuis l’adresse de l’annonce.',
+      illus:'Photo à titre d’illustration', seaM:'Env. {v} m de la mer', seaKm:'Env. {v} km de la mer', seaNote:'à vol d’oiseau', deal:'Bonne affaire', dealNb:'{d} % sous la moyenne au m² du quartier', dealCity:'{d} % sous la moyenne au m² de la ville', dealsH:'Bonnes affaires à {c}', dealsP:'Des appartements dont le prix demandé au m² est nettement sous la moyenne. Nous avons lu chaque annonce et écarté les parts de biens et les logements divisés, mais un prix bas a souvent une raison : vérifiez chaque affaire avec nous avant de vous engager.', waHi:'Bonjour Malki et Joanne, j’ai vu cet appartement sur votre site et j’aimerais votre avis :', waGen:'Bonjour Joanne, j’aimerais être accompagné(e) pour trouver un bien en Israël.' }
+  };
+
+  var L = 'he', current = 'jlm';
+  function t(k){ var v = T[L][k]; return v == null ? T.he[k] : v; }
+  function fill(s,o){ return s.replace(/\{(\w+)\}/g,function(_,k){ return o[k]!=null?o[k]:''; }); }
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function ils(v){ return new Intl.NumberFormat(LOC[L],{style:'currency',currency:'ILS',maximumFractionDigits:0}).format(v); }
+  function eur(v){ return new Intl.NumberFormat(LOC[L],{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(v); }
+  function m2(v){ return new Intl.NumberFormat(LOC[L],{maximumFractionDigits:2}).format(Math.round(v/1e4)/100); }
+  function mil(v){ // compact amount in millions for tier ranges
+    return L==='he' ? m2(v)+' מיליון ₪' : L==='fr' ? m2(v)+' M ₪' : '₪'+m2(v)+'M';
+  }
+  function milRange(a,b){
+    return L==='he' ? m2(a)+'–'+m2(b)+' מיליון ₪' : L==='fr' ? m2(a)+'–'+m2(b)+' M ₪' : '₪'+m2(a)+'–'+m2(b)+'M';
+  }
+  function num(v){ return new Intl.NumberFormat(LOC[L]).format(v); }
+  function loc(pair){ return L === 'he' ? pair[0] : pair[1]; }
+  function city(id){ for (var i=0;i<CITIES.length;i++) if (CITIES[i].id===id) return CITIES[i]; return CITIES[0]; }
+  function rangeText(c,i){
+    if (i===0) return fill(t('upTo'),{a:mil(c.cuts[0])});
+    if (i===1) return milRange(c.cuts[0],c.cuts[1]);
+    return fill(t('from'),{a:mil(c.cuts[1])});
+  }
+  function seaText(m){
+    if (m < 1000) return fill(t('seaM'),{v:num(Math.round(m/50)*50)});
+    return fill(t('seaKm'),{v:new Intl.NumberFormat(LOC[L],{maximumFractionDigits:1}).format(Math.round(m/100)/10)});
+  }
+  function yad2(tok){ return 'https://www.yad2.co.il/realestate/item/' + tok; }
+  function waLink(text){ return 'https://wa.me/' + WA[L] + '?text=' + encodeURIComponent(text); }
+
+  function renderTabs(){
+    var h = CITIES.map(function(c){
+      var sel = c.id === current;
+      return '<button class="tab" role="tab" id="tab-'+c.id+'" aria-controls="panel" aria-selected="'+sel+'" tabindex="'+(sel?0:-1)+'" data-city="'+c.id+'">'+esc(c.name[L])+
+             '<small>'+esc(milRange(Math.min.apply(null,c.items.concat(DEALS[c.id]||[]).map(function(x){return x.p;})),c.items[2].p))+'</small></button>';
+    }).join('');
+    document.getElementById('tabs').innerHTML = h;
+  }
+
+  /* Illustration drawn from the listing's own data: building height, the apartment's floor
+     (highlighted), penthouse or garden, sea for coastal cities, stone and hills for Jerusalem. */
+  function illus(c,it,i,deal){
+    var W=360,H=170,G=152, sky=[['#CFE6FB','#F4F9FF'],['#BBD9F7','#EEF6FF'],['#1F3E6E','#5C7FB0']][i];
+    var night = i===2, stone = c.stone ? '#E9DCC0' : '#FFFFFF', stoneEdge = c.stone ? '#CDBB95' : '#D6E2EF';
+    var floors = Math.min(it.tf,30)+1, fh = Math.max(3.2, Math.min(14, 118/floors));
+    var bw = it.tf>12 ? 74 : 104, bx = (W-bw)/2, bh = floors*fh, by = G-bh;
+    var s = '<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="xMidYMax slice" role="img" aria-label="'+esc(t('illus'))+'">';
+    s += '<defs><linearGradient id="sk'+it.tok+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+sky[0]+'"/><stop offset="1" stop-color="'+sky[1]+'"/></linearGradient></defs>';
+    s += '<rect width="'+W+'" height="'+H+'" fill="url(#sk'+it.tok+')"/>';
+    if (night) for (var k=0;k<14;k++) s += '<circle cx="'+((k*53)%W)+'" cy="'+(8+(k*29)%60)+'" r="1" fill="#fff" opacity=".7"/>';
+    else s += '<circle cx="300" cy="34" r="14" fill="#FFD700" opacity=".9"/>';
+    if (c.stone) s += '<path d="M0 120 Q60 92 130 112 T260 104 T360 112 V'+H+' H0Z" fill="'+(night?'#2E4A75':'#D9E6C8')+'"/>';
+    if (c.coast) s += '<rect x="0" y="'+(G-22)+'" width="'+W+'" height="22" fill="'+(night?'#2B5C93':'#4FA3E0')+'"/><path d="M0 '+(G-16)+' q12 -4 24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0" stroke="#fff" stroke-opacity=".5" fill="none"/>';
+    // neighbours
+    var nb = [[18,58,0.55],[84,40,0.75],[W-150,46,0.6],[W-80,62,0.5]];
+    nb.forEach(function(n){ var h = Math.min(bh*n[2]+20, 120); s += '<rect x="'+n[0]+'" y="'+(G-h)+'" width="'+n[1]+'" height="'+h+'" fill="'+(night?'#2A3F63':'#DCE8F5')+'"/>'; });
+    // main building
+    var topInset = it.type==='ph' ? 14 : 0;
+    s += '<rect x="'+bx+'" y="'+(by+(topInset?fh:0))+'" width="'+bw+'" height="'+(bh-(topInset?fh:0))+'" fill="'+stone+'" stroke="'+stoneEdge+'"/>';
+    if (topInset) {
+      s += '<rect x="'+(bx+topInset)+'" y="'+by+'" width="'+(bw-topInset*2)+'" height="'+fh+'" fill="'+stone+'" stroke="'+stoneEdge+'"/>';
+      s += '<path d="M'+bx+' '+(by+fh)+' h'+bw+'" stroke="#0B1F3A" stroke-width="1.2"/>';
+      for (var r=0;r<=bw;r+=6) s += '<path d="M'+(bx+r)+' '+(by+fh)+' v-5" stroke="#0B1F3A" stroke-width=".8"/>';
+    }
+    var cols = bw>90 ? 4 : 3, ww = bw/cols*0.5;
+    for (var fl=0; fl<floors; fl++){
+      var y = G-(fl+1)*fh + fh*0.22, isMine = fl===it.f;
+      for (var cI=0; cI<cols; cI++){
+        var x = bx + (cI+0.25)*(bw/cols);
+        if (topInset && fl===floors-1 && (cI===0||cI===cols-1)) continue;
+        var lit = isMine ? '#FFB900' : (night ? ((fl*7+cI*3)%5<2?'#FFE58A':'#36507A') : '#9CC7EE');
+        s += '<rect x="'+x+'" y="'+y+'" width="'+ww+'" height="'+(fh*0.56)+'" rx="1" fill="'+lit+'"/>';
+      }
+      if (isMine && fh>=6) s += '<rect x="'+(bx-3)+'" y="'+(G-(fl+1)*fh)+'" width="'+(bw+6)+'" height="'+fh+'" fill="none" stroke="#FFB900" stroke-width="2" rx="2"/>';
+    }
+    // marker pointing at the apartment's floor
+    var my = G-(it.f+0.5)*fh;
+    s += '<path d="M'+(bx+bw+8)+' '+my+' h22" stroke="#FFB900" stroke-width="2"/><circle cx="'+(bx+bw+34)+'" cy="'+my+'" r="9" fill="#FFB900"/><path d="M'+(bx+bw+29)+' '+(my+1)+' l5 -5 l5 5 v4 h-10z" fill="#0B1F3A"/>';
+    if (it.f===0) s += '<rect x="'+(bx-26)+'" y="'+(G-6)+'" width="26" height="6" fill="#7DBE6A"/><circle cx="'+(bx-14)+'" cy="'+(G-12)+'" r="8" fill="#5FA34F"/>';
+    // details from the listing: balcony, scaffolding (needs renovation), crane (new from developer), parking
+    var has = function(k){ return it.ft.indexOf(k) > -1; };
+    if (has('balcony') && fh >= 5) s += '<rect x="'+(bx-6)+'" y="'+(G-it.f*fh-2)+'" width="'+(bw+12)+'" height="2.5" fill="#0B1F3A"/>';
+    if (it.c==='fix') { for (var sx=bx-4; sx<=bx+bw+4; sx+=bw/4) s += '<path d="M'+sx+' '+G+' V'+(by-4)+'" stroke="#B07A2A" stroke-width="1.6"/>'; for (var sy=G; sy>by; sy-=fh*1.5) s += '<path d="M'+(bx-6)+' '+sy+' h'+(bw+12)+'" stroke="#B07A2A" stroke-width="1.3"/>'; }
+    if (it.c==='newc') { var cx = bx-30, ct = Math.max(by-22, 8); s += '<path d="M'+cx+' '+G+' V'+ct+' M'+(cx-14)+' '+ct+' H'+(cx+70)+' M'+(cx+62)+' '+ct+' v16" stroke="#E0A800" stroke-width="2.5" fill="none"/><rect x="'+(cx+56)+'" y="'+(ct+16)+'" width="12" height="6" fill="#E0A800"/>'; }
+    if (has('parking')) s += '<rect x="'+(bx-40)+'" y="'+(G-9)+'" width="26" height="9" rx="3" fill="#E04F4F"/><rect x="'+(bx-36)+'" y="'+(G-14)+'" width="16" height="6" rx="2" fill="#E04F4F"/><circle cx="'+(bx-34)+'" cy="'+G+'" r="2.6" fill="#0B1F3A"/><circle cx="'+(bx-20)+'" cy="'+G+'" r="2.6" fill="#0B1F3A"/>';
+    // ground and trees
+    s += '<rect x="0" y="'+G+'" width="'+W+'" height="'+(H-G)+'" fill="'+(night?'#1A2D4C':'#CFE0C3')+'"/>';
+    [40,130,236,326].forEach(function(x){ s += '<rect x="'+(x-1)+'" y="'+(G-10)+'" width="2" height="10" fill="#6B5B45"/><circle cx="'+x+'" cy="'+(G-14)+'" r="7" fill="'+(night?'#2F5A45':'#6FB15D')+'"/>'; });
+    s += '</svg>';
+    return '<div class="pic">'+s+'<span class="pic-tag">'+esc(t('illus'))+'</span></div>';
+  }
+
+  /* Stock photos (Unsplash licence, free for commercial use), chosen to match each listing's
+     description. They are NOT photos of the apartment and are labelled as illustrations. */
+  var PH = {
+    tower:['1675754965318-5d31291657d4','1660052844755-88521bd98527'],
+    modern:['1784853879843-f3c5aacf2569','1624204386084-dd8c05e32226','1545324418-cc1a3fa10c00','1460317442991-0ec209397118'],
+    terrace:['1493246318656-5bfd4cfb29b8'],
+    sea:['1689717887631-088197cdc2ca','1714919286244-6f3f6cce6e65'],
+    renovated:['1583847268964-b28dc8f51f92','1758565811178-6341e9999f48','1738168246881-40f35f8aba0a'],
+    bright:['1665249934445-1de680641f50','1737233459465-8eaf6c7d8856','1631679706909-1844bbd07221'],
+    fixup:['1630699375895-fe5996d163ee','1625585598750-3535fe40efb3'],
+    older:['1621365655329-ae3dc577692a']
+  };
+  function photoKind(it){
+    if (it.ft.indexOf('sea') > -1) return 'sea';
+    if (it.c === 'fix') return 'fixup';
+    if (it.type === 'ph') return 'terrace';
+    if (it.tf >= 15) return 'tower';
+    if (it.c === 'newc') return 'modern';
+    if (it.c === 'ren') return 'renovated';
+    if (it.c === 'newl') return 'bright';
+    return it.tf <= 5 ? 'older' : 'bright';
+  }
+  function photo(it){
+    var list = PH[photoKind(it)], h = 0;
+    for (var k=0;k<it.tok.length;k++) h = (h*31 + it.tok.charCodeAt(k)) >>> 0;
+    var id = list[h % list.length];
+    return '<div class="pic"><img loading="lazy" alt="" src="https://images.unsplash.com/photo-'+id+'?w=720&h=340&fit=crop&auto=format&q=70">'+
+           '<span class="pic-tag">'+esc(t('illus'))+'</span></div>';
+  }
+
+  function card(c,it,i,deal){
+    var cls = it.c==='newc'||it.c==='newl' ? 'new' : it.c==='fix' ? 'fix' : '';
+    var feats = it.ft.map(function(k){ return '<li>'+esc(t('ft')[k])+'</li>'; }).join('');
+    var msg = t('waHi') + '\n' + c.name[L] + ', ' + loc(it.nb) + ', ' + loc(it.st) + '\n' +
+              it.r + ' ' + t('rooms') + ', ' + it.m + ' ' + t('sqm') + ', ' + ils(it.p) + '\n' + yad2(it.tok);
+    return '<article class="card '+(deal?'td':'t'+(i+1))+'">'+ photo(it) +
+      '<div class="band"><span class="tier">'+esc(deal?t('deal'):t('tiers')[i])+'</span>'+
+        '<div class="tier-range">'+esc(deal?fill(t(it.basis==='nb'?'dealNb':'dealCity'),{d:it.disc}):rangeText(c,i))+'</div>'+
+        '<div class="price">'+esc(ils(it.p))+'</div><div class="price-eur">≈ '+esc(eur(it.p/EUR_ILS))+'</div></div>'+
+      '<div class="body">'+
+        '<div><div class="kind">'+esc(t('types')[it.type])+'</div>'+
+          '<div class="where">'+esc(loc(it.nb))+'</div><div class="street">'+esc(loc(it.st))+', '+esc(c.name[L])+'</div></div>'+
+        '<div class="specs"><div><b>'+num(it.r)+'</b><span>'+esc(t('rooms'))+'</span></div>'+
+          '<div><b>'+num(it.m)+'</b><span>'+esc(t('sqm'))+'</span></div>'+
+          '<div><b>'+num(it.f)+'<small style="font-size:12px;font-weight:500"> / '+num(it.tf)+'</small></b><span>'+esc(t('floor'))+'</span></div></div>'+
+        '<div><span class="cond '+cls+'">'+esc(t('cond')[it.c])+'</span> <span class="ppm">· '+esc(fill(t('ppm'),{v:ils(Math.round(it.p/it.m))}))+'</span></div>'+
+        (SEA[it.tok]!=null?'<p class="sea">'+ICON_WAVE+'<b>'+esc(seaText(SEA[it.tok]))+'</b> <span>'+esc(t('seaNote'))+'</span></p>':'')+(deal?'<p class="note">'+esc(it.note[L])+'</p>':'')+'<ul class="feats">'+feats+'</ul>'+
+        '<div class="equity"><h4>'+esc(t('eqH'))+'</h4>'+
+          '<div><span>'+esc(t('eqRes'))+'</span><b>'+esc(ils(it.p*0.25))+'</b></div>'+
+          '<div><span>'+esc(t('eqFor'))+'</span><b>'+esc(ils(it.p*0.5))+'</b></div>'+
+          '<div style="color:var(--muted);font-size:12px">'+esc(t('eqNote'))+'</div></div>'+
+        '<div class="actions">'+
+          '<a class="btn sun" target="_blank" rel="noopener" href="'+esc(waLink(msg))+'">'+ICON_WA+'<span>'+esc(t('ask'))+'</span></a>'+
+        '</div>'+
+      '</div></article>';
+  }
+
+  function renderPanel(){
+    var c = city(current);
+    var p = document.getElementById('panel');
+    p.setAttribute('aria-labelledby','tab-'+c.id);
+    p.innerHTML =
+      '<div class="city-head"><div><h2>'+esc(c.name[L])+'</h2><p>'+esc(c.blurb[L])+'</p></div>'+
+      '<div class="range-note">'+esc(fill(t('rangeNote'),{n:c.n,d:DATA_DATE}))+'</div></div>'+
+      '<div class="grid">'+c.items.map(function(it,i){ return card(c,it,i); }).join('')+'</div>'+
+      (DEALS[c.id]?'<div class="deals-head"><h3>'+esc(fill(t('dealsH'),{c:c.name[L]}))+'</h3><p>'+esc(t('dealsP'))+'</p></div>'+
+      '<div class="grid">'+DEALS[c.id].map(function(it){ return card(c,it,0,true); }).join('')+'</div>':'');
+  }
+
+  function select(id, focus){
+    current = id;
+    renderTabs(); renderPanel();
+    try { var u = new URL(location.href); u.hash = id; history.replaceState(null,'',u.pathname+u.search+u.hash); } catch(e){}
+    if (focus) document.getElementById('tab-'+id).focus();
+  }
+
+  function applyLang(l){
+    L = l;
+    document.documentElement.lang = l; document.documentElement.dir = l==='he' ? 'rtl' : 'ltr';
+    document.title = t('doc');
+    document.querySelectorAll('[data-t]').forEach(function(el){ el.textContent = t(el.getAttribute('data-t')); });
+    document.getElementById('h1').innerHTML = t('h1');
+    document.getElementById('backLink').textContent = t('back');
+    document.getElementById('backLink').href = 'index.html?lang='+l+'#gallery';
+    document.getElementById('homeLink').href = 'index.html?lang='+l;
+    document.getElementById('footPriv').textContent = t('priv');
+    document.getElementById('footPriv').href = 'privacy.html?lang='+l;
+    document.getElementById('ctaWa').innerHTML = ICON_WA + '<span>'+esc(t('ctaWa'))+'</span>';
+    document.getElementById('ctaWa').href = waLink(t('waGen'));
+    document.getElementById('ctaCalc').textContent = t('ctaCalc');
+    document.getElementById('ctaCalc').href = 'calculator.html?lang='+l;
+    document.getElementById('fine').textContent = fill(t('fine'),{d:DATA_DATE,r:EUR_ILS.toFixed(2),rd:RATE_DATE});
+    document.querySelectorAll('.lang button').forEach(function(b){
+      if (b.getAttribute('data-lang')===l) b.setAttribute('aria-current','true'); else b.removeAttribute('aria-current');
+    });
+    renderTabs(); renderPanel();
+  }
+
+  function pickLang(){
+    var m = /(?:^|[?&])lang=(he|en|fr)(?:&|$)/.exec(location.search); if (m) return m[1];
+    try { var s = localStorage.getItem('ih4u-lang'); if (['he','en','fr'].indexOf(s)>-1) return s; } catch(e){}
+    return 'he';
+  }
+
+  document.addEventListener('click', function(e){
+    var tab = e.target.closest && e.target.closest('.tab[data-city]');
+    if (tab){ select(tab.getAttribute('data-city')); return; }
+    var b = e.target.closest && e.target.closest('.lang button[data-lang]');
+    if (b){
+      var l = b.getAttribute('data-lang');
+      try { localStorage.setItem('ih4u-lang', l); } catch(err){}
+      try { var u = new URL(location.href); u.searchParams.set('lang', l); history.replaceState(null,'',u.pathname+u.search+u.hash); } catch(err){}
+      applyLang(l);
+    }
+  });
+  // arrow keys move between city tabs
+  document.getElementById('tabs').addEventListener('keydown', function(e){
+    var keys = { ArrowRight: L==='he' ? -1 : 1, ArrowLeft: L==='he' ? 1 : -1, Home:'first', End:'last' };
+    if (!(e.key in keys)) return;
+    e.preventDefault();
+    var ids = CITIES.map(function(c){ return c.id; }), i = ids.indexOf(current), k = keys[e.key];
+    var next = k==='first' ? 0 : k==='last' ? ids.length-1 : (i + k + ids.length) % ids.length;
+    select(ids[next], true);
+  });
+
+  var h = (location.hash || '').slice(1);
+  if (CITIES.some(function(c){ return c.id===h; })) current = h;
+  applyLang(pickLang());
+})();
+</script>
+</body>
+</html>
