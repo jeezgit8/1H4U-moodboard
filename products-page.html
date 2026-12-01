@@ -130,6 +130,8 @@
   .cta .btn.line{border-color:rgba(255,255,255,.3);color:#fff}
   .cta .btn.line:hover{background:rgba(255,255,255,.08)}
   .fine{font-size:12.5px;color:var(--muted);padding:10px 0 50px;max-width:900px}
+  .fine.credits{padding-top:0;margin-top:-34px}
+  .credits a{color:inherit}
   footer{border-top:1px solid var(--hair);background:#fff;font-size:13px;color:var(--muted)}
   footer .wrap{display:flex;justify-content:space-between;gap:12px;padding-top:20px;padding-bottom:20px}
   footer a{text-decoration:none}
@@ -170,6 +172,7 @@
     </div>
   </div>
   <p class="fine" id="fine"></p>
+  <p class="fine credits" id="credits"></p>
 </main>
 
 <footer><div class="wrap"><span>© Israel Home For You</span><a id="footPriv" href="privacy.html"></a></div></footer>
@@ -340,8 +343,8 @@
       eqNote:'לפני מס רכישה, עו״ד ותיווך', view:'לצפייה במודעה ביד2', ask:'רוצים את הדירה הזו? דברו עם מלכי וג׳ואן',
       ctaH:'לא מצאתם בדיוק את מה שחיפשתם?', ctaP:'נחפש בשבילכם את הדירה המתאימה, נבדוק אותה ונלווה אתכם עד המפתח, וגם מרחוק.',
       ctaWa:'לשיחה עם ג׳ואן', ctaCalc:'כמה תוכלו לקנות? למחשבון',
-      fine:'הדירות בעמוד הן מודעות של מוכרים ומתווכים אחרים שפורסמו ביד2 ב-{d}, ומוצגות כדוגמה למה שאפשר לקנות בכל תקציב. הן אינן בבלעדיות של Israel Home For You, והמחיר הוא מחיר המבוקש. מודעות יכולות להשתנות או להימכר בכל רגע. שער האירו: 1 € = {r} ₪ (הבנק המרכזי האירופי, {rd}). ההון העצמי מחושב לפי תקרות המימון של בנק ישראל, והאישור בפועל תלוי בבנק ובתיק שלכם. התמונות הן תמונות אווירה מ-Unsplash ואינן של הדירות עצמן. המרחק מהים מחושב בקו אווירי מכתובת המודעה.',
-      illus:'תמונה להמחשה בלבד', seaM:'כ-{v} מ׳ מהים', seaKm:'כ-{v} ק״מ מהים', seaNote:'בקו אווירי', deal:'מציאה', dealNb:'{d}% מתחת לממוצע למ״ר בשכונה', dealCity:'{d}% מתחת לממוצע למ״ר בעיר', dealsH:'מציאות ב{c}', dealsP:'דירות שהמחיר המבוקש שלהן למ״ר נמוך משמעותית מהממוצע. קראנו כל מודעה וסיננו חלקי דירות ודירות מחולקות, אבל למחיר נמוך יש בדרך כלל סיבה, ולכן כדאי לבדוק כל מציאה איתנו לפני שמתחייבים.', waHi:'שלום מלכי וג׳ואן, ראיתי באתר את הדירה הזו ואשמח לבדיקה:', waGen:'שלום ג׳ואן, אשמח לעזרה במציאת דירה בישראל.' },
+      fine:'הדירות בעמוד הן מודעות של מוכרים ומתווכים אחרים שפורסמו ביד2 ב-{d}, ומוצגות כדוגמה למה שאפשר לקנות בכל תקציב. הן אינן בבלעדיות של Israel Home For You, והמחיר הוא מחיר המבוקש. מודעות יכולות להשתנות או להימכר בכל רגע. שער האירו: 1 € = {r} ₪ (הבנק המרכזי האירופי, {rd}). ההון העצמי מחושב לפי תקרות המימון של בנק ישראל, והאישור בפועל תלוי בבנק ובתיק שלכם. התמונות מציגות את העיר ואינן של הדירות עצמן (קרדיט לצלמים בתחתית העמוד). המרחק מהים מחושב בקו אווירי מכתובת המודעה.',
+      illus:'תמונה להמחשה בלבד', credH:'צילומי העיר מוויקישיתוף (Wikimedia Commons):', seaM:'כ-{v} מ׳ מהים', seaKm:'כ-{v} ק״מ מהים', seaNote:'בקו אווירי', deal:'מציאה', dealNb:'{d}% מתחת לממוצע למ״ר בשכונה', dealCity:'{d}% מתחת לממוצע למ״ר בעיר', dealsH:'מציאות ב{c}', dealsP:'דירות שהמחיר המבוקש שלהן למ״ר נמוך משמעותית מהממוצע. קראנו כל מודעה וסיננו חלקי דירות ודירות מחולקות, אבל למחיר נמוך יש בדרך כלל סיבה, ולכן כדאי לבדוק כל מציאה איתנו לפני שמתחייבים.', waHi:'שלום מלכי וג׳ואן, ראיתי באתר את הדירה הזו ואשמח לבדיקה:', waGen:'שלום ג׳ואן, אשמח לעזרה במציאת דירה בישראל.' },
     en:{ doc:'Israel Home For You | Homes by city and budget', back:'← Back to the site', priv:'Privacy policy',
       eyebrow:'Homes by city and budget', h1:'What you can buy <b>in every city, on every budget</b>',
       lead:'We chose eight cities, split the apartments for sale in each into three price levels, and picked a real apartment on the market today for every level. Each city also has bargains: apartments priced well below the average per m².',
@@ -354,8 +357,8 @@
       eqNote:'Before purchase tax, lawyer and agent', view:'See the listing on Yad2', ask:'Want this one? Talk to Malki and Joanne',
       ctaH:'Not quite what you are looking for?', ctaP:'We will find the right home for you, check it and guide you all the way to the keys, even from abroad.',
       ctaWa:'Talk to Joanne', ctaCalc:'How much can you buy? Calculator',
-      fine:'The apartments on this page are listings by other sellers and agents, published on Yad2 on {d} and shown as examples of what each budget buys. They are not Israel Home For You exclusives, and prices are asking prices. Listings may change or sell at any time. Exchange rate: €1 = ₪{r} (European Central Bank, {rd}). Savings are worked out from the Bank of Israel financing caps; actual approval depends on the bank and your file. Photos are mood images from Unsplash, not the apartments themselves. Distance to the sea is a straight line from the listing’s address.',
-      illus:'Photo for illustration only', seaM:'About {v} m from the sea', seaKm:'About {v} km from the sea', seaNote:'as the crow flies', deal:'Bargain', dealNb:'{d}% below the neighbourhood average per m²', dealCity:'{d}% below the city average per m²', dealsH:'Bargains in {c}', dealsP:'Apartments whose asking price per m² is well below the average. We read every listing and left out partial shares and split units, but a low price usually has a reason, so check any bargain with us before you commit.', waHi:'Hello Malki and Joanne, I saw this apartment on your website and would like you to look into it:', waGen:'Hello Joanne, I would like help finding a home in Israel.' },
+      fine:'The apartments on this page are listings by other sellers and agents, published on Yad2 on {d} and shown as examples of what each budget buys. They are not Israel Home For You exclusives, and prices are asking prices. Listings may change or sell at any time. Exchange rate: €1 = ₪{r} (European Central Bank, {rd}). Savings are worked out from the Bank of Israel financing caps; actual approval depends on the bank and your file. Photos show the city, not the apartments themselves (photographers credited below). Distance to the sea is a straight line from the listing’s address.',
+      illus:'Photo for illustration only', credH:'City photos from Wikimedia Commons:', seaM:'About {v} m from the sea', seaKm:'About {v} km from the sea', seaNote:'as the crow flies', deal:'Bargain', dealNb:'{d}% below the neighbourhood average per m²', dealCity:'{d}% below the city average per m²', dealsH:'Bargains in {c}', dealsP:'Apartments whose asking price per m² is well below the average. We read every listing and left out partial shares and split units, but a low price usually has a reason, so check any bargain with us before you commit.', waHi:'Hello Malki and Joanne, I saw this apartment on your website and would like you to look into it:', waGen:'Hello Joanne, I would like help finding a home in Israel.' },
     fr:{ doc:'Israel Home For You | Biens par ville et par budget', back:'← Retour au site', priv:'Politique de confidentialité',
       eyebrow:'Biens par ville et par budget', h1:'Ce que vous pouvez acheter <b>dans chaque ville, à chaque budget</b>',
       lead:'Nous avons choisi huit villes, réparti les appartements à vendre en trois niveaux de prix, et sélectionné pour chacun un vrai bien actuellement sur le marché. Chaque ville a aussi ses bonnes affaires : des biens nettement sous le prix moyen au m².',
@@ -368,8 +371,8 @@
       eqNote:'Hors taxe d’achat, avocat et agence', view:'Voir l’annonce sur Yad2', ask:'Ce bien vous intéresse ? Parlez à Malki et Joanne',
       ctaH:'Vous n’avez pas trouvé exactement ce que vous cherchez ?', ctaP:'Nous trouvons le bien qui vous correspond, le vérifions et vous accompagnons jusqu’aux clés, même à distance.',
       ctaWa:'Parler à Joanne', ctaCalc:'Combien pouvez-vous acheter ? Simulateur',
-      fine:'Les appartements présentés sont des annonces d’autres vendeurs et agences, publiées sur Yad2 le {d}, à titre d’exemple de ce que permet chaque budget. Ce ne sont pas des exclusivités Israel Home For You, et les prix sont des prix demandés. Les annonces peuvent changer ou être vendues à tout moment. Taux : 1 € = {r} ₪ (Banque centrale européenne, {rd}). L’apport est calculé selon les plafonds de financement de la Banque d’Israël ; l’accord final dépend de la banque et de votre dossier. Les photos sont des images d’ambiance Unsplash, pas les biens eux-mêmes. La distance à la mer est calculée à vol d’oiseau depuis l’adresse de l’annonce.',
-      illus:'Photo à titre d’illustration', seaM:'Env. {v} m de la mer', seaKm:'Env. {v} km de la mer', seaNote:'à vol d’oiseau', deal:'Bonne affaire', dealNb:'{d} % sous la moyenne au m² du quartier', dealCity:'{d} % sous la moyenne au m² de la ville', dealsH:'Bonnes affaires à {c}', dealsP:'Des appartements dont le prix demandé au m² est nettement sous la moyenne. Nous avons lu chaque annonce et écarté les parts de biens et les logements divisés, mais un prix bas a souvent une raison : vérifiez chaque affaire avec nous avant de vous engager.', waHi:'Bonjour Malki et Joanne, j’ai vu cet appartement sur votre site et j’aimerais votre avis :', waGen:'Bonjour Joanne, j’aimerais être accompagné(e) pour trouver un bien en Israël.' }
+      fine:'Les appartements présentés sont des annonces d’autres vendeurs et agences, publiées sur Yad2 le {d}, à titre d’exemple de ce que permet chaque budget. Ce ne sont pas des exclusivités Israel Home For You, et les prix sont des prix demandés. Les annonces peuvent changer ou être vendues à tout moment. Taux : 1 € = {r} ₪ (Banque centrale européenne, {rd}). L’apport est calculé selon les plafonds de financement de la Banque d’Israël ; l’accord final dépend de la banque et de votre dossier. Les photos montrent la ville, pas les biens eux-mêmes (photographes crédités ci-dessous). La distance à la mer est calculée à vol d’oiseau depuis l’adresse de l’annonce.',
+      illus:'Photo à titre d’illustration', credH:'Photos de la ville (Wikimedia Commons) :', seaM:'Env. {v} m de la mer', seaKm:'Env. {v} km de la mer', seaNote:'à vol d’oiseau', deal:'Bonne affaire', dealNb:'{d} % sous la moyenne au m² du quartier', dealCity:'{d} % sous la moyenne au m² de la ville', dealsH:'Bonnes affaires à {c}', dealsP:'Des appartements dont le prix demandé au m² est nettement sous la moyenne. Nous avons lu chaque annonce et écarté les parts de biens et les logements divisés, mais un prix bas a souvent une raison : vérifiez chaque affaire avec nous avant de vous engager.', waHi:'Bonjour Malki et Joanne, j’ai vu cet appartement sur votre site et j’aimerais votre avis :', waGen:'Bonjour Joanne, j’aimerais être accompagné(e) pour trouver un bien en Israël.' }
   };
 
   var L = 'he', current = 'jlm';
@@ -462,34 +465,22 @@
     return '<div class="pic">'+s+'<span class="pic-tag">'+esc(t('illus'))+'</span></div>';
   }
 
-  /* Stock photos (Unsplash licence, free for commercial use), chosen to match each listing's
-     description. They are NOT photos of the apartment and are labelled as illustrations. */
-  var PH = {
-    tower:['1675754965318-5d31291657d4','1660052844755-88521bd98527'],
-    modern:['1784853879843-f3c5aacf2569','1624204386084-dd8c05e32226','1545324418-cc1a3fa10c00','1460317442991-0ec209397118'],
-    terrace:['1493246318656-5bfd4cfb29b8'],
-    sea:['1689717887631-088197cdc2ca','1714919286244-6f3f6cce6e65'],
-    renovated:['1583847268964-b28dc8f51f92','1758565811178-6341e9999f48','1738168246881-40f35f8aba0a'],
-    bright:['1665249934445-1de680641f50','1737233459465-8eaf6c7d8856','1631679706909-1844bbd07221'],
-    fixup:['1630699375895-fe5996d163ee','1625585598750-3535fe40efb3'],
-    older:['1621365655329-ae3dc577692a']
-  };
-  function photoKind(it){
-    if (it.ft.indexOf('sea') > -1) return 'sea';
-    if (it.c === 'fix') return 'fixup';
-    if (it.type === 'ph') return 'terrace';
-    if (it.tf >= 15) return 'tower';
-    if (it.c === 'newc') return 'modern';
-    if (it.c === 'ren') return 'renovated';
-    if (it.c === 'newl') return 'bright';
-    return it.tf <= 5 ? 'older' : 'bright';
-  }
-  function photo(it){
-    var list = PH[photoKind(it)], h = 0;
-    for (var k=0;k<it.tok.length;k++) h = (h*31 + it.tok.charCodeAt(k)) >>> 0;
-    var id = list[h % list.length];
-    return '<div class="pic"><img loading="lazy" alt="" src="https://images.unsplash.com/photo-'+id+'?w=720&h=340&fit=crop&auto=format&q=70">'+
+  /* Photos of each city from Wikimedia Commons (free licences, author credited under the page).
+     They show the city, NOT the apartment, and are labelled as illustrations. */
+  var PH = {"jlm": {"all": ["jlm-17", "jlm-50", "jlm-51", "jlm-46", "jlm-36", "jlm-28", "jlm-45"]}, "ashdod": {"all": ["ashdod-14", "ashdod-12", "ashdod-45", "ashdod-10", "ashdod-29", "ashdod-0"], "sea": ["ashdod-29"]}, "netanya": {"all": ["netanya-29", "netanya-6", "netanya-22", "netanya-4", "netanya-18", "netanya-0"], "sea": ["netanya-22"]}, "hadera": {"all": ["hadera-46", "hadera-45", "hadera-44", "hadera-42", "hadera-2"], "sea": ["hadera-2"]}, "batyam": {"all": ["batyam-33", "batyam-5", "batyam-8", "batyam-14", "batyam-3"], "sea": ["batyam-8"]}, "nahariya": {"all": ["nahariya-39", "nahariya-48", "nahariya-37", "nahariya-53", "nahariya-33", "nahariya-54"], "sea": ["nahariya-54"]}, "beersheva": {"all": ["beersheva-4", "beersheva-40", "beersheva-35", "beersheva-46", "beersheva-33", "beersheva-47"]}, "netivot": {"all": ["netivot-17", "netivot-26", "netivot-12", "netivot-11"]}};
+  var PHC = {"jlm-17": ["שאולה הייטנר", "CC BY 2.5", "https://commons.wikimedia.org/wiki/File:94328_jerusalem_beit_hakerem_PikiWiki_Israel.jpg"], "jlm-50": ["Danny Gershoni", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Upper_Rehavia_-_Jerusalem_4.jpg"], "jlm-51": ["Danny Gershoni", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Yizhak_Arie_Heppner_house_in_Rehavia_-_Jerusalem_2.jpg"], "jlm-46": ["Danny Gershoni", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Shalom_house_-_Rehavia_-_Jerusalem_5.jpg"], "jlm-36": ["adibash", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Kiriat_Ha%27Yovel_view_from_Ein_Kerem_-_panoramio.jpg"], "jlm-28": ["Hovev", "Public domain", "https://commons.wikimedia.org/wiki/File:Ramat_Beit_Hakerem_1.jpg"], "jlm-45": ["Danny Gershoni", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Shalom_house_-_Rehavia_-_Jerusalem_4.jpg"], "ashdod-14": ["מקף־עברי", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:%D7%A4%D7%90%D7%A8%D7%A7_%D7%95%D7%90%D7%92%D7%9D_%D7%94%D7%9E%D7%A8%D7%99%D7%A0%D7%94_%D7%9C%D7%A7%D7%A8%D7%90%D7%AA_%D7%A1%D7%95%D7%A3_%D7%A2%D7%91%D7%95%D7%93%D7%95%D7%AA_%D7%94%D7%91%D7%A0%D7%99%D7%99%D7%94,_%D7%9E%D7%A8%D7%A5_2024.jpg_06.jpg"], "ashdod-12": ["מקף־עברי", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:%D7%A4%D7%90%D7%A8%D7%A7_%D7%95%D7%90%D7%92%D7%9D_%D7%94%D7%9E%D7%A8%D7%99%D7%A0%D7%94_%D7%9C%D7%A7%D7%A8%D7%90%D7%AA_%D7%A1%D7%95%D7%A3_%D7%A2%D7%91%D7%95%D7%93%D7%95%D7%AA_%D7%94%D7%91%D7%A0%D7%99%D7%99%D7%94,_%D7%9E%D7%A8%D7%A5_2024.jpg_04.jpg"], "ashdod-45": ["Spyridon", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:New_buildings_in_near_Ashdod_Yam_Park_and_the_Marina,_Ashdod,_Israel,_2019.jpg"], "ashdod-10": ["מקף־עברי", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:%D7%A4%D7%90%D7%A8%D7%A7_%D7%95%D7%90%D7%92%D7%9D_%D7%94%D7%9E%D7%A8%D7%99%D7%A0%D7%94_%D7%9C%D7%A7%D7%A8%D7%90%D7%AA_%D7%A1%D7%95%D7%A3_%D7%A2%D7%91%D7%95%D7%93%D7%95%D7%AA_%D7%94%D7%91%D7%A0%D7%99%D7%99%D7%94,_%D7%9E%D7%A8%D7%A5_2024.jpg_02.jpg"], "ashdod-29": ["Anatoli Axelrod", "CC BY 3.0", "https://commons.wikimedia.org/wiki/File:Beach_Ashdot_-_panoramio.jpg"], "ashdod-0": ["Avraham Krichevsky", "Public domain", "https://commons.wikimedia.org/wiki/File:Ashdod_marina.JPG"], "netanya-29": ["Eldar Eldadi (אלדר אלדדי)", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Netanya_cliffs.jpg"], "netanya-6": ["ד\"ר אבישי טייכר", "CC BY 2.5", "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_15838_Netanya_Sea_Promenade.JPG"], "netanya-22": ["ד\"ר אבישי טייכר", "CC BY 2.5", "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_17539_Netanya_sironit_beach.JPG"], "netanya-4": ["ד\"ר אבישי טייכר", "CC BY 2.5", "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_15833_Seagull_sculpture_in_Netanya_sea_promenade.JPG"], "netanya-18": ["ד\"ר אבישי טייכר", "CC BY 2.5", "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_15850_Netanya_Sea_Promenade.JPG"], "netanya-0": ["Deror Avi", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Netanya_Promenade_P1080920.JPG"], "hadera-46": ["ניר ודל", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:%D7%94%D7%A8%D7%91%D7%A8%D7%98_%D7%A1%D7%9E%D7%95%D7%90%D7%9C_2.jpg"], "hadera-45": ["ניר ודל", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:%D7%94%D7%A8%D7%91%D7%A8%D7%98_%D7%A1%D7%9E%D7%95%D7%90%D7%9C_1.jpg"], "hadera-44": ["ישראל פרקר Israel Preker", "CC BY 2.5", "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_72710_hadera_river_park.jpg"], "hadera-42": ["Юкатан", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Hadera_seaside.JPG"], "hadera-2": ["Никита Андреев", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Hadera_beach_2017.jpg"], "batyam-33": ["Ynhockey", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:HaYam_Tower_01.jpg"], "batyam-5": ["Юкатан", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Bat-Yam_beach_in_rain_03.jpg"], "batyam-8": ["Gilabrand", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Bat_Yam_boardwalk.jpg"], "batyam-14": ["Ynhockey", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Marina_Beach_Promenade_05.jpg"], "batyam-3": ["דוידי ורדי", "CC BY 2.5", "https://commons.wikimedia.org/wiki/File:94768_bat_yam_promenade_beach_PikiWiki_Israel.jpg"], "nahariya-39": ["PikiWiki Israel", "CC BY 2.5", "https://commons.wikimedia.org/wiki/File:143404_nahariya_-_gaaton_boulevard_PikiWiki_Israel.jpg"], "nahariya-48": ["ד\"ר אבישי טייכר", "CC BY 2.5", "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_14658_Gaaton_Boulevard_Nahariya.JPG"], "nahariya-37": ["PikiWiki Israel", "CC BY 2.5", "https://commons.wikimedia.org/wiki/File:143402_nahariya_-_gaaton_boulevard_PikiWiki_Israel.jpg"], "nahariya-53": ["דוד שי", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Beach_of_Nahariya_1.jpg"], "nahariya-33": ["Tal2almog", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:%D7%98%D7%99%D7%99%D7%9C%D7%AA_%D7%94%D7%A0%D7%97%D7%9C,_%D7%A0%D7%94%D7%A8%D7%99%D7%94.jpg"], "nahariya-54": ["דוד שי", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Beach_of_Nahariya_2.jpg"], "beersheva-4": ["Daniel Baránek", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Beersheba,_Henry_Kendall_st._01.jpg"], "beersheva-40": ["David Shankbone", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Beersheba_downtown.jpg"], "beersheva-35": ["Daniel Baránek", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Beersheba,_Kakal_st._03.jpg"], "beersheva-46": ["xiquinhosilva", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:30221-Beer-Sheva_(29028984886).jpg"], "beersheva-33": ["Daniel Baránek", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Beersheba,_Kakal_st._01.jpg"], "beersheva-47": ["xiquinhosilva", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:30224-Beer-Sheva_(28956436662).jpg"], "netivot-17": ["יוני עמר ויקיר כפיר", "CC BY 2.5", "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_44402_Aerial_photo_of_Netivot_.jpg"], "netivot-26": ["Chezki Mozes", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Netivot_railway_station_2.jpg"], "netivot-12": ["Chezki Mozes", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Netivot_railway_station_4.jpg"], "netivot-11": ["Chezki Mozes", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Netivot_railway_station_3.jpg"]};
+  var picN = {all:0, sea:0}, picUsed = [];
+  function photo(c,it){
+    var set = PH[c.id] || {}, k = (it.ft.indexOf('sea') > -1 && set.sea) ? 'sea' : 'all', list = set[k] || [];
+    if (!list.length) return '<div class="pic"></div>';
+    var id = list[picN[k]++ % list.length];
+    if (picUsed.indexOf(id) < 0) picUsed.push(id);
+    return '<div class="pic"><img loading="lazy" width="1080" height="510" alt="'+esc(c.name[L])+'" src="images/products-photos/'+id+'.webp">'+
            '<span class="pic-tag">'+esc(t('illus'))+'</span></div>';
+  }
+  function credits(){
+    var el = document.getElementById('credits'); if (!el) return;
+    el.innerHTML = esc(t('credH')) + ' ' + picUsed.map(function(id){ var x = PHC[id]; return x ? '<a href="'+esc(x[2])+'" target="_blank" rel="noopener"><bdi>'+esc(x[0])+'</bdi></a> ('+esc(x[1])+')' : ''; }).filter(Boolean).join(' · ');
   }
 
   function card(c,it,i,deal){
@@ -497,7 +488,7 @@
     var feats = it.ft.map(function(k){ return '<li>'+esc(t('ft')[k])+'</li>'; }).join('');
     var msg = t('waHi') + '\n' + c.name[L] + ', ' + loc(it.nb) + ', ' + loc(it.st) + '\n' +
               it.r + ' ' + t('rooms') + ', ' + it.m + ' ' + t('sqm') + ', ' + ils(it.p) + '\n' + yad2(it.tok);
-    return '<article class="card '+(deal?'td':'t'+(i+1))+'">'+ photo(it) +
+    return '<article class="card '+(deal?'td':'t'+(i+1))+'">'+ photo(c,it) +
       '<div class="band"><span class="tier">'+esc(deal?t('deal'):t('tiers')[i])+'</span>'+
         '<div class="tier-range">'+esc(deal?fill(t(it.basis==='nb'?'dealNb':'dealCity'),{d:it.disc}):rangeText(c,i))+'</div>'+
         '<div class="price">'+esc(ils(it.p))+'</div><div class="price-eur">≈ '+esc(eur(it.p/EUR_ILS))+'</div></div>'+
@@ -522,6 +513,7 @@
   function renderPanel(){
     var c = city(current);
     var p = document.getElementById('panel');
+    picN = {all:0, sea:0}; picUsed = [];
     p.setAttribute('aria-labelledby','tab-'+c.id);
     p.innerHTML =
       '<div class="city-head"><div><h2>'+esc(c.name[L])+'</h2><p>'+esc(c.blurb[L])+'</p></div>'+
@@ -529,6 +521,7 @@
       '<div class="grid">'+c.items.map(function(it,i){ return card(c,it,i); }).join('')+'</div>'+
       (DEALS[c.id]?'<div class="deals-head"><h3>'+esc(fill(t('dealsH'),{c:c.name[L]}))+'</h3><p>'+esc(t('dealsP'))+'</p></div>'+
       '<div class="grid">'+DEALS[c.id].map(function(it){ return card(c,it,0,true); }).join('')+'</div>':'');
+    credits();
   }
 
   function select(id, focus){
