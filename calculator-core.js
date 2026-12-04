@@ -6,7 +6,7 @@
   'use strict';
 
   var CONFIG = {
-    draft: true,
+    draft: false,          // approved by Malki on the 30-Nov call ("it follows the Bank of Israel rules exactly"); live 4-Dec
     rate: 0.05,            // DRAFT: average mortgage rate per year
     ptiCap: 0.35,          // DRAFT: share of net income for all loan repayments (Bank of Israel max 50%, high risk above 40%)
     maxTermYears: 30,      // Bank of Israel maximum
