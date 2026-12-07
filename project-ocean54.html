@@ -173,6 +173,11 @@
 </style>
 <link rel="stylesheet" href="site-nav.css">
 <script src="site-nav.js" defer></script>
+<style id="ih4u-r2-flags">/* 7-Dec round 2: flag and badge in one wrapping row, never on top of each other */
+.proj-img .pj-flags{position:absolute;top:16px;inset-inline:16px;z-index:2;display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:8px;pointer-events:none}
+.proj-img .pj-flags .flag,.proj-img .pj-flags .badge2{position:static;inset:auto;max-width:100%}
+@media (max-width:520px){.proj-img .pj-flags{top:12px;inset-inline:12px;gap:6px}}
+</style>
 </head>
 <body>
 
@@ -573,7 +578,7 @@
     var locBlock = pt(p,'comm') ? '<div><h3>'+esc(pt(p,'locH'))+'</h3><p class="sub">'+esc(pt(p,'locP'))+'</p><div class="walk">'+pt(p,'walk').map(function(w){ return '<div><span>'+esc(w[0])+'</span><b>'+esc(w[1])+'</b></div>'; }).join('')+'</div>'+locExtra+'</div>' : '';
     return '<article class="proj" id="'+p.id+'">'+
       '<div class="proj-hero"><div class="proj-img'+(p.heroContain?' contain':'')+'"><img src="'+src(p.hero)+'" alt="'+esc(pt(p,'name'))+'">'+
-        '<span class="flag">'+esc(pt(p,'flag'))+'</span>'+(pt(p,'badge')?'<span class="badge2">'+esc(pt(p,'badge'))+'</span>':'')+
+        '<div class="pj-flags"><span class="flag">'+esc(pt(p,'flag'))+'</span>'+(pt(p,'badge')?'<span class="badge2">'+esc(pt(p,'badge'))+'</span>':'')+'</div>'+
         '<span class="tag">'+esc(t('render'))+'</span></div>'+
       '<div class="proj-info"><div class="dev">'+esc(pt(p,'dev'))+'</div><h2>'+esc(pt(p,'name'))+'</h2><div class="loc">'+esc(pt(p,'loc'))+'</div>'+
         '<div class="price-box"><small>'+esc(t('priceH'))+'</small><div class="range">'+esc(p.range?range(p.range[0],p.range[1]):t('ask'))+'</div><p>'+esc(pt(p,'priceP'))+'</p></div>'+
