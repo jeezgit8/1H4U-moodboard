@@ -2282,7 +2282,7 @@ html.ih4u-review:not(.ih4u-clean) .hot-deals{bottom:76px}
 </section>
 <!-- END STEP 10 -->
 
-<!-- ================= PURCHASING POWER - simple block, WhatsApp call to action ================= -->
+<!-- ================= PURCHASING POWER - simple block, button opens the calculator ================= -->
 <section class="ih4u-block ih4u-calc" id="calc" dir="rtl" lang="he" aria-labelledby="calcTitle">
   <div class="ih4u-wrap ih4u-calc-in">
     <div>
@@ -2290,7 +2290,7 @@ html.ih4u-review:not(.ih4u-clean) .hot-deals{bottom:76px}
       <h2 id="calcTitle" data-i18n="calc.title">כמה תוכלו לקנות בישראל?</h2>
       <i class="ih4u-rule" aria-hidden="true"></i>
       <p class="ih4u-lead" data-i18n="calc.lead">ספרו לנו על ההכנסות, ההון העצמי והתוכניות שלכם, ומלכי תבדוק איתכם את כושר הרכישה שלכם ואילו נכסים נמצאים בהישג יד.</p>
-      <a class="ih4u-btn" href="https://wa.me/972544991022?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%91%D7%93%D7%95%D7%A7%20%D7%90%D7%AA%20%D7%9B%D7%95%D7%A9%D7%A8%20%D7%94%D7%A8%D7%9B%D7%99%D7%A9%D7%94%20%D7%A9%D7%9C%D7%99." target="_blank" rel="noopener" data-wa="calc" data-i18n="calc.btn">לבדיקת הזכאות שלי</a>
+      <a class="ih4u-btn to-calc" href="calculator.html" data-i18n="calc.btn">לבדיקת הזכאות שלי</a>
       <p class="ih4u-micro" data-i18n="calc.micro">מותאם אישית למצב הפיננסי שלכם.</p>
     </div>
     <figure class="ih4u-calc-photo"><img id="calcImg" alt="פגישת ייעוץ בדוכן IH4U ביריד נדל&quot;ן" loading="lazy" data-i18n-attr="alt:calc.imgAlt"></figure>
@@ -4047,7 +4047,7 @@ html.ih4u-review:not(.ih4u-clean) .hot-deals{bottom:76px}
 </script>
 <script>
 /* 1 Dec: gallery link to the apartments-by-city page keeps the chosen language */
-(function(){var I=window.IH4U;function g(){var l=(I&&I.lang)||'he';document.querySelectorAll('a.to-projects').forEach(function(x){x.setAttribute('href','projects.html?lang='+l);});}g();if(I&&I.onLang)I.onLang(g);})();
+(function(){var I=window.IH4U;function g(){var l=(I&&I.lang)||'he';document.querySelectorAll('a.to-projects').forEach(function(x){x.setAttribute('href','projects.html?lang='+l);});document.querySelectorAll('a.to-calc').forEach(function(x){x.setAttribute('href','calculator.html?lang='+l);});}g();if(I&&I.onLang)I.onLang(g);})();
 (function(){var I=window.IH4U,a=document.getElementById('galProducts');function f(){if(a)a.setAttribute('href','products-page.html?lang='+((I&&I.lang)||'he'));}f();if(I&&I.onLang)I.onLang(f);})();
 </script>
 </body>
