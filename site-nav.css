@@ -1,0 +1,71 @@
+/* IH4U shared top navigation (Malki's fixes list, 7-Dec): every page outside the homepage gets the homepage header,
+   the same seven links, the language switch, the consultation button and, below 1180 px, the menu button with the
+   same menu panel. Scoped to .ih4u-snav / .ih4u-menu so the pages' own .lang / .lang-sw / .brand rules do not leak in. */
+.ih4u-snav,.ih4u-menu{--sn-navy:#124C7E;--sn-ink:#0B1F3A;--sn-sky:#4097DB;--sn-gold:#F6CF49;--sn-gold-hover:#EEC12E;--sn-line:rgba(11,31,58,.12);--sn-font:"Assistant","Heebo",system-ui,sans-serif}
+header.ih4u-snav{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.96);-webkit-backdrop-filter:saturate(1.3) blur(10px);backdrop-filter:saturate(1.3) blur(10px);border-bottom:1px solid var(--sn-line);color:var(--sn-ink);font-family:var(--sn-font);line-height:1}
+header.ih4u-snav *{box-sizing:border-box}
+header.ih4u-snav .sn-in{display:flex;align-items:center;justify-content:space-between;gap:20px;height:72px;padding:0 clamp(16px,4vw,56px);max-width:none;margin:0}
+header.ih4u-snav .sn-brand{flex:none;display:block;padding:0;margin:0;text-decoration:none;color:inherit}
+header.ih4u-snav .sn-brand img{display:block;height:48px;width:auto}
+header.ih4u-snav .sn-links{flex:0 1 auto;min-width:0;margin:0;padding:0}
+header.ih4u-snav .sn-links ul{display:flex;align-items:center;gap:clamp(14px,1.75vw,28px);list-style:none;margin:0;padding:0;white-space:nowrap}
+header.ih4u-snav .sn-links li{margin:0;padding:0}
+header.ih4u-snav .sn-links a{position:relative;display:inline-block;padding:6px 0;color:var(--sn-ink);font:600 clamp(13px,1.02vw,15px)/1.2 var(--sn-font);text-decoration:none}
+header.ih4u-snav .sn-links a::after{content:"";position:absolute;right:0;left:0;bottom:-2px;height:2px;border-radius:1px;background:var(--sn-gold);transform:scaleX(0);transform-origin:right;transition:transform .45s cubic-bezier(.16,1,.3,1)}
+html[dir="ltr"] header.ih4u-snav .sn-links a::after{transform-origin:left}
+header.ih4u-snav .sn-links a:hover::after,header.ih4u-snav .sn-links a[aria-current]::after{transform:scaleX(1)}
+header.ih4u-snav .sn-links a[aria-current]{font-weight:800}
+header.ih4u-snav .sn-end{flex:none;display:flex;align-items:center;gap:clamp(8px,.9vw,16px)}
+header.ih4u-snav .sn-lang{display:inline-flex;align-items:center;gap:1px;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:var(--sn-ink);font:700 14px/1 var(--sn-font)}
+header.ih4u-snav .sn-lang > span{font-weight:700;color:var(--sn-ink)}
+header.ih4u-snav .sn-lang button{position:relative;min-width:28px;min-height:44px;margin:0;padding:0 4px;border:0;border-radius:0;background:none;box-shadow:none;opacity:1;color:var(--sn-ink);font:600 14px/1 var(--sn-font);letter-spacing:.03em;text-decoration:none;cursor:pointer}
+header.ih4u-snav .sn-lang button::after{content:"";position:absolute;left:4px;right:4px;bottom:8px;height:2px;border-radius:1px;background:var(--sn-gold);transform:scaleX(0);transition:transform .35s cubic-bezier(.16,1,.3,1)}
+header.ih4u-snav .sn-lang button[aria-current="true"]{font-weight:800;background:none;box-shadow:none;color:var(--sn-ink);text-decoration:none}
+header.ih4u-snav .sn-lang button[aria-current="true"]::after,header.ih4u-snav .sn-lang button:hover::after{transform:scaleX(1)}
+header.ih4u-snav .sn-lang button:focus-visible{outline:2px solid var(--sn-navy);outline-offset:2px}
+header.ih4u-snav .sn-cta{flex:none;display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 22px;border:1px solid var(--sn-gold);border-radius:2px;background:var(--sn-gold);color:var(--sn-ink);font:700 14px/1 var(--sn-font);white-space:nowrap;text-decoration:none;transition:background-color .25s,border-color .25s}
+header.ih4u-snav .sn-cta:hover{background:var(--sn-gold-hover);border-color:var(--sn-gold-hover);color:var(--sn-ink)}
+header.ih4u-snav .sn-cta:focus-visible{outline:2px solid var(--sn-navy);outline-offset:2px}
+header.ih4u-snav .sn-menu-btn{display:none;flex:none;align-items:center;justify-content:center;width:46px;height:46px;margin:0;padding:0;border:1px solid var(--sn-ink);border-radius:2px;background:#fff;color:var(--sn-ink);cursor:pointer;transition:background-color .25s,color .25s,border-color .25s}
+header.ih4u-snav .sn-menu-btn svg{display:block;width:24px;height:24px}
+header.ih4u-snav .sn-menu-btn:hover{background:var(--sn-navy);border-color:var(--sn-navy);color:#fff}
+header.ih4u-snav .sn-menu-btn:focus-visible{outline:2px solid var(--sn-navy);outline-offset:2px}
+header.ih4u-snav #backLink,header.ih4u-snav .back{display:none!important}
+@media (max-width:1180px){header.ih4u-snav .sn-links,header.ih4u-snav .sn-lang{display:none}header.ih4u-snav .sn-menu-btn{display:inline-flex}}
+header.ih4u-snav.sn-compact .sn-links,header.ih4u-snav.sn-compact .sn-lang{display:none}
+header.ih4u-snav.sn-compact .sn-menu-btn{display:inline-flex}
+header.ih4u-snav.sn-tight .sn-cta{display:none}
+@media (max-width:700px){header.ih4u-snav .sn-in{height:64px;gap:12px}header.ih4u-snav .sn-brand img{height:40px}}
+@media (max-width:520px){header.ih4u-snav .sn-cta{height:38px;padding:0 14px;font-size:13px}header.ih4u-snav .sn-menu-btn{width:44px;height:44px}}
+
+/* the menu panel: the same panel as the homepage, opened under the header */
+.ih4u-menu{position:fixed;inset:0;z-index:2147483000;font-family:var(--sn-font)}
+.ih4u-menu[hidden]{display:none}
+.ih4u-menu *{box-sizing:border-box}
+.ih4u-menu .ih4u-menu-veil{position:absolute;inset:0;background:rgba(9,27,52,.55);touch-action:none;animation:snMenuFade .22s ease both}
+.ih4u-menu .ih4u-menu-panel{position:absolute;top:72px;inset-inline:10px;display:flex;flex-direction:column;max-height:calc(100vh - 82px);overflow:auto;overscroll-behavior:contain;padding:8px 18px 18px;background:#fff;color:var(--sn-ink);border-radius:8px;box-shadow:0 24px 60px rgba(8,24,48,.38);animation:snMenuDrop .28s cubic-bezier(.16,1,.3,1) both}
+@media (min-width:600px){.ih4u-menu .ih4u-menu-panel{inset-inline:auto clamp(20px,4vw,56px);width:400px}}
+.ih4u-menu .ih4u-menu-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:6px;border-bottom:1px solid var(--sn-line)}
+.ih4u-menu .sn-mlang{display:inline-flex;align-items:center;gap:1px;margin:0 0 0 -8px;padding:0;border:0;background:none;box-shadow:none;color:var(--sn-ink);font:700 15px/1 var(--sn-font)}
+html[dir="ltr"] .ih4u-menu .sn-mlang{margin:0 0 0 -8px}
+html[dir="rtl"] .ih4u-menu .sn-mlang{margin:0 -8px 0 0}
+.ih4u-menu .sn-mlang > span{color:var(--sn-ink)}
+.ih4u-menu .sn-mlang button{position:relative;min-width:30px;min-height:44px;margin:0;padding:0 8px;border:0;border-radius:0;background:none;box-shadow:none;opacity:1;color:var(--sn-ink);font:600 15.5px/1 var(--sn-font);text-decoration:none;cursor:pointer}
+.ih4u-menu .sn-mlang button::after{content:"";position:absolute;left:8px;right:8px;bottom:8px;height:2px;border-radius:1px;background:var(--sn-gold);transform:scaleX(0);transition:transform .35s cubic-bezier(.16,1,.3,1)}
+.ih4u-menu .sn-mlang button[aria-current="true"]{font-weight:800;background:none;box-shadow:none;text-decoration:none;color:var(--sn-ink)}
+.ih4u-menu .sn-mlang button[aria-current="true"]::after,.ih4u-menu .sn-mlang button:hover::after{transform:scaleX(1)}
+.ih4u-menu .ih4u-menu-x{flex:none;display:grid;place-items:center;width:44px;height:44px;margin:0;padding:0;border:1px solid var(--sn-ink);border-radius:50%;background:#fff;color:var(--sn-ink);cursor:pointer;transition:background-color .2s,color .2s}
+.ih4u-menu .ih4u-menu-x svg{display:block;width:20px;height:20px}
+.ih4u-menu .ih4u-menu-x:hover{background:var(--sn-navy);border-color:var(--sn-navy);color:#fff}
+.ih4u-menu .ih4u-menu-links{list-style:none;margin:0 0 16px;padding:0}
+.ih4u-menu .ih4u-menu-links li{margin:0;padding:0}
+.ih4u-menu .ih4u-menu-links a{display:flex;align-items:center;min-height:50px;padding:6px 2px;border-bottom:1px solid var(--sn-line);color:var(--sn-ink);font:700 18px/1.25 var(--sn-font);text-decoration:none}
+.ih4u-menu .ih4u-menu-links a:hover{color:var(--sn-navy)}
+.ih4u-menu .ih4u-menu-links a[aria-current]{color:var(--sn-navy);box-shadow:inset 0 -3px 0 var(--sn-gold)}
+.ih4u-menu .sn-menu-cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:50px;padding:0 20px;border:1px solid var(--sn-gold);border-radius:2px;background:var(--sn-gold);color:var(--sn-ink);font:700 16px/1.2 var(--sn-font);text-decoration:none}
+.ih4u-menu .sn-menu-cta svg{flex:none;width:20px;height:20px}
+.ih4u-menu .sn-menu-cta:hover{background:var(--sn-gold-hover);border-color:var(--sn-gold-hover)}
+.ih4u-menu a:focus-visible,.ih4u-menu button:focus-visible{outline:2px solid var(--sn-navy);outline-offset:2px}
+@keyframes snMenuFade{from{opacity:0}to{opacity:1}}
+@keyframes snMenuDrop{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.ih4u-menu .ih4u-menu-veil,.ih4u-menu .ih4u-menu-panel{animation:none}header.ih4u-snav .sn-links a::after,header.ih4u-snav .sn-lang button::after{transition:none}}

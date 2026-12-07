@@ -55,15 +55,34 @@ footer a{color:#F1D27A}
 @media (max-width:860px){.toc{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.toc{grid-template-columns:1fr}.back{display:none}.top .brand img{height:36px}}
 </style>
+<link rel="stylesheet" href="site-nav.css">
+<script src="site-nav.js" defer></script>
 </head>
 <body>
-<header class="top">
-  <a class="brand" id="homeLink" href="index.html"><img src="images/logo-ih4u-on-light.png" alt="IH4U Israel Home For You" width="528" height="173"></a>
-  <div class="end">
-    <a class="back" id="backLink" href="index.html#articles"></a>
-    <div class="lang-sw" role="group" aria-label="Language"><button type="button" data-lang="he">HE</button><span aria-hidden="true">·</span><button type="button" data-lang="en">EN</button><span aria-hidden="true">·</span><button type="button" data-lang="fr">FR</button></div>
+<header class="ih4u-snav" id="ih4uSiteNav">
+  <div class="sn-in">
+    <a class="sn-brand" id="homeLink" href="index.html"><img src="images/logo-ih4u-on-light.png" alt="IH4U Israel Home For You" width="528" height="173"></a>
+    <nav class="sn-links" aria-label="ניווט ראשי" data-sn-attr="aria-label:nav.aria"><ul><li><a href="index.html" data-sn-href="index.html" data-sn="nav.home">דף הבית</a></li><li><a href="index.html#about" data-sn-href="index.html#about" data-sn="nav.about">אודות</a></li><li><a href="index.html#services" data-sn-href="index.html#services" data-sn="nav.services">השירותים שלנו</a></li><li><a href="projects.html" data-sn-href="projects.html" data-sn="nav.projects">פרויקטים והזדמנויות</a></li><li><a href="calculator.html" data-sn-href="calculator.html" data-sn="nav.calcHead">מחשבון כושר רכישה</a></li><li><a href="index.html#docs" data-sn-href="index.html#docs" data-sn="nav.docs">מסמכים ומדריכים</a></li><li><a href="index.html#contact" data-sn-href="index.html#contact" data-sn="nav.contact">צור קשר</a></li></ul></nav>
+    <div class="sn-end">
+      <div class="lang lang-sw sn-lang" role="group" aria-label="בחירת שפה" data-sn-attr="aria-label:lang.aria"><button type="button" data-lang="he">HE</button><span aria-hidden="true">·</span><button type="button" data-lang="en">EN</button><span aria-hidden="true">·</span><button type="button" data-lang="fr">FR</button></div>
+      <a class="sn-cta" href="https://wa.me/972544991022?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%AA%D7%90%D7%9D%20%D7%A4%D7%92%D7%99%D7%A9%D7%AA%20%D7%99%D7%99%D7%A2%D7%95%D7%A5%20%D7%91%D7%A0%D7%95%D7%A9%D7%90%20%D7%A8%D7%9B%D7%99%D7%A9%D7%AA%20%D7%A0%D7%9B%D7%A1%20%D7%91%D7%99%D7%A9%D7%A8%D7%90%D7%9C." data-sn-wa="consult" target="_blank" rel="noopener" data-sn="nav.cta">לתיאום פגישת ייעוץ</a>
+      <button type="button" class="sn-menu-btn" id="ih4uMenuBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="ih4uMenu" aria-label="פתיחת התפריט" data-sn-attr="aria-label:menu.open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg></button>
+    </div>
   </div>
+  <a class="back" id="backLink" href="index.html" hidden></a>
 </header>
+<!-- menu for phones and narrow screens (the homepage menu), opened by #ih4uMenuBtn, run by site-nav.js -->
+<div class="ih4u-menu" id="ih4uMenu" hidden>
+  <div class="ih4u-menu-veil"></div>
+  <div class="ih4u-menu-panel" role="dialog" aria-modal="true" aria-label="תפריט" data-sn-attr="aria-label:menu.title">
+    <div class="ih4u-menu-top">
+      <div class="lang lang-sw sn-mlang" role="group" aria-label="בחירת שפה" data-sn-attr="aria-label:lang.aria"><button type="button" data-lang="he" lang="he">עברית</button><span aria-hidden="true">·</span><button type="button" data-lang="en" lang="en">English</button><span aria-hidden="true">·</span><button type="button" data-lang="fr" lang="fr">Français</button></div>
+      <button type="button" class="ih4u-menu-x" id="ih4uMenuClose" aria-label="סגירת התפריט" data-sn-attr="aria-label:menu.close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg></button>
+    </div>
+    <ul class="ih4u-menu-links"><li><a href="index.html" data-sn-href="index.html" data-sn="nav.home">דף הבית</a></li><li><a href="index.html#about" data-sn-href="index.html#about" data-sn="nav.about">אודות</a></li><li><a href="index.html#services" data-sn-href="index.html#services" data-sn="nav.services">השירותים שלנו</a></li><li><a href="projects.html" data-sn-href="projects.html" data-sn="nav.projects">פרויקטים והזדמנויות</a></li><li><a href="calculator.html" data-sn-href="calculator.html" data-sn="nav.calc">מחשבון כושר רכישה</a></li><li><a href="index.html#docs" data-sn-href="index.html#docs" data-sn="nav.docs">מסמכים ומדריכים</a></li><li><a href="articles.html" data-sn-href="articles.html" data-sn="nav.articles" aria-current="page">מאמרים</a></li><li><a href="index.html#contact" data-sn-href="index.html#contact" data-sn="nav.contact">צור קשר</a></li></ul>
+    <a class="sn-menu-cta" href="https://wa.me/972544991022?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%AA%D7%90%D7%9D%20%D7%A4%D7%92%D7%99%D7%A9%D7%AA%20%D7%99%D7%99%D7%A2%D7%95%D7%A5%20%D7%91%D7%A0%D7%95%D7%A9%D7%90%20%D7%A8%D7%9B%D7%99%D7%A9%D7%AA%20%D7%A0%D7%9B%D7%A1%20%D7%91%D7%99%D7%A9%D7%A8%D7%90%D7%9C." data-sn-wa="consult" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.2A8 8 0 1 1 20 11.5z"/></svg><span data-sn="nav.cta">לתיאום פגישת ייעוץ</span></a>
+  </div>
+</div>
 <section class="hero">
   <div class="wrap">
     <p class="eyebrow" id="eyebrow"></p>
